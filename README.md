@@ -36,6 +36,10 @@ Then close and reopen Claude Code.
 
 To open it, just ask Claude to “open the water tracker”, or type `/ai-water-tracker:open`. It opens in its own window, with no tabs or address bar, using Edge or Chrome in app mode. The first time it opens, you can also add a desktop icon, so after that it opens with a click. It needs Node.js 18 or newer, which most Claude Code setups already have.
 
+### Why it opens in an Edge window
+
+AI Water Tracker isn't a separate program you have to install. It's a small page that the plugin serves from your own computer, and it opens that page in Edge's app mode: its own window with the water-drop icon, no tabs and no address bar. Edge comes with Windows, and many Windows apps run on the same engine, so there's nothing extra to download and no second install warning. On a Mac or Linux it uses Chrome, Edge or Brave the same way, or your normal browser if you have none of those. It only reads your Claude Code and Codex use on this computer, and your numbers stay there. The first time it opens, it says this in the app too, and it's under **Details** any time.
+
 ### Why Claude asks “may include components that run code”
 
 Claude shows that note for every plugin that has hooks, small scripts that run at set moments. It isn't something a plugin can turn off. AI Water Tracker has two:

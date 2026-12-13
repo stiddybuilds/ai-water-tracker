@@ -84,7 +84,7 @@ function appBrowser(){
  return null;
 }
 function openUrl(url){
- const b=process.argv.includes('--tab')?null:appBrowser(),app=['--app='+url,'--window-size=1180,780'];
+ const b=process.argv.includes('--tab')?null:appBrowser(),app=['--app='+url+'?app=1','--window-size=1180,780'];
  const c=b&&b.cmd?[b.cmd,app]:b&&b.mac?['open',['-na',b.mac,'--args',...app]]:
   process.platform==='darwin'?['open',[url]]:process.platform==='win32'?['cmd',['/c','start','',url]]:['xdg-open',[url]];
  try{const k=cp.spawn(c[0],c[1],{stdio:'ignore',detached:true,windowsHide:!b});k.on('error',()=>console.log('Open it in your browser: '+url));k.unref()}catch(e){}

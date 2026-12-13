@@ -34,6 +34,10 @@ AI Water Tracker needs Node.js 18 or newer.
 
 Press the stream widget button (top right) or open the page's address with `#stream` on the end. It shows only the water pouring in and one big number in liters, and in its own window the window shrinks to fit. For OBS or Streamlabs, press **Stream link** in the stream view and copy the link (`http://127.0.0.1:47321/#stream`) and add it as a Browser source. Its background is see-through. Press Esc or double-click to go back.
 
+## Why it opens in an Edge window
+
+AI Water Tracker isn't a separate program you have to install. It's a small page that the plugin serves from your own computer, and it opens that page in Edge's app mode: its own window with the water-drop icon, no tabs and no address bar. Edge comes with Windows, and many Windows apps run on the same engine, so there's nothing extra to download and no second install warning. On a Mac or Linux it uses Chrome, Edge or Brave the same way, or your normal browser if you have none of those. It only reads your Claude Code and Codex use on this computer, and your numbers stay there. The first time it opens, it says this in the app too, and it's under **Details** any time.
+
 ## Why Claude asks “may include components that run code”
 
 Claude shows that note for every plugin that has hooks, small scripts that run at set moments. It isn't something a plugin can turn off. AI Water Tracker has two:
