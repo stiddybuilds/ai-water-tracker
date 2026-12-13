@@ -131,7 +131,7 @@ html.wid #wPop:not([hidden]){display:block!important;left:8px!important;top:auto
 .src{display:grid;grid-template-columns:12px auto 1fr;gap:4px 8px;align-items:baseline;margin:6px 0;font-size:13px}.src i{width:8px;height:8px;border-radius:50%;background:var(--mute);opacity:.5;align-self:center}.src.on i{background:#34c759;opacity:1;box-shadow:0 0 6px #34c759}.src.warn i{background:#f5a524;box-shadow:0 0 6px #f5a524}.src span{color:var(--mute);grid-column:2/4}.src b{font-weight:600}
 @media (min-width:380px){.src span{grid-column:auto}}
 kbd{font:500 12px Inter,sans-serif;border:1px solid var(--line);border-radius:5px;padding:0 5px}
-</style>
+#whereD{margin-bottom:10px}#whereD p{margin:8px 0}#whereD li{margin:4px 0}</style>
 </head>
 <body>
 <div id="app">
@@ -251,6 +251,17 @@ kbd{font:500 12px Inter,sans-serif;border:1px solid var(--line);border-radius:5p
       </div>
       <!-- /TESTING -->
       <div class="sec">
+        <details id="whereD">
+          <summary>How it works and where</summary>
+          <p>After each reply, Claude Code and Codex save how many tokens it used on your computer. AI Water Tracker reads only those counts, never your prompts or code, turns them into electricity and water with the estimates below, and pours that water into the containers.</p>
+          <ul>
+            <li><b>Counts:</b> Claude Code and Codex running on this computer.</li>
+            <li><b>Doesn’t count:</b> Claude Code on the web, Codex cloud tasks, and chats on claude.ai or ChatGPT. They run on other computers, so their use never reaches this one. Use from before you installed it doesn’t count either.</li>
+            <li><b>Saving:</b> your progress saves on this computer as you go. Use while the tracker is closed is added when you open it again. Each computer keeps its own progress.</li>
+            <li><b>One limit:</b> Claude Code deletes logs older than 30 days by default, so if the tracker stays closed for over a month, some older Claude use can be missed.</li>
+            <li><b>Starting over:</b> press Reset progress at the bottom of Details.</li>
+          </ul>
+        </details>
         <details id="estD">
           <summary>How it's estimated</summary>
           <table>

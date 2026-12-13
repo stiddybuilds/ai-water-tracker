@@ -22,6 +22,17 @@ Then close and reopen Claude Code.
 
 AI Water Tracker needs Node.js 18 or newer.
 
+## How it works and where
+
+After each reply, Claude Code and Codex save how many tokens it used in their session logs on your computer. AI Water Tracker reads only those counts, never your prompts or code. It turns them into electricity with published estimates, turns the electricity into water, and pours that water into the containers in the game.
+
+- **It counts:** Claude Code and Codex running on this computer.
+- **It doesn't count:** Claude Code on the web, Codex cloud tasks, and chats on claude.ai or ChatGPT. Those run on other computers, so their use never reaches this one. Use from before you installed it doesn't count either.
+- **Saving:** your progress saves on this computer as you go, in the `.ai-water-tracker` folder in your home folder. Use while the tracker is closed is added when you open it again. Updating, reinstalling or removing the plugin keeps it. Each computer keeps its own progress.
+- **One limit:** Claude Code deletes logs older than 30 days by default, so if the tracker stays closed for over a month, some older Claude use can be missed.
+- **Starting over:** press **Reset progress** at the bottom of Details in the game.
+- **The numbers are estimates:** no AI company publishes water or electricity per token for these models. How the estimate is made is under [How it's estimated](#how-its-estimated).
+
 ## Use
 
 - After each reply: `AI Water Tracker: this reply took about 32 mL of water and 11 Wh. Today: 1.2 L.` Turn it off in the game, under Details > Connection.
@@ -56,13 +67,9 @@ Everything AI Water Tracker does happens on your computer. It makes no internet 
 - **Runs:** the two hooks above, both `node` scripts in `scripts/`. `/ai-water-tracker:open` starts a small server that answers only on your own computer (`127.0.0.1`, port 47321) and opens the page in a browser app window.
 - **Sends:** nothing. The links under Details in the game are to the published sources for the estimates, and open only if you click them.
 
-AI Water Tracker is made for Claude Code (and Cowork on your computer). In a claude.ai chat, plugin hooks don't run, so the after-reply line and the live count won't show there.
-
 ## How it's estimated
 
 AI Water Tracker reads only the token counts Claude Code and Codex save in their session logs (`~/.claude/projects` and `~/.codex/sessions`, or your `CODEX_HOME`). Each model step is counted once: Codex logs the same step again when its rate limits update or a session resumes, and a forked session or a subagent starts with a copy of its parent's log, so those copies are skipped. Electricity uses Simon P. Couch's estimates (January 2026): 390 Wh per million input tokens, 1,950 per million output tokens, 490 per million cache writes and 39 per million cache reads. Water uses OpenAI's ratio of about 2.8 mL per Wh, which includes water used to make the electricity. For Codex, OpenAI publishes energy per query, not per token, so AI Water Tracker uses Epoch AI's GPT-4o estimate: 240 Wh per million input tokens, 24 per million cached input tokens and 600 per million output tokens. Neither company has published per-token figures for these models, so treat all of these as estimates.
-
-AI Water Tracker counts from when you install it. Your progress is saved on your computer in the `.ai-water-tracker` folder in your home folder. Updating or reinstalling the plugin keeps it.
 
 ## Remove
 

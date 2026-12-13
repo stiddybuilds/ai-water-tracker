@@ -1,7 +1,7 @@
 {
   "name": "ai-water-tracker",
   "displayName": "AI Water Tracker",
-  "version": "0.5.5",
+  "version": "0.5.6",
   "description": "See the water and electricity your Claude Code and Codex use takes, live: a short line after each reply, and a water works game that fills as you code.",
   "author": {
     "name": "Stiddy Builds",

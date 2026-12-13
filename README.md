@@ -57,6 +57,18 @@ The stream widget is a clean view with just the water and one number in liters, 
 
 Press the stream widget button at the top of the app and it shrinks to the small stream view. To add it to OBS or Streamlabs, press **Stream link** in the stream view, copy the link, and add it as a Browser source. The background is see-through.
 
+## How it works and where
+
+After each reply, Claude Code and Codex save how many tokens it used on your computer. AI Water Tracker reads only those counts, turns them into electricity and water with published estimates, and pours that water into the containers.
+
+- **It counts:** Claude Code and Codex running on your own computer.
+- **It doesn't count:** Claude Code on the web, Codex cloud tasks, or chats on claude.ai or ChatGPT, because those run on other computers. Use from before you installed it doesn't count either.
+- **Saving:** progress saves on your computer as you go. Use while it's closed is added when you open it again. Updating or removing the plugin keeps it. Each computer keeps its own progress.
+- **One limit:** Claude Code deletes logs older than 30 days by default, so if the tracker stays closed for over a month, some older Claude use can be missed.
+- **Starting over:** press **Reset progress** at the bottom of Details in the game.
+
+The numbers are estimates. The [plugin's README](plugins/ai-water-tracker/README.md#how-its-estimated) explains how they're made.
+
 ## Privacy
 
 It reads only the token counts that Claude Code and Codex already save on your computer, never your prompts, code or files. Nothing leaves your computer.
