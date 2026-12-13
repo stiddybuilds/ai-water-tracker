@@ -1,0 +1,9 @@
+{
+  "name": "ai-water-tracker",
+  "version": "0.3.0",
+  "description": "See the water and electricity your Codex use takes: a short line after each reply, and a water works game that fills live as you code.",
+  "author": { "name": "Stiddy Builds" },
+  "license": "MIT",
+  "keywords": ["water", "energy", "usage", "game"],
+  "skills": "./skills/"
+}

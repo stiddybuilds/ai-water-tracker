@@ -1,0 +1,16 @@
+{
+  "name": "ai-water-tracker",
+  "displayName": "AI Water Tracker",
+  "version": "0.3.0",
+  "description": "See the water and electricity your Claude Code use takes, live: a short line after each reply, and a water works game that fills as you code.",
+  "author": {
+    "name": "Stiddy Builds"
+  },
+  "license": "MIT",
+  "keywords": [
+    "water",
+    "energy",
+    "usage",
+    "game"
+  ]
+}

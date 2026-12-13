@@ -1,0 +1,14 @@
+{
+  "name": "stiddy-builds",
+  "description": "Stiddy Builds plugins for Claude Code.",
+  "owner": {
+    "name": "Stiddy Builds"
+  },
+  "plugins": [
+    {
+      "name": "ai-water-tracker",
+      "source": "./plugins/ai-water-tracker",
+      "description": "See the water and electricity your Claude Code use takes, live: a short line after each reply, and a water works game that fills as you code."
+    }
+  ]
+}
