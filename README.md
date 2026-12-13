@@ -8,7 +8,7 @@ Every Claude Code and Codex reply takes electricity, and making electricity take
 
 The pump draws from a lake. Scroll up to see how much of it you've used.
 
-Using Codex too? It gets its own green wire under Claude's orange one, and both can spark at once. There's nothing extra to install: the Claude Code plugin reads Codex's logs on the same computer.
+Using Codex too? It gets its own green wire under Claude's orange one, and both can spark at once. There's nothing extra to install: the Claude Code plugin reads Codex's logs on the same computer. In the desktop app, each wire shows only once you've used that tool on your computer in the last 30 days, so a Codex-only setup shows just the green wire.
 
 <p align="center"><img src="docs/both.png" alt="Claude Code on an orange wire and Codex on a green wire, both sending a spark into the water works at once" width="760"></p>
 

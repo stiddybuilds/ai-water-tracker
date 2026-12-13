@@ -911,26 +911,42 @@ function drawDrain(g,now){
 const CARD={};let pill=null,rings=[],PILLS={},HKC=0;const LASTSRC={};
 // which AIs have a hookup: Claude always, Codex once it has sent anything here
 const hasCodex=()=>!!(S.by&&S.by.Codex&&S.by.Codex.ml>0)||evs.some(e=>aiOf(e)==='Codex')||!!(CARD.Codex&&CARD.Codex.list.length);
+// which AIs are hooked up right now
+const HOOKDAYS=30;
+function hookedAIs(){
+ const src=LIVE.src,live=(LIVE.mode==='desk'||LIVE.mode==='local')&&LIVE.state==='on'&&src;
+ if(!live)return{Claude:true,Codex:hasCodex()};
+ const used=ai=>evs.some(e=>aiOf(e)===ai)||!!(CARD[ai]&&CARD[ai].list.length);
+ const recent=n=>!!(src[n]&&src[n].files>0&&Date.now()-(src[n].last||0)<HOOKDAYS*864e5);
+ const o={Claude:LIVE.mode==='local'||recent('Claude Code')||recent('Cowork')||used('Claude'),Codex:recent('Codex')||used('Codex')};
+ if(!o.Claude&&!o.Codex)o.Claude=true;// nothing found yet: Claude Code, as before
+ o.live=1;return o;
+}
+// each hookup fades in or out, and slides to its place: alone in the middle, or Claude above and Codex below
+const HVIS={Claude:1,Codex:0},HOFF={Claude:0,Codex:0};let HLIVE=0;
 function drawHookups(g,mx0){
- const two=hasCodex(),sy=g.mcY;HKC+=((two?1:0)-HKC)*(RM?1:.12);if(!two&&HKC<.01)HKC=0;
+ const H=hookedAIs(),sy=g.mcY,both=H.Claude&&H.Codex,snap=!!H.live!==!!HLIVE,ez=RM||snap?1:.12;HLIVE=!!H.live;// connecting puts the right hookups up at once
+ for(const ai of['Claude','Codex']){HVIS[ai]+=((H[ai]?1:0)-HVIS[ai])*ez;if(!H[ai]&&HVIS[ai]<.01)HVIS[ai]=0;if(H[ai]&&HVIS[ai]>.99)HVIS[ai]=1;
+  const to=both?(ai==='Codex'?17:-17):0;HOFF[ai]+=(to-HOFF[ai])*ez;if(Math.abs(to-HOFF[ai])<.05)HOFF[ai]=to}
+ HKC=Math.min(HVIS.Claude,HVIS.Codex);
  ctx.font='500 12px Inter,system-ui,sans-serif';
- const one=(evs.length?evs[evs.length-1].src:lastEv&&lastEv.src)||'Claude Code';
- const names={Claude:HKC>0?(LASTSRC.Claude||'Claude Code'):one,Codex:'Codex'},ais=HKC>0?['Claude','Codex']:['Claude'];
+ const le=evs.length?evs[evs.length-1]:lastEv,one=le&&le.src&&aiOf(le)==='Claude'?le.src:(LASTSRC.Claude||'Claude Code');
+ const names={Claude:HKC>0?(LASTSRC.Claude||'Claude Code'):one,Codex:'Codex'},ais=['Claude','Codex'].filter(ai=>HVIS[ai]>0);
+ if(!ais.length){PILLS={};pill=null;return}
  const tot=ai=>HKC>0&&S.by&&S.by[ai]&&S.by[ai].ml>0?fmtV(S.by[ai].ml):'';
  const cw=Math.max(...ais.map(ai=>{let w=ctx.measureText(names[ai]).width+38;const t=tot(ai);if(t){ctx.font='500 11px Inter,system-ui,sans-serif';w+=ctx.measureText(t).width+14;ctx.font='500 12px Inter,system-ui,sans-serif'}return w}));
  const cx0=Math.max(10,Math.min(16,mx0-cw-12));PILLS={};
  if(mx0-cw-12<=4){pill=null;return}
- const gap=17*HKC;
- for(const ai of ais){const y=sy+(ai==='Codex'?gap:-gap),k=ai==='Codex'?HKC:1,col=AIC[ai],act=CARD[ai]&&CARD[ai].a>.01&&CARD[ai].list.length;
+ for(const ai of ais){const y=sy+HOFF[ai],k=HVIS[ai],col=AIC[ai],act=CARD[ai]&&CARD[ai].a>.01&&CARD[ai].list.length;
   ctx.save();ctx.globalAlpha=k;
   ctx.strokeStyle=A(C.i,.28);ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(cx0+cw,y);ctx.lineTo(mx0-10,y);ctx.stroke();
-  ctx.fillStyle=A(C.b,1);ctx.strokeStyle=HKC>0?A(col,.35):A(C.i,.16);ctx.beginPath();ctx.roundRect(cx0,y-14,cw,28,14);ctx.fill();ctx.stroke();
-  const lit=HKC>0?(act?1:.45):evs.length?1:.45,dc=HKC>0?col:evs.length?aiC(evs[evs.length-1]):aiC(lastEv);
+  ctx.fillStyle=A(C.b,1);ctx.strokeStyle=HKC>0||ai==='Codex'?A(col,.35):A(C.i,.16);ctx.beginPath();ctx.roundRect(cx0,y-14,cw,28,14);ctx.fill();ctx.stroke();
+  const lit=HKC>0?(act?1:.45):evs.length?1:.45,dc=HKC>0||ai==='Codex'?col:evs.length?aiC(evs[evs.length-1]):aiC(lastEv);
   ctx.fillStyle=A(dc,lit);ctx.beginPath();ctx.arc(cx0+14,y,3.5,0,7);ctx.fill();
   ctx.fillStyle=A(C.i,.85);ctx.textBaseline='middle';ctx.textAlign='left';ctx.fillText(names[ai],cx0+24,y+.5);
   const t=tot(ai);if(t){const nw=ctx.measureText(names[ai]).width;ctx.font='500 11px Inter,system-ui,sans-serif';ctx.fillStyle=A(C.m,1);ctx.fillText(t,cx0+24+nw+8,y+.5);ctx.font='500 12px Inter,system-ui,sans-serif'}
   ctx.restore();PILLS[ai]={x:cx0,y,w:cw,x2:mx0-10,k}}
- pill=PILLS.Claude;
+ pill=PILLS.Claude||PILLS.Codex;
 }
 const easeOut=t=>1-(1-t)**3,backOut=t=>{const c=1.7;return 1+(c+1)*(t-1)**3+c*(t-1)**2};
 function stepCards(dt){
@@ -974,7 +990,7 @@ function drawWire(now){
  const act=Object.keys(CARD).filter(k=>CARD[k].a>.01&&CARD[k].list.length).sort((a,b)=>CARD[a].list[CARD[a].list.length-1].at-CARD[a].clock-(CARD[b].list[CARD[b].list.length-1].at-CARD[b].clock));
  if(!act.length)return;
  ctx.save();ctx.lineCap='round';
- const two=!!PILLS.Codex;
+ const two=!!(PILLS.Codex&&PILLS.Claude);
  for(const ai of act){const c=CARD[ai],col=AIC[ai]||C.w,P=PILLS[ai]||pill,x1=P.x+P.w,x2=P.x2,y=P.y,len=x2-x1;
   // the wire stays lit while the reply is going
   ctx.globalAlpha=c.a;ctx.strokeStyle=A(col,.35+.15*(RM?0:Math.sin(now/300)));ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(x1,y);ctx.lineTo(x2,y);ctx.stroke();
