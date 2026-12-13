@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AI Water Tracker</title>
 <script type="application/json" id="claude-artifacts-manifest">{"permissions": ["full-access", "menu-bar"]}</script>
-<meta name="claude:search" content="A calm incremental game that turns the estimated water and electricity used by your AI coding sessions into a realistic water system with dynamic water sounds. A pump pulls water from a small lake with a fisherman in a rowboat and pushes it out of a pipe with simple particle physics, filling a row of containers from a medicine cup to a coffee mug, 2-liter soda bottle, bucket, bathtub, hot tub and backyard pool. Filled containers stay full so you can look back at them. Small prompts drip, normal ones stream and huge ones gush. Minimal interface with a details panel. Installed as a desktop app from the Claude desktop app, it follows your real Claude Code, Cowork and Codex token use on your computer, live, and can show today's water in the menu bar.">
+<meta name="claude:search" content="A calm incremental game that turns the estimated water and electricity used by your AI coding sessions into a realistic water system with dynamic water sounds. A pump pulls water from a small lake with a fisherman in a rowboat and pushes it out of a pipe with simple particle physics, filling a row of containers from a medicine cup to a coffee mug, 2-liter soda bottle, bucket, bathtub, hot tub and backyard pool. Filled containers stay full so you can look back at them. Small prompts drip, normal ones stream and huge ones gush. Minimal interface with a details panel. Installed as a desktop app from the Claude desktop app, it follows your real Claude Code and Cowork token use on your computer, live, and can show today's water in the menu bar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -201,7 +201,7 @@ kbd{font:500 12px Inter,sans-serif;border:1px solid var(--line);border-radius:5p
         <p class="mute" id="lvTxt">Open AI Water Tracker in the Claude desktop app to follow your own use.</p>
         <div id="lvSrc" hidden></div>
         <p class="note" id="lvStat" aria-live="polite"></p>
-        <p class="note" id="lvMiss" hidden>Counts Claude Code, Cowork and Codex on this computer. Chats in Claude apps and anything that runs in the cloud aren’t saved on this computer, so they aren’t counted.</p>
+        <p class="note" id="lvMiss" hidden>Counts Claude Code and Cowork on this computer. Chats in Claude apps and anything that runs in the cloud aren’t saved on this computer, so they aren’t counted.</p>
         <div class="btns"><button class="btn" type="button" id="lvBtn" hidden></button></div>
         <label class="sw" id="lineSw" style="margin-top:10px" hidden>Show a line in Claude Code after each reply <input type="checkbox" id="lineT" checked></label>
       </div>
@@ -216,7 +216,6 @@ kbd{font:500 12px Inter,sans-serif;border:1px solid var(--line);border-radius:5p
           <button class="btn" type="button" data-k="long">Long answer</button>
           <button class="btn" type="button" data-k="code">Claude Code turn</button>
           <button class="btn" type="button" data-k="huge">Huge agent run</button>
-          <button class="btn" type="button" data-k="codex">Codex turn</button>
           <button class="btn" type="button" data-k="day">A day of vibe coding</button>
           <button class="btn" type="button" data-k="year">A year of vibe coding</button>
         </div>
@@ -230,8 +229,8 @@ kbd{font:500 12px Inter,sans-serif;border:1px solid var(--line);border-radius:5p
             <thead><tr><th>Event</th><th>Electricity</th><th>Water</th><th>Looks like</th></tr></thead>
             <tbody id="dEst"></tbody>
           </table>
-          <p class="note">Chat message: between OpenAI's published median of 0.33 Wh and Google's 0.24 Wh. Claude Code turn: Zeke Hausfather's estimate of about 150 Wh per prompt (range 60 to 290). Long answer and huge agent run are our assumptions. Codex turns: AI Water Tracker's demo uses 25 to 160 Wh. Water: OpenAI's ratio of 0.91 mL per 0.33 Wh, about 2.8 mL per Wh, which includes water used to make the electricity. Anthropic hasn't published Claude's figures.</p>
-          <p class="note">Live use: each reply's real token counts, priced with Simon P. Couch's estimates of 390 Wh per million input tokens, 1,950 per million output tokens, 490 per million cache writes and 39 per million cache reads. Codex turns use OpenAI's figures where they exist: OpenAI publishes energy per query, not per token, so AI Water Tracker takes Epoch AI's GPT-4o estimate of about 0.3 Wh for a 500-token reply and 2.4 Wh for a 10,000-token input, which works out to 600 Wh per million output tokens, 240 per million input tokens and 24 per million cached input tokens. Chats in the Claude and ChatGPT apps aren't saved on your computer, so AI Water Tracker can't count them.</p>
+          <p class="note">Chat message: between OpenAI's published median of 0.33 Wh and Google's 0.24 Wh. Claude Code turn: Zeke Hausfather's estimate of about 150 Wh per prompt (range 60 to 290). Long answer and huge agent run are our assumptions. Water: OpenAI's ratio of 0.91 mL per 0.33 Wh, about 2.8 mL per Wh, which includes water used to make the electricity. Anthropic hasn't published Claude's figures.</p>
+          <p class="note">Live use: each reply's real token counts, priced with Simon P. Couch's estimates of 390 Wh per million input tokens, 1,950 per million output tokens, 490 per million cache writes and 39 per million cache reads. Chats in the Claude apps aren't saved on your computer, so AI Water Tracker can't count them.</p>
           <p class="note">There are three lakes, each bigger than the last: Mill pond (25,000 L, about a year of intense agentic coding at 150 Claude Code turns a day), Alder lake (250,000 L) and Hill reservoir (5,000,000 L). As each one drains, the plants around it brown and wilt, the animals leave, and then the pump moves on to the next. Sizes are scaled down and depths exaggerated so you can see the level. After the backyard pool come an Olympic swimming pool (2,500,000 L) and a 4,000,000 L public water reserve. Each time the reserve fills, the town drinks it down, your prestige goes up by one, and you fill it again.</p>
           <label class="sw" style="margin-top:6px">Count water used to make the electricity <input type="checkbox" id="plant" checked></label>
           <ul class="src">
@@ -254,7 +253,7 @@ kbd{font:500 12px Inter,sans-serif;border:1px solid var(--line);border-radius:5p
 <span class="probe" id="cW" style="color:var(--water)"></span><span class="probe" id="cI" style="color:var(--ink)"></span><span class="probe" id="cP" style="color:var(--panel)"></span><span class="probe" id="cB" style="color:var(--bg)"></span><span class="probe" id="cM" style="color:var(--mute)"></span>
 
 <script>
-// AI Water Tracker live core: reads Claude Code and Codex session logs (JSONL) and adds up real token use.
+// AI Water Tracker live core: reads Claude Code session logs (JSONL) and adds up real token use.
 // Shared by the desktop app page and the plugins. Only token counts are read, and nothing leaves the computer.
 (function(g){
 // Claude: Wh per million tokens, Simon P. Couch (Jan 2026)
@@ -345,7 +344,7 @@ const LAKES=[{n:'Mill pond',cap:25e6},{n:'Alder lake',cap:250e6},{n:'Hill reserv
 const lakeOf=k=>k<3?LAKES[k]:{n:`Hill reservoir ${k-1}`,cap:LAKES[2].cap};
 let lakeSwap=null,lkView=null;
 const PL=[{n:'AA battery',cap:2.7},{n:'Phone battery',cap:15},{n:'Laptop battery',cap:60},{n:'E-bike battery',cap:500},{n:'A US home for a day',cap:29000},{n:'Electric car battery',cap:75000}];
-const SIZES={chat:{n:'Chat message',wh:()=>.35*rnd(.6,1.4),src:'Claude'},long:{n:'Long answer',wh:()=>1.5*rnd(.7,1.3),src:'Claude'},code:{n:'Claude Code turn',wh:()=>rnd(40,260),src:'Claude Code'},huge:{n:'Huge agent run',wh:()=>rnd(600,1500),src:'Claude Code'},codex:{n:'Codex turn',wh:()=>rnd(25,160),src:'Codex'}};
+const SIZES={chat:{n:'Chat message',wh:()=>.35*rnd(.6,1.4),src:'Claude'},long:{n:'Long answer',wh:()=>1.5*rnd(.7,1.3),src:'Claude'},code:{n:'Claude Code turn',wh:()=>rnd(40,260),src:'Claude Code'},huge:{n:'Huge agent run',wh:()=>rnd(600,1500),src:'Claude Code'}};
 const KEY='tidemark-v4';
 const def=()=>({prompts:0,water:0,wh:0,drawn:0,wl:0,wv:0,pend:0,filled:[],plant:true,auto:true,sound:true,vol:.7,first:0,by:{},lakes:0,ld:0,towers:0,dry:[]});
 let S=def();
@@ -783,7 +782,7 @@ const AIC={Claude:[222,124,90],Codex:[24,168,132]};
 const aiOf=e=>e?e.ai||(e.src==='Codex'?'Codex':'Claude'):'Claude';
 const aiC=e=>AIC[aiOf(e)]||C.w;
 function addBy(ai,ml,wh){S.by=S.by||{};const b=S.by[ai]||(S.by[ai]={ml:0,wh:0});b.ml+=ml;b.wh+=wh}
-const byList=by=>Object.entries(by||{}).filter(([k,v])=>v.ml>0).sort((a,b)=>b[1].ml-a[1].ml);
+const byList=by=>Object.entries(by||{}).filter(([k,v])=>v.ml>0&&k!=='Codex').sort((a,b)=>b[1].ml-a[1].ml);
 let tagA=0,tagTxt='',tagCols=[];
 function stepTag(dt){
  const on=procEvs.length?procEvs:evs.filter(e=>e.t<.4+e.proc);
@@ -820,7 +819,7 @@ function aiUI(){
  const el=$('dAI');if(!el)return;const L=byList(S.by),tot=L.reduce((s,[k,v])=>s+v.ml,0);
  const day=typeof LD!=='undefined'&&LD.day.d===dayKey()?LD.day.by||{}:{},DL=byList(day);
  const key=L.map(([k,v])=>k+fmtV(v.ml)).join()+'|'+DL.map(([k,v])=>k+fmtV(v.ml)).join();if(el.dataset.k===key)return;el.dataset.k=key;
- if(!tot){el.innerHTML='';return}
+ if(!tot||L.length<2){el.innerHTML='';return}
  const bar=L.map(([k,v])=>`<i style="width:${(v.ml/tot*100).toFixed(2)}%;background:rgb(${AIC[k]||C.w})"></i>`).join('');
  const row=(l,t)=>l.map(([k,v])=>`<span><b style="color:rgb(${AIC[k]||C.w})">●</b> ${k} ${fmtV(v.ml)}${t?` (${Math.round(v.ml/t*100)}%)`:''}</span>`).join(' ');
  el.innerHTML=`<div class="aib">${bar}</div><p class="note">${row(L,tot)}</p>`+(DL.length?`<p class="note">Today: ${row(DL,0)}</p>`:'');
@@ -892,7 +891,48 @@ function cardBox(ai,g){
 function drawCards(g,now){
  // a ring pulse at the source tag each time a prompt comes in
  if(pill)for(const r of rings){const k=easeOut(clamp(r.t/1.1)),pad=k*14;ctx.strokeStyle=A(AIC[r.ai]||C.w,.75*(1-k));ctx.lineWidth=2.2;ctx.beginPath();ctx.roundRect(pill.x-pad,pill.y-14-pad,pill.w+pad*2,28+pad*2,14+pad);ctx.stroke()}
+ if(pill&&pill.x2-pill.x-pill.w>=140){drawWire(now);return}
  for(const ai of Object.keys(CARD).sort()){const c=CARD[ai];if(c.a<.01||!c.list.length)continue;drawCard(ai,c,g,now)}
+}
+// the wire from the AI's hookup to the factory: each step sparks at the hookup and a pulse runs along the wire;
+// above the wire, one short line says what came in
+const PT=.75;
+function drawWire(now){
+ const x1=pill.x+pill.w,x2=pill.x2,y=pill.y,len=x2-x1;
+ const act=Object.keys(CARD).filter(k=>CARD[k].a>.01&&CARD[k].list.length).sort((a,b)=>CARD[a].list[CARD[a].list.length-1].at-CARD[a].clock-(CARD[b].list[CARD[b].list.length-1].at-CARD[b].clock));
+ if(!act.length)return;
+ ctx.save();ctx.lineCap='round';
+ for(const ai of act){const c=CARD[ai],col=AIC[ai]||C.w;
+  // the wire stays lit while the reply is going
+  ctx.globalAlpha=c.a;ctx.strokeStyle=A(col,.35+.15*(RM?0:Math.sin(now/300)));ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(x1,y);ctx.lineTo(x2,y);ctx.stroke();
+  for(const q of c.list){const t=c.clock-q.at;if(t<0||t>PT+.5)continue;
+   // spark at the hookup
+   if(t<.4&&!RM){const k=t/.4;ctx.globalAlpha=c.a*(1-k);ctx.strokeStyle=A(col,1);ctx.lineWidth=1.6;ctx.shadowColor=A(col,1);ctx.shadowBlur=10;
+    for(let i=0;i<6;i++){const an=i/6*Math.PI*2+q.at*7,r0=6+10*k,r1=r0+5+5*(1-k);ctx.beginPath();ctx.moveTo(x1+Math.cos(an)*r0,y+Math.sin(an)*r0);ctx.lineTo(x1+Math.cos(an)*r1,y+Math.sin(an)*r1);ctx.stroke()}ctx.shadowBlur=0}
+   // the pulse: a bright, slightly crackling head with a fading tail
+   if(t<PT){const k=t/PT,hx=x1+len*(k<.5?2*k*k:1-(-2*k+2)**2/2),tl=Math.min(90,len*.4);
+    const gr=ctx.createLinearGradient(hx-tl,0,hx,0);gr.addColorStop(0,A(col,0));gr.addColorStop(1,A(col,.9));
+    ctx.globalAlpha=c.a;ctx.strokeStyle=gr;ctx.lineWidth=4.5;ctx.shadowColor=A(col,.9);ctx.shadowBlur=RM?0:10;ctx.beginPath();ctx.moveTo(Math.max(x1,hx-tl),y);ctx.lineTo(hx,y);ctx.stroke();
+    ctx.shadowColor=A(col,1);ctx.shadowBlur=RM?0:18;ctx.strokeStyle='rgba(255,255,255,.95)';ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(hx-24,y);
+    for(let i=1;i<=6;i++){const j=RM?0:Math.sin(now/23+i*2.1+q.at*5)*4.5;ctx.lineTo(hx-24+i*4,y+(i<6?j:0))}ctx.stroke();
+    ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(hx,y,3.2,0,7);ctx.fill();ctx.fillStyle=A(col,.55);ctx.beginPath();ctx.arc(hx,y,7,0,7);ctx.fill();ctx.shadowBlur=0}
+   // a small flash where it reaches the factory
+   else{const k=(t-PT)/.5;ctx.globalAlpha=c.a*(1-k);ctx.fillStyle=A(col,.5);ctx.beginPath();ctx.arc(x2,y,4+10*k,0,7);ctx.fill()}
+  }
+ }
+ // the label above the wire, for the reply that came in last
+ const ai=act[act.length-1],c=CARD[ai],col=AIC[ai]||C.w,L=c.list,V=cardVals(c,true),steps=cardSteps(L),wk=cardWorking(c),last=L[L.length-1];
+ const done=c.clock>=Math.max(...L.map(q=>q.at+.4+q.e.proc));
+ const st=wk?(steps>1?`working · step ${steps}`:'working'):!done?'working':steps>1?`done · ${steps} steps`:'done';
+ const room=len-14,lx=x1+12,show=clamp(c.clock/.3);
+ ctx.globalAlpha=c.a*show;ctx.textAlign='left';ctx.textBaseline='alphabetic';
+ ctx.font='600 11px Inter,system-ui,sans-serif';ctx.fillStyle=A(col,1);const nm=ai+' ';ctx.fillText(nm,lx,y-27,room);
+ const nw=Math.min(room,ctx.measureText(nm).width);ctx.fillStyle=A(C.m,1);ctx.fillText('· '+st,lx+nw,y-27,room-nw);
+ const tok=fmtTok(V.tok)+' tokens';ctx.font='700 14px Inter,system-ui,sans-serif';ctx.fillStyle=A(C.i,.95);ctx.fillText(tok,lx,y-10,room);
+ const tw=ctx.measureText(tok).width;
+ if(V.ml>0&&tw+70<room){const sr=Math.max(...L.map(q=>q.at+.4+q.e.proc).filter(r=>r<=c.clock),-9),k=clamp((c.clock-sr)/.35);ctx.fillStyle=A(C.m,1);ctx.fillText(' → ',lx+tw,y-10);const aw=ctx.measureText(' → ').width;
+  ctx.fillStyle=A(C.w,1);ctx.shadowColor=A(C.w,.8);ctx.shadowBlur=RM?0:8*(1-k);ctx.fillText(fmtV(V.ml),lx+tw+aw,y-10,room-tw-aw);ctx.shadowBlur=0}
+ ctx.restore();
 }
 function drawCard(ai,c,g,now){
  const L=c.list,q=L[L.length-1],e=q.e,col=AIC[ai]||C.w,B=cardBox(ai,g),{x,y,w,h}=B,t=c.clock-q.at,V=cardVals(c,true);
@@ -928,7 +968,7 @@ function drawCard(ai,c,g,now){
 // connection: which AIs the app is hooked up to, shown like pairing a Bluetooth device.
 // A "Connected" card when tracking starts (and when a new AI shows up later), a status light in the Live pill
 // that blinks on every check, and a line for each AI in the details panel.
-const SRCS=['Claude Code','Codex','Cowork'],OK=[52,199,89];
+const SRCS=['Claude Code','Cowork'],OK=[52,199,89];
 const OFF=new Set((()=>{try{return JSON.parse(localStorage.getItem('awt-off')||'[]')}catch(e){return[]}})());
 function setOff(n,off){off?OFF.add(n):OFF.delete(n);try{localStorage.setItem('awt-off',JSON.stringify([...OFF]))}catch(e){}connUI()}
 let PAIR=null;
@@ -969,7 +1009,7 @@ function drawPair(g,now){
  const nf=rows.filter(s=>s.found).length;
  ctx.fillText(!found?'Connecting…':P.first?(nf?'Connected':'Nothing found yet'):rows.map(s=>s.n).join(' and ')+' connected',x+60,y+33,w-72);
  ctx.font='500 12px Inter,system-ui,sans-serif';ctx.fillStyle=A(C.m,1);
- ctx.fillText(!found?'Looking for Claude Code and Codex':nf?'Tracking every prompt on this computer':'Use Claude Code, Codex or both and it shows up',x+60,y+51,w-72);
+ ctx.fillText(!found?'Looking for Claude Code':nf?'Tracking every prompt on this computer':'Use Claude Code and it shows up',x+60,y+51,w-72);
  rows.forEach((s,i)=>{const ry=y+80+i*26,q=RM?1:clamp((t-(P.first?1.15:.6)-i*.18)/.3);if(q<=0)return;ctx.globalAlpha=a*q;
   ctx.fillStyle=A(C.i,.06);ctx.beginPath();ctx.roundRect(x+12,ry-15,w-24,22,8);ctx.fill();
   const on=s.found,dc=on?OK:[150,156,165];ctx.fillStyle=A(dc,1);ctx.shadowColor=A(dc,.9);ctx.shadowBlur=on&&!RM?6:0;ctx.beginPath();ctx.arc(x+26,ry-4,4,0,7);ctx.fill();ctx.shadowBlur=0;
@@ -1140,10 +1180,9 @@ function draw(now){
  const mx0=CW/2-g.mW/2;ctx.font='500 12px Inter,system-ui,sans-serif';
  const lbl=(evs.length?evs[evs.length-1].src:lastEv&&lastEv.src)||'Claude Code',cw=ctx.measureText(lbl).width+38,cx0=Math.max(10,Math.min(16,mx0-cw-12)),sy=g.mcY;
  if(mx0-cw-12>4){ctx.strokeStyle=A(C.i,.28);ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(cx0+cw,sy);ctx.lineTo(mx0-10,sy);ctx.stroke();
-  for(const e of evs)if(e.t<.4){const x=lerp(cx0+cw,mx0,e.t/.4);ctx.fillStyle=A(aiC(e),1);ctx.beginPath();ctx.arc(x,sy,3,0,7);ctx.fill()}
   ctx.fillStyle=A(C.b,1);ctx.strokeStyle=A(C.i,.16);ctx.beginPath();ctx.roundRect(cx0,sy-14,cw,28,14);ctx.fill();ctx.stroke();
   ctx.fillStyle=evs.length?A(aiC(evs[evs.length-1]),1):A(aiC(lastEv),.45);ctx.beginPath();ctx.arc(cx0+14,sy,3.5,0,7);ctx.fill();
-  ctx.fillStyle=A(C.i,.85);ctx.textBaseline='middle';ctx.fillText(lbl,cx0+24,sy+.5);drawSplit(cx0,sy,mx0-cx0-14);pill={x:cx0,y:sy,w:cw}}else pill=null;
+  ctx.fillStyle=A(C.i,.85);ctx.textBaseline='middle';ctx.fillText(lbl,cx0+24,sy+.5);drawSplit(cx0,sy,mx0-cx0-14);pill={x:cx0,y:sy,w:cw,x2:mx0-10}}else pill=null;
  drawMachine(g,now);drawTag(g);drawDrain(g,now);
  // stations: filled ones keep their water so you can look back at them
  for(let i=Math.max(0,Math.floor(camI)-2);i<=Math.min(WL.length-1,Math.ceil(camI)+2);i++){
@@ -1379,7 +1418,7 @@ $('plant').addEventListener('change',e=>{S.plant=e.target.checked;ladKey='';save
 let armed=0;$('reset').addEventListener('click',e=>{const b=e.currentTarget;if(!armed){armed=1;b.textContent='Tap again to reset';b.classList.add('warn');setTimeout(()=>{armed=0;b.textContent='Reset progress';b.classList.remove('warn')},3000);return}
  armed=0;b.textContent='Reset progress';b.classList.remove('warn');const keep={auto:S.auto,plant:S.plant,sound:S.sound,vol:S.vol,intro:S.intro,real:S.real,tour:S.tour};S=Object.assign(def(),keep);lakeSwap=null;for(const q in NT)delete NT[q];evs=[];jobs=[];cur=null;PS=[];BU=[];SPK=[];carry=0;look=null;trans=null;lastEv=null;camI=0;hw.fill(0);vw.fill(0);ladKey='';save()});
 
-// live: real Claude Code, Cowork and Codex use on this computer (desktop app, or the Claude Code plugin's local page)
+// live: real Claude Code and Cowork use on this computer (desktop app, or the Claude Code plugin's local page)
 const TM=window.TMCORE,LKEY='tidemark-live-v1';
 let D=null,LIVE={mode:'',state:'',files:new Map(),seen:new Map(),home:'',plat:'',busy:0,disc:0,coldI:0,err:'',sessions:0,timer:0};
 let LD=(()=>{try{return JSON.parse(localStorage.getItem(LKEY)||'null')||{}}catch(e){return{}}})();
@@ -1410,9 +1449,9 @@ function roots(){
  const h=LIVE.home,E=LIVE.env||{},r=[[h+'/.claude/projects',3]],cx=E.codex||h+'/.codex';
  if(E.claude)r.push([E.claude+'/projects',3]);
  const app=LIVE.plat==='darwin'?h+'/Library/Application Support/Claude':LIVE.plat==='win32'?h+'/AppData/Roaming/Claude':h+'/.config/Claude';
- r.push([app+'/local-agent-mode-sessions',9],[app+'/claude-code-sessions',6],[cx+'/sessions',4],[cx+'/archived_sessions',4]);return r;
+ r.push([app+'/local-agent-mode-sessions',9],[app+'/claude-code-sessions',6],);return r;
 }
-const srcOf=p=>p.includes('/.codex/')||/\/(archived_)?sessions\/.*rollout-/.test(p)?'Codex':p.includes('local-agent-mode-sessions')?'Cowork':'Claude Code';
+const srcOf=p=>p.includes('local-agent-mode-sessions')?'Cowork':'Claude Code';
 const UID=/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i;
 const keyOf=p=>{const m=UID.exec(p.slice(p.lastIndexOf('/')+1));return m?'id:'+m[0].toLowerCase():p};
 async function discover(first){
@@ -1433,7 +1472,7 @@ async function discover(first){
  saveLD();
 }
 // sessions and last use for each AI, for the connection card and the details panel
-function srcCount(){const o={};for(const n of['Claude Code','Codex','Cowork'])o[n]={files:0,last:0,dir:LIVE.src&&LIVE.src[n]&&LIVE.src[n].dir};for(const[p,f]of LIVE.files){const v=o[srcOf(p)];v.files++;v.last=Math.max(v.last,f.mt||0)}LIVE.src=o}
+function srcCount(){const o={};for(const n of['Claude Code','Cowork'])o[n]={files:0,last:0,dir:LIVE.src&&LIVE.src[n]&&LIVE.src[n].dir};for(const[p,f]of LIVE.files){const v=o[srcOf(p)];v.files++;v.last=Math.max(v.last,f.mt||0)}LIVE.src=o}
 const shq=s=>"'"+s.replace(/'/g,"'\\''")+"'";
 async function tail(p,off,len){
  let cmd;
@@ -1498,7 +1537,7 @@ async function startDesk(){LIVE.home=(await D.os.homedir()).replace(/\\/g,'/');a
 async function tray(){
  if(LIVE.mode!=='desk'||LIVE.state!=='on'||LIVE.tray===0)return;
  try{if(LIVE.tray==null)LIVE.tray=(await D.permissions.state('menu-bar'))==='granted'?1:0;if(!LIVE.tray)return;
-  await D.tray.set({icon:trayIcon(),title:(LD.day.d===dayKey()?fmtV(LD.day.ml):'0 mL')+' today',toolTip:'Water and electricity estimated from your Claude Code and Codex use today',click:()=>D.window.show()})}catch(e){LIVE.tray=0}
+  await D.tray.set({icon:trayIcon(),title:(LD.day.d===dayKey()?fmtV(LD.day.ml):'0 mL')+' today',toolTip:'Water and electricity estimated from your Claude Code use today',click:()=>D.window.show()})}catch(e){LIVE.tray=0}
 }
 function trayIcon(){const c=document.createElement('canvas');c.width=c.height=36;const x=c.getContext('2d');x.fillStyle='#000';x.beginPath();x.moveTo(18,3);x.bezierCurveTo(10,14,6,20,6,24);x.arc(18,24,12,Math.PI,0,true);x.bezierCurveTo(30,20,26,14,18,3);x.fill();return c.toDataURL('image/png')}
 function appIcon(){
@@ -1572,14 +1611,14 @@ function liveUI(){welcomeUI();
  b.hidden=true;s.textContent='';
  const lp=$('livePill');lp.hidden=LIVE.state!=='on';if(lp.classList)lp.classList.toggle('warn',!!LIVE.err||!!LIVE.beat&&Date.now()-LIVE.beat>15000);connUI();
  if(LIVE.state==='on'){
-  t.textContent=LIVE.mode==='local'?'Connected to Claude Code and Codex on this computer.':'Connected to Claude Code, Cowork and Codex on this computer. Only token counts are read, and nothing leaves your computer.';
-  const sp=byList(day.by);s.textContent=`Today: ${fmtV(day.ml)} and ${fmtE(day.wh)} from ${n0(day.tok)} tokens and ${n0(day.n)} prompts`+(sp.length>1?` (${sp.map(([k,v])=>k+' '+fmtV(v.ml)).join(', ')})`:sp.length?`, all from ${sp[0][0]}`:'')+'.'+(LIVE.err?' '+LIVE.err:'');
+  t.textContent=LIVE.mode==='local'?'Connected to Claude Code on this computer.':'Connected to Claude Code and Cowork on this computer. Only token counts are read, and nothing leaves your computer.';
+  const sp=byList(day.by);s.textContent=`Today: ${fmtV(day.ml)} and ${fmtE(day.wh)} from ${n0(day.tok)} tokens and ${n0(day.n)} prompts`+''+'.'+(LIVE.err?' '+LIVE.err:'');
   return;
  }
  if(LIVE.mode==='desk'){
-  if(LIVE.state==='denied'){t.textContent='AI Water Tracker needs full access to read Claude Code’s and Codex’s session logs on this computer. You turned it off.';b.textContent='Change permissions';b.onclick=()=>D.permissions.manage().then(boot,()=>{});b.hidden=false;return}
+  if(LIVE.state==='denied'){t.textContent='AI Water Tracker needs full access to read Claude Code’s session logs on this computer. You turned it off.';b.textContent='Change permissions';b.onclick=()=>D.permissions.manage().then(boot,()=>{});b.hidden=false;return}
   if(LIVE.state==='blocked'){t.textContent='This copy of AI Water Tracker can’t read files on this computer. Your Claude organization may not allow it for this app.';return}
-  t.textContent='Connect to count your Claude Code, Cowork and Codex use from now on. Only token counts are read, and nothing leaves your computer.';
+  t.textContent='Connect to count your Claude Code and Cowork use from now on. Only token counts are read, and nothing leaves your computer.';
   b.textContent='Connect';b.onclick=connect;b.hidden=false;if(LIVE.err)s.textContent=LIVE.err;return;
  }
  if(LIVE.mode==='install'){t.textContent='Install AI Water Tracker as an app from the Claude desktop app to follow your own use. This is a demo until then.';
@@ -1606,7 +1645,7 @@ async function boot0(){
  LIVE.mode=LIVE.inst==='available'||LIVE.inst==='installed'?'install':'';liveUI();
 }
 const demoOK=()=>LIVE.ready&&LIVE.mode!=='desk'&&LIVE.mode!=='local';
-let autoT=0;function auto(){clearTimeout(autoT);autoT=setTimeout(()=>{if(S.auto&&demoOK()&&!document.hidden){const r=Math.random();send(r<.66?'chat':r<.82?'long':r<.91?'codex':r<.99?'code':'huge')}auto()},4000+Math.random()*5000)}
+let autoT=0;function auto(){clearTimeout(autoT);autoT=setTimeout(()=>{if(S.auto&&demoOK()&&!document.hidden){const r=Math.random();send(r<.66?'chat':r<.86?'long':r<.99?'code':'huge')}auto()},4000+Math.random()*5000)}
 let uiT=0;function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;step(dt,now);draw(now);if(now-uiT>150){uiT=now;ui()}requestAnimationFrame(loop)}
 function start(d){
  try{const j=d&&d.prompts!=null?d:JSON.parse(localStorage.getItem(KEY)||'null');if(j){S=Object.assign(def(),j);if(j.ld==null){S.ld=S.drawn;drainLake();lakeSwap=null}}}catch(e){}

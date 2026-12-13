@@ -1,4 +1,4 @@
-// AI Water Tracker live core: reads Claude Code and Codex session logs (JSONL) and adds up real token use.
+// AI Water Tracker live core: reads Claude Code session logs (JSONL) and adds up real token use.
 // Shared by the desktop app page and the plugins. Only token counts are read, and nothing leaves the computer.
 (function(g){
 // Claude: Wh per million tokens, Simon P. Couch (Jan 2026)

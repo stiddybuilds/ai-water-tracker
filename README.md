@@ -2,18 +2,24 @@
 
 **See how much water your AI coding uses, as it happens.**
 
-Every Claude Code or Codex reply takes electricity, and making electricity takes water. AI Water Tracker turns your use into water you can watch, filling one container after another as you work.
+Every Claude Code reply takes electricity, and making electricity takes water. AI Water Tracker turns your use into water you can watch, filling one container after another as you work.
 
-<p align="center"><img src="docs/app.png" alt="A Claude reply filling a 2-liter bottle, with its tokens, electricity and water shown on a card" width="760"></p>
+<p align="center"><img src="docs/app.png" alt="A spark runs along the wire from Claude Code to the water works, with the reply's tokens and water written above it" width="760"></p>
+
+The pump draws from a lake. Scroll up to see how much of it you've used.
+
+<p align="center"><img src="docs/lake.png" alt="The full app: the lake with a fisherman, and the water works and pipe beneath it" width="760"></p>
 
 ## Install
 
-In Claude Code, type these two lines, then restart Claude Code:
+In Claude Code, type these two lines where you normally talk to Claude, pressing Enter after each, then restart Claude Code:
 
 ```
 /plugin marketplace add stiddybuilds/ai-water-tracker-repo
 /plugin install ai-water-tracker@stiddy-builds
 ```
+
+<p align="center"><img src="docs/install.png" alt="Where to type the two install lines in Claude Code" width="640"></p>
 
 Type `/ai-water-tracker:open` to open it. It needs Node.js 18 or newer, which most Claude Code setups already have.
 
@@ -25,11 +31,9 @@ The stream widget is a clean view with just the water and one number in liters, 
 
 To add it to OBS or Streamlabs, press the stream widget button at the top of the app, copy the link, and add it as a Browser source. The background is see-through.
 
-<p align="center"><img src="docs/every-container.png" alt="The widget with each container, from a measuring cup to a water tower" width="720"></p>
-
 ## Privacy
 
-It reads only the token counts that Claude Code and Codex already save on your computer, never your prompts, code or files. Nothing leaves your computer.
+It reads only the token counts that Claude Code already saves on your computer, never your prompts, code or files. Nothing leaves your computer.
 
 ## Remove it
 

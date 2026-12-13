@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Serves the AI Water Tracker game on this computer only (127.0.0.1) and feeds it your Claude Code and Codex use.
+// Serves the AI Water Tracker game on this computer only (127.0.0.1) and feeds it your Claude Code use.
 //   node server.js --open   start it if needed, then open it in your browser
 //   node server.js --serve  run the server in the foreground
 //   node server.js --hook   (Claude Code start) open it quietly, only if "Keep the stream link ready" is on

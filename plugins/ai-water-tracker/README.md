@@ -1,6 +1,6 @@
 # AI Water Tracker for Claude Code
 
-AI Water Tracker turns your real Claude Code use into water you can see. After each reply, Claude Code shows a short line with the water and electricity that reply took, plus today's total. Run `/ai-water-tracker:open` to open the AI Water Tracker game in your browser: a pump pulls water from a lake and fills containers, from a medicine cup to a public water reserve, live as you code. If you also use Codex, the game counts it too and shows how much water came from each AI; for a line after each Codex reply, see the AI Water Tracker for Codex plugin in this repository.
+AI Water Tracker turns your real Claude Code use into water you can see. After each reply, Claude Code shows a short line with the water and electricity that reply took, plus today's total. Run `/ai-water-tracker:open` to open the AI Water Tracker game in your browser: a pump pulls water from a lake and fills containers, from a medicine cup to a public water reserve, live as you code.
 
 ## Install
 
@@ -25,7 +25,7 @@ Press the stream widget button (top right) or open the page's address with `#str
 
 ## How it's estimated
 
-AI Water Tracker reads only the token counts Claude Code and Codex save in their session logs (`~/.claude/projects` and `~/.codex/sessions`). Nothing is sent anywhere. Electricity uses Simon P. Couch's estimates (January 2026): 390 Wh per million input tokens, 1,950 per million output tokens, 490 per million cache writes and 39 per million cache reads. Water uses OpenAI's ratio of about 2.8 mL per Wh, which includes water used to make the electricity. Anthropic hasn't published Claude's own figures, so treat these as estimates. Codex uses Epoch AI's estimate for GPT-4o: 600 Wh per million output tokens, 240 per million input tokens and 24 per million cached input tokens.
+AI Water Tracker reads only the token counts Claude Code saves in its session logs (`~/.claude/projects`). Nothing is sent anywhere. Electricity uses Simon P. Couch's estimates (January 2026): 390 Wh per million input tokens, 1,950 per million output tokens, 490 per million cache writes and 39 per million cache reads. Water uses OpenAI's ratio of about 2.8 mL per Wh, which includes water used to make the electricity. Anthropic hasn't published Claude's own figures, so treat these as estimates.
 
 AI Water Tracker counts from when you install it. Your progress is saved on your computer in the `.ai-water-tracker` folder in your home folder.
 
