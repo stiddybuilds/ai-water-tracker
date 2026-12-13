@@ -194,7 +194,7 @@ kbd{font:500 12px Inter,sans-serif;border:1px solid var(--line);border-radius:5p
         <p class="big" id="fNow">0 mL/min</p>
         <p class="note" id="fTier"></p>
         <ul class="lad" id="fLad"></ul>
-        <p class="mute">Water used in the last minute. Use more at once and it climbs the tiers.</p>
+        <p class="mute">Water used in the last minute. The more you use at once, the stronger the pour.</p>
       </div>
       <div class="sec">
         <p class="k">Connection</p>
@@ -1095,7 +1095,7 @@ function drawWater(){const k=FTi>=2?.85:FTi===1?.4:0;if(!k){drawWater0();return}
 // stream widget: a small readout under everything, plus a moment when you climb a tier
 function drawFlowWid(x0,room,cf){
  if(FTi<1&&FR<.5&&!FTup)return;
- const c=ftC(FTi),y=CH-Math.max(10,CH*.05),f=Math.max(10,cf*.82),txt=`${FT[FTi].n.toUpperCase()}  ·  ${fmtF(FR)}`;
+ const c=ftC(FTi),y=CH-Math.max(10,CH*.05),f=Math.max(10,cf*.82),txt=fmtF(FR);
  ctx.save();ctx.textAlign='center';ctx.textBaseline='alphabetic';ctx.font=`800 ${f}px Inter,system-ui,sans-serif`;
  const tw=Math.min(room,ctx.measureText(txt).width),cx=x0+room/2,glow=FTi>=4&&!RM;
  ctx.fillStyle=A(c,1);if(glow){ctx.shadowColor=A(c,.9);ctx.shadowBlur=(4+2*(FTi-3))*ftGlow()}
@@ -1104,17 +1104,18 @@ function drawFlowWid(x0,room,cf){
 // the caption over the number turns into the new tier's name for a moment when you climb one
 function flowCaption(x,y,room,cf){
  const k=FTup&&FTup.i>=2?FTup.t:-1;// the tier's name fades out before the label fades back, so the two never overlap
- const a=k<0?0:clamp(k/.15)*(1-clamp((k-1.9)/.3)),la=k<0?1:k<1?1-clamp(k/.15):clamp((k-2.2)/.3);
- if(la>0){ctx.globalAlpha=la;ctx.fillText('AI water used',x,y,room)}
- if(a>0){const c=ftC(FTup.i),s=1+.3*(1-ease(clamp(k/.45))),f=cf*1.25*s;ctx.save();ctx.globalAlpha=a;ctx.font=`900 ${f}px Inter,system-ui,sans-serif`;const hw=room*.45;ctx.fillStyle=ftFill(FTup.i,x-hw,x+hw);
-  if(!RM){ctx.shadowColor=A(c,.9);ctx.shadowBlur=(8+2*FTup.i)*ftGlow()}ctx.fillText(FT[FTup.i].n.toUpperCase()+'!',x,y+(f-cf)*.3,room);ctx.restore()}
+ // climbing a tier makes the label glow in the tier's colour for a moment; no tier name is shown
+ const g=k<0?0:clamp(k/.2)*(1-clamp((k-1.6)/.8));
+ if(g>0&&!RM){ctx.save();const c=ftC(FTup.i);ctx.shadowColor=A(c,.9);ctx.shadowBlur=(6+2*FTup.i)*g*ftGlow();ctx.fillStyle=A(c,.55+.45*(1-g));ctx.fillText('AI water used',x,y,room);ctx.restore()}else ctx.fillText('AI water used',x,y,room);
+ if(0){const a=0;const c=ftC(FTup.i),s=1+.3*(1-ease(clamp(k/.45))),f=cf*1.25*s;ctx.save();ctx.globalAlpha=a;ctx.font=`900 ${f}px Inter,system-ui,sans-serif`;const hw=room*.45;ctx.fillStyle=ftFill(FTup.i,x-hw,x+hw);
+  if(!RM){ctx.shadowColor=A(c,.9);ctx.shadowBlur=(8+2*FTup.i)*ftGlow()}void 0;ctx.restore()}
  ctx.globalAlpha=1;
 }
 // app: the pill next to the title and the Flow rate part of Details
 function flowUI(){
  const p=$('flowPill');if(!p)return;const on=FTi>=1||FR>=.5;p.hidden=!on;
- if(on){const c=ftC(FTi);p.textContent=`${FT[FTi].n} · ${fmtF(FR)}`;p.style.color=A(c,1);p.style.borderColor=A(c,.55);p.style.boxShadow=FTi>=4?`0 0 ${4+3*(FTi-3)}px ${A(c,.6)}`:'none'}
- const n=$('fNow');if(!n)return;n.textContent=fmtF(FR);$('fTier').textContent=`${FT[FTi].n}: ${FT[FTi].d.toLowerCase()}`+(S.ftop>0?`. Highest so far: ${FT[S.ftop].n}`:'');
+ if(on){const c=ftC(FTi);p.textContent=fmtF(FR);p.style.color=A(c,1);p.style.borderColor=A(c,.55);p.style.boxShadow=FTi>=4?`0 0 ${4+3*(FTi-3)}px ${A(c,.6)}`:'none'}
+ const n=$('fNow');if(!n)return;n.textContent=fmtF(FR);$('fTier').hidden=true;$('fLad').hidden=true;return;
  const L=$('fLad');if(L.childElementCount!==FT.length-1){L.textContent='';for(let i=1;i<FT.length;i++){const li=document.createElement('li'),m=document.createElement('span'),b=document.createElement('b'),r=document.createElement('span');m.className='m';li.append(m,b,r);L.append(li)}}
  for(let i=1;i<FT.length;i++){const li=L.children[i-1],c=ftC(i);li.className=i===FTi?'cur':i<=(S.ftop||0)?'done':'';li.children[0].style.background=i<=(S.ftop||0)||i===FTi?A(c,1):'';li.children[0].style.borderColor=A(c,1);
   li.children[1].textContent=`${FT[i].n}: ${FT[i].d.toLowerCase()}`;li.children[2].textContent=fmtF(FT[i].at)+'+'}
