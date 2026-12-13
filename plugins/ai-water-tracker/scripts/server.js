@@ -6,7 +6,7 @@
 const http=require('http'),fs=require('fs'),path=require('path'),cp=require('child_process');
 const major=+process.versions.node.split('.')[0];
 if(major<18){console.log(`AI Water Tracker needs Node.js 18 or newer; this is ${process.version}.`);process.exit(1)}
-const S=require('./scan.js');
+const S=require('./scan.js'),SC=require('./shortcut.js');
 const APP=path.join(__dirname,'..','app'),PORTS=[47321,47322,47323,47324],IDLE=30*60e3;
 const TYPES={'.html':'text/html; charset=utf-8','.wav':'audio/wav','.js':'text/javascript','.png':'image/png'};
 const hello=port=>new Promise(r=>{const q=http.get({host:'127.0.0.1',port,path:'/api/hello',timeout:800},res=>{let b='';res.on('data',d=>b+=d).on('end',()=>r(b.includes('"ai-water-tracker"')))});q.on('error',()=>r(false)).on('timeout',()=>{q.destroy();r(false)})});
@@ -31,10 +31,19 @@ function serve(){
    res.writeHead(200,{...h,'Content-Type':'application/json'}).end(JSON.stringify({...a,seq:feed.seq,files:info.files,src:info.src}));return;
   }
   if(u.pathname==='/api/settings'){
-   if(req.method==='GET'){res.writeHead(200,{...h,'Content-Type':'application/json'}).end(JSON.stringify({keep:keepOn(),line:S.load('settings.json',{}).line!==false}));return}
+   if(req.method==='GET'){res.writeHead(200,{...h,'Content-Type':'application/json'}).end(JSON.stringify({keep:keepOn(),line:S.load('settings.json',{}).line!==false,icon:SC.has()}));return}
    if(req.method!=='POST'||req.headers['x-awt']!=='1'||!/^application\/json/.test(String(req.headers['content-type']||''))){res.writeHead(400,h).end();return}
    let b='';req.on('data',d=>{b+=d;if(b.length>1e4)req.destroy()});
    req.on('end',()=>{try{const j=JSON.parse(b),o=S.load('settings.json',{});for(const k of['keep','line'])if(typeof j[k]==='boolean')o[k]=j[k];S.store('settings.json',o);res.writeHead(204,h).end()}catch(e){res.writeHead(400,h).end()}});
+   return;
+  }
+  // the optional desktop icon: {on:true} makes it, {on:false} removes it
+  if(u.pathname==='/api/icon'){
+   if(req.method!=='POST'||req.headers['x-awt']!=='1'||!/^application\/json/.test(String(req.headers['content-type']||''))){res.writeHead(400,h).end();return}
+   let b='';req.on('data',d=>{b+=d;if(b.length>1e3)req.destroy()});
+   req.on('end',()=>{let j;try{j=JSON.parse(b)}catch(e){res.writeHead(400,h).end();return}
+    let r;try{r=j.on?SC.make():SC.remove();r.ok=true}catch(e){r={ok:false}}
+    r.icon=SC.has();res.writeHead(200,{...h,'Content-Type':'application/json'}).end(JSON.stringify({ok:r.ok,icon:r.icon,where:j.on&&r.ok?where():''}))});
    return;
   }
   // the page keeps a copy of its progress here, because it can open on a different port next time and each port has its own storage
@@ -60,7 +69,10 @@ function openUrl(url){
  const c=process.platform==='darwin'?['open',[url]]:process.platform==='win32'?['cmd',['/c','start','',url]]:['xdg-open',[url]];
  try{const k=cp.spawn(c[0],c[1],{stdio:'ignore',detached:true});k.on('error',()=>console.log('Open it in your browser: '+url));k.unref()}catch(e){}
 }
+// where the icon went, in words for the page and the command line
+function where(){return process.platform==='win32'?'on your desktop':process.platform==='darwin'?'in your Applications folder'+((S.load('settings.json',{}).icon||[]).length>1?' and on your desktop':''):'in your apps menu'+((S.load('settings.json',{}).icon||[]).length>1?' and on your desktop':'')}
 async function open(){
+ SC.refresh();
  for(const p of PORTS)if(await hello(p)){const url=`http://127.0.0.1:${p}/`;if(!process.argv.includes('--no-browser'))openUrl(url);console.log(`AI Water Tracker is already running. Opened ${url}`);return}
  const child=cp.spawn(process.execPath,[__filename,'--serve'],{detached:true,stdio:'ignore',windowsHide:true});child.unref();
  for(let k=0;k<40;k++){await new Promise(r=>setTimeout(r,150));for(const p of PORTS)if(await hello(p)){const url=`http://127.0.0.1:${p}/`;if(!process.argv.includes('--no-browser'))openUrl(url);console.log(`AI Water Tracker opened at ${url} It counts your Claude Code use from now on, and closes by itself 30 minutes after nothing is showing it.`);return}}
@@ -68,8 +80,11 @@ async function open(){
 }
 // when Claude Code starts: open the tracker quietly, but only if the user turned on "Keep the stream link ready"
 async function hook(){
+ SC.refresh();
  if(!keepOn())return;
  for(const p of PORTS)if(await hello(p))return;
  cp.spawn(process.execPath,[__filename,'--serve'],{detached:true,stdio:'ignore',windowsHide:true}).unref();
 }
-if(process.argv.includes('--serve'))serve();else if(process.argv.includes('--hook'))hook().catch(()=>{});else open();
+if(process.argv.includes('--icon')){try{SC.make();console.log('Added the AI Water Tracker icon '+where()+'. Click it any time to open the tracker.')}catch(e){console.log('Could not add the desktop icon on this computer.');process.exitCode=1}}
+else if(process.argv.includes('--no-icon')){const r=SC.remove();console.log(r.gone.length?'Removed the AI Water Tracker desktop icon.':'There was no AI Water Tracker desktop icon to remove.')}
+else if(process.argv.includes('--serve'))serve();else if(process.argv.includes('--hook'))hook().catch(()=>{});else open();

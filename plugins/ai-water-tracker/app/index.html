@@ -78,6 +78,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{o
 #welcome[hidden]{display:none}
 #welcome{transition:opacity .6s ease}#welcome.out{opacity:0;pointer-events:none}#welcome.out .wc{transform:translateY(-14px) scale(.97)}
 .wc{transition:transform .6s ease}
+.wx .xl{text-align:left;margin:0 0 18px}.wx .xl .sw{font-weight:600}.wx .xl .note{margin:0 0 12px}.wx .wb .btn{min-width:120px}.wx .we{border-top:0;padding-top:0}
 .wc.slim{text-align:center;padding:34px 28px 22px;width:min(360px,100%)}.wc.slim h1{font-size:30px;margin-bottom:6px}.wc.slim .wl{color:var(--mute);margin-bottom:20px}.wc.slim .wb{justify-content:center}.wc.slim .wb .btn{min-width:160px;min-height:46px;font-size:15px;border-radius:12px}
 #tourDown{position:absolute;left:50%;bottom:max(22px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:transparent;color:var(--ink);font:600 13px Inter,sans-serif;cursor:pointer;opacity:0;transition:opacity .5s}
 #tourDown.show{opacity:.9}#tourDown[hidden]{display:none}#tourDown svg{width:30px;height:30px;animation:tdb 1.3s ease-in-out infinite}
@@ -143,12 +144,24 @@ kbd{font:500 12px Inter,sans-serif;border:1px solid var(--line);border-radius:5p
   <div id="wWait" hidden>Waiting for AI Water Tracker to open…</div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div id="welcome" role="dialog" aria-modal="true" aria-labelledby="wT" hidden>
-    <div class="wc slim">
+    <div class="wc slim" id="wcW">
       <h1 id="wT">AI Water Tracker</h1>
       <p class="wl">See the water your AI use takes, as it happens.</p>
       <p class="wn" id="wNote"></p>
       <div class="wb"><button class="btn pri" type="button" id="wGo">Start</button><button class="btn" type="button" id="wDemo" hidden>Not now</button></div>
       <p class="we">Nothing leaves your computer, and your progress saves on its own. <a href="#" id="wSrc">How it works</a><span id="wProj"></span></p>
+    </div>
+    <div class="wc slim wx" id="wcX" hidden>
+      <h1 id="xT">A couple of extras</h1>
+      <p class="wl">Both stay off unless you turn them on. You can change them later in Details.</p>
+      <div class="xl">
+        <label class="sw">Desktop icon <input type="checkbox" id="xIcon"></label>
+        <p class="note">Click it to open AI Water Tracker, no typing needed.</p>
+        <label class="sw">Keep the stream link ready <input type="checkbox" id="xKeep"></label>
+        <p class="note">Stays open after you close it, so your stream always finds it.</p>
+      </div>
+      <div class="wb"><button class="btn pri" type="button" id="xDone">Done</button><button class="btn" type="button" id="xSkip">Skip</button></div>
+      <p class="we">You can also just ask Claude to “open the water tracker”.</p>
     </div>
   </div>
   <button id="tourDown" type="button" hidden aria-label="Scroll down to the pump"><span>Scroll down</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
@@ -204,6 +217,7 @@ kbd{font:500 12px Inter,sans-serif;border:1px solid var(--line);border-radius:5p
         <p class="note" id="lvMiss" hidden>Counts Claude Code and Cowork on this computer. Chats in Claude apps and anything that runs in the cloud aren’t saved on this computer, so they aren’t counted.</p>
         <div class="btns"><button class="btn" type="button" id="lvBtn" hidden></button></div>
         <label class="sw" id="lineSw" style="margin-top:10px" hidden>Show a line in Claude Code after each reply <input type="checkbox" id="lineT" checked></label>
+        <label class="sw" id="iconSw" hidden>Desktop icon <input type="checkbox" id="iconT"></label>
       </div>
       <!-- TESTING: everything in this section is for testing and gets removed before release -->
       <div class="sec" id="testSec">
@@ -1570,8 +1584,11 @@ function welcomeUI(){if($('welcome').hidden)return;const go=$('wGo'),n=$('wNote'
   go.textContent='Connect';go.onclick=()=>{go.disabled=true;go.textContent='Connecting…';connect().finally(()=>{if(LIVE.state==='on')closeWelcome(1);else welcomeUI()})};return}
  if(LIVE.mode==='install'){go.textContent=LIVE.inst==='installed'?'Open the app':'Install as app';go.onclick=()=>D.install[LIVE.inst==='installed'&&D.install.open?'open':'request']().then(r=>{if(r==='installed'){LIVE.inst='installed';welcomeUI()}},()=>{});$('wDemo').hidden=false;$('wDemo').textContent='Watch a demo';return}
  go.textContent='Watch a demo';go.onclick=()=>closeWelcome(1);n.textContent='To track your own use, open it in the Claude desktop app.'}
-function openWelcome(){$('welcome').hidden=false;welcomeUI();setTimeout(()=>$('wGo').focus(),50)}
-function closeWelcome(tour){const w=$('welcome');if(w.hidden)return;S.intro=1;save();
+function openWelcome(){$('wcX').hidden=true;$('wcW').hidden=false;$('welcome').setAttribute('aria-labelledby','wT');$('welcome').hidden=false;welcomeUI();setTimeout(()=>$('wGo').focus(),50)}
+function closeWelcome(tour){const w=$('welcome');if(w.hidden)return;S.intro=1;
+ if(!$('wcX').hidden)S.extras=1;// leaving the extras, by Done, Skip or Esc, counts as seen
+ else if(tour&&LIVE.mode==='local'&&!S.extras&&!S.tour){save();$('wcW').hidden=true;$('wcX').hidden=false;w.setAttribute('aria-labelledby','xT');setTimeout(()=>$('xDone').focus(),50);return}
+ save();
  if(tour&&!S.tour){w.classList.add('out');setTimeout(()=>{w.hidden=true;w.classList.remove('out')},620);startTour()}else w.hidden=true}
 // first start: show the mill pond, point down to the pump, then show where the stream widget is
 let TOUR=null;
@@ -1586,6 +1603,8 @@ function tourCoach(){const c=$('coach'),b=$('widBtn'),ap=$('app').getBoundingCli
 function endTour(){if(TOUR){clearTimeout(TOUR.a);clearTimeout(TOUR.c);clearInterval(TOUR.w)}TOUR=null;S.tour=1;save();const c=$('coach');c.classList.remove('show');setTimeout(()=>{c.hidden=true},400);$('widBtn').classList.remove('glow');const d=$('tourDown');d.classList.remove('show');d.hidden=true}
 $('tourDown').onclick=tourPump;$('coachOk').onclick=endTour;
 $('wDemo').onclick=()=>closeWelcome(1);
+$('xSkip').onclick=()=>closeWelcome(1);
+$('xDone').onclick=()=>{if($('xIcon').checked)setIcon(true);if($('xKeep').checked){$('sKeep').checked=true;$('sKeep').onchange&&$('sKeep').onchange({target:$('sKeep')})}closeWelcome(1)};
 $('wSrc').onclick=e=>{e.preventDefault();closeWelcome();S.tour=1;save();openD(true);$('estD').open=true;setTimeout(()=>$('estD').scrollIntoView({block:'start'}),350)};
 if(PROJECT_URL)$('wProj').innerHTML=` · <a href="${PROJECT_URL}" target="_blank" rel="noopener">Our work</a>`;
 $('showWelcome').onclick=()=>{openD(false);openWelcome()};
@@ -1596,10 +1615,16 @@ if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname)&&location.protocol==='ht
  const url=`http://127.0.0.1:${location.port||80}/#stream`;$('sLink').hidden=false;$('sUrl').textContent=url;
  $('sTxt').textContent='The stream widget shows only the water pouring in and one big number in liters, sized for a small box on your stream. Press Esc or double-click it to come back.';
  $('sCopy').onclick=async()=>{try{await navigator.clipboard.writeText(url);toast('Stream link copied')}catch(e){const r=document.createRange();r.selectNodeContents($('sUrl'));getSelection().removeAllRanges();getSelection().addRange(r);toast('Link selected. Press Ctrl+C or Cmd+C to copy it')}};
- fetch('/api/settings',{cache:'no-store'}).then(r=>r.json()).then(j=>{$('sKeep').checked=!!j.keep;$('lineT').checked=j.line!==false;$('lineSw').hidden=false}).catch(()=>{});
+ fetch('/api/settings',{cache:'no-store'}).then(r=>r.json()).then(j=>{$('sKeep').checked=!!j.keep;$('lineT').checked=j.line!==false;$('lineSw').hidden=false;if('icon' in j){$('iconT').checked=!!j.icon;$('iconSw').hidden=false}}).catch(()=>{});
+ $('iconT').onchange=e=>setIcon(e.target.checked);
  $('lineT').onchange=e=>{const on=e.target.checked;fetch('/api/settings',{method:'POST',headers:{'Content-Type':'application/json','X-AWT':'1'},body:JSON.stringify({line:on})}).then(r=>{if(!r.ok)throw 0;toast(on?'You will see a line after each reply':'No more line after each reply')}).catch(()=>{e.target.checked=!on})};
  $('sKeep').onchange=e=>{const on=e.target.checked;fetch('/api/settings',{method:'POST',headers:{'Content-Type':'application/json','X-AWT':'1'},body:JSON.stringify({keep:on})}).then(r=>{if(!r.ok)throw 0;toast(on?'The stream link stays ready':'The stream link is back to normal')}).catch(()=>{e.target.checked=!on})};
 }
+// add or remove the desktop icon; the switch in Details follows what really happened
+function setIcon(on){const t=$('iconT');t.disabled=true;
+ fetch('/api/icon',{method:'POST',headers:{'Content-Type':'application/json','X-AWT':'1'},body:JSON.stringify({on})}).then(r=>r.json()).then(j=>{
+  t.checked=!!j.icon;if(!j.ok)toast(on?'Couldn’t add the desktop icon on this computer':'Couldn’t remove the desktop icon');else toast(on?'Added the icon '+(j.where||'on your desktop'):'Removed the desktop icon')
+ }).catch(()=>{t.checked=!on;toast('Couldn’t reach AI Water Tracker. Try again in a moment')}).finally(()=>{t.disabled=false})}
 function wPop(){const p=$('wPop'),b=$('widBtn'),ap=$('app').getBoundingClientRect(),r=b.getBoundingClientRect();p.hidden=false;const w=p.offsetWidth,left=Math.max(12,Math.min(ap.width-w-12,r.right-ap.left-w+6));p.style.left=left+'px';p.style.top=(r.bottom-ap.top+10)+'px';p.style.setProperty('--ax',Math.max(12,left+w-(r.left-ap.left+r.width/2)-6)+'px');requestAnimationFrame(()=>p.classList.add('show'))}
 $('widBtn').onclick=()=>{if(!$('coach').hidden)endTour();if($('sLink').hidden){setWid(true);return}if(!$('wPop').hidden){$('wPop').hidden=true;return}wPop()};
 $('widOn').onclick=()=>{$('wPop').hidden=true;setWid(true)};

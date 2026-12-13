@@ -16,12 +16,13 @@ AI Water Tracker needs Node.js 18 or newer.
 ## Use
 
 - After each reply: `AI Water Tracker: this reply took about 32 mL of water and 11 Wh. Today: 1.2 L.` Turn it off in the game, under Details > Connection.
-- `/ai-water-tracker:open` opens the game at `http://127.0.0.1:47321/`. It runs only on your computer and closes by itself 30 minutes after nothing is showing it, unless you turn on **Keep the stream link ready** under Details > Streaming.
+- Ask Claude to “open the water tracker”, or type `/ai-water-tracker:open`. It opens the game at `http://127.0.0.1:47321/`. It runs only on your computer and closes by itself 30 minutes after nothing is showing it, unless you turn on **Keep the stream link ready** in the stream widget's menu.
+- The first time it opens, you can turn on a desktop icon and Keep the stream link ready. Both are off unless you choose them. The icon goes on your desktop on Windows, in Applications and on your desktop on a Mac, and in your apps menu and on your desktop on Linux. Turn it on or off later under Details > Connection.
 - `/ai-water-tracker:today` shows today's totals.
 
 ## Streaming
 
-Press the stream widget button (top right) or open the page's address with `#stream` on the end. It shows only the water pouring in and one big number in liters. For OBS or Streamlabs, copy the stream link from Details > Streaming (`http://127.0.0.1:47321/#stream`) and add it as a Browser source. Its background is see-through. Press Esc or double-click to go back.
+Press the stream widget button (top right) or open the page's address with `#stream` on the end. It shows only the water pouring in and one big number in liters. For OBS or Streamlabs, copy the stream link from the stream widget's menu (`http://127.0.0.1:47321/#stream`) and add it as a Browser source. Its background is see-through. Press Esc or double-click to go back.
 
 ## How it's estimated
 

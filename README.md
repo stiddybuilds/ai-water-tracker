@@ -21,7 +21,7 @@ In Claude Code, type these two lines where you normally talk to Claude, pressing
 
 <p align="center"><img src="docs/install.png" alt="Where to type the two install lines in Claude Code" width="640"></p>
 
-Type `/ai-water-tracker:open` to open it. It needs Node.js 18 or newer, which most Claude Code setups already have.
+To open it, just ask Claude to “open the water tracker”, or type `/ai-water-tracker:open`. The first time it opens, you can also add a desktop icon, so after that it opens with a click. It needs Node.js 18 or newer, which most Claude Code setups already have.
 
 ## Stream widget
 
