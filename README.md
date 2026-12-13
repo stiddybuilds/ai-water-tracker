@@ -16,16 +16,34 @@ Using Codex too? It gets its own green wire under Claude's orange one, and both 
 
 ## Install
 
-In Claude Code, type these two lines where you normally talk to Claude, pressing Enter after each, then restart Claude Code:
+In Claude Code, type each line on its own and press Enter after it. Each one has its own copy button.
+
+1. Add the Stiddy Builds plugin list:
 
 ```
 /plugin marketplace add stiddybuilds/ai-water-tracker
+```
+
+2. Install AI Water Tracker. If the first line already showed you AI Water Tracker with an Install button, press that instead and skip this line.
+
+```
 /plugin install ai-water-tracker@stiddy-builds
 ```
 
+Then close and reopen Claude Code.
+
 <p align="center"><img src="docs/install.png" alt="Where to type the two install lines in Claude Code" width="640"></p>
 
-To open it, just ask Claude to “open the water tracker”, or type `/ai-water-tracker:open`. The first time it opens, you can also add a desktop icon, so after that it opens with a click. It needs Node.js 18 or newer, which most Claude Code setups already have.
+To open it, just ask Claude to “open the water tracker”, or type `/ai-water-tracker:open`. It opens in its own window, with no tabs or address bar, using Edge or Chrome in app mode. The first time it opens, you can also add a desktop icon, so after that it opens with a click. It needs Node.js 18 or newer, which most Claude Code setups already have.
+
+### Why Claude asks “may include components that run code”
+
+Claude shows that note for every plugin that has hooks, small scripts that run at set moments. It isn't something a plugin can turn off. AI Water Tracker has two:
+
+- **After each reply**, it adds up the token counts Claude Code saved for that reply and shows the line with its water and electricity.
+- **When Claude Code starts**, it opens the tracker in the background, but only if you turned on Keep the stream link ready.
+
+Both run only on your computer, read only token counts, and send nothing anywhere. All of the code is in this repository.
 
 ## Stream widget
 
@@ -33,7 +51,7 @@ The stream widget is a clean view with just the water and one number in liters, 
 
 <p align="center"><img src="docs/widget.gif" alt="Water pours into a bottle while the liters count up" width="420"></p>
 
-To add it to OBS or Streamlabs, press the stream widget button at the top of the app, copy the link, and add it as a Browser source. The background is see-through.
+Press the stream widget button at the top of the app and it shrinks to the small stream view. To add it to OBS or Streamlabs, press **Stream link** in the stream view, copy the link, and add it as a Browser source. The background is see-through.
 
 ## Privacy
 

@@ -6,7 +6,7 @@ allowed-tools: Bash(node:*)
 
 # Open AI Water Tracker
 
-Run the plugin's own opener. It starts the tracker if it isn't running and opens it in the browser:
+Run the plugin's own opener. It starts the tracker if it isn't running and opens it in its own window (Edge, Chrome or another Chromium browser in app mode, or the default browser if there is none):
 
 ```bash
 node "<this skill's base directory>/../../scripts/server.js" --open

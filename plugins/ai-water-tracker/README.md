@@ -1,29 +1,47 @@
 # AI Water Tracker for Claude Code
 
-AI Water Tracker turns your real Claude Code and Codex use into water you can see. After each reply, Claude Code shows a short line with the water and electricity that reply took, plus today's total. Run `/ai-water-tracker:open` to open the AI Water Tracker game in your browser: a pump pulls water from a lake and fills containers, from a medicine cup to a public water reserve, live as you code.
+AI Water Tracker turns your real Claude Code and Codex use into water you can see. After each reply, Claude Code shows a short line with the water and electricity that reply took, plus today's total. Run `/ai-water-tracker:open` to open the AI Water Tracker game in its own window: a pump pulls water from a lake and fills containers, from a medicine cup to a public water reserve, live as you code.
 
 ## Install
 
-In Claude Code, type these two lines, one at a time, then close and reopen Claude Code:
+In Claude Code, type each line on its own and press Enter after it. Each one has its own copy button.
+
+1. Add the Stiddy Builds plugin list:
 
 ```
 /plugin marketplace add stiddybuilds/ai-water-tracker
+```
+
+2. Install AI Water Tracker. If the first line already showed you AI Water Tracker with an Install button, press that instead and skip this line.
+
+```
 /plugin install ai-water-tracker@stiddy-builds
 ```
+
+Then close and reopen Claude Code.
 
 AI Water Tracker needs Node.js 18 or newer.
 
 ## Use
 
 - After each reply: `AI Water Tracker: this reply took about 32 mL of water and 11 Wh. Today: 1.2 L.` Turn it off in the game, under Details > Connection.
-- Ask Claude to “open the water tracker”, or type `/ai-water-tracker:open`. It opens the game at `http://127.0.0.1:47321/`. It runs only on your computer and closes by itself 30 minutes after nothing is showing it, unless you turn on **Keep the stream link ready** in the stream widget's menu.
+- Ask Claude to “open the water tracker”, or type `/ai-water-tracker:open`. It opens the game in its own window (Edge, Chrome or another Chromium browser in app mode; the default browser if you have none of those), at `http://127.0.0.1:47321/`. It runs only on your computer and closes by itself 30 minutes after nothing is showing it, unless you turn on **Keep the stream link ready** under Stream link in the stream view.
 - The first time it opens, you can turn on a desktop icon and Keep the stream link ready. Both are off unless you choose them. The icon goes on your desktop on Windows, in Applications and on your desktop on a Mac, and in your apps menu and on your desktop on Linux. Turn it on or off later under Details > Connection.
 - Codex shows up on its own green wire in the game, live, with nothing extra to install. Codex doesn't run Claude Code's after-reply line, so its use is added to today's total the next time that line shows.
 - `/ai-water-tracker:today` shows today's totals.
 
 ## Streaming
 
-Press the stream widget button (top right) or open the page's address with `#stream` on the end. It shows only the water pouring in and one big number in liters. For OBS or Streamlabs, copy the stream link from the stream widget's menu (`http://127.0.0.1:47321/#stream`) and add it as a Browser source. Its background is see-through. Press Esc or double-click to go back.
+Press the stream widget button (top right) or open the page's address with `#stream` on the end. It shows only the water pouring in and one big number in liters, and in its own window the window shrinks to fit. For OBS or Streamlabs, press **Stream link** in the stream view and copy the link (`http://127.0.0.1:47321/#stream`) and add it as a Browser source. Its background is see-through. Press Esc or double-click to go back.
+
+## Why Claude asks “may include components that run code”
+
+Claude shows that note for every plugin that has hooks, small scripts that run at set moments. It isn't something a plugin can turn off. AI Water Tracker has two:
+
+- **After each reply**, it adds up the token counts Claude Code saved for that reply and shows the line with its water and electricity.
+- **When Claude Code starts**, it opens the tracker in the background, but only if you turned on Keep the stream link ready.
+
+Both run only on your computer, read only token counts, and send nothing anywhere. All of the code is in this repository.
 
 ## How it's estimated
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Serves the AI Water Tracker game on this computer only (127.0.0.1) and feeds it your Claude Code and Codex use.
-//   node server.js --open   start it if needed, then open it in your browser
+//   node server.js --open   start it if needed, then open it in its own window (add --tab for a browser tab)
 //   node server.js --serve  run the server in the foreground
 //   node server.js --hook   (Claude Code start) open it quietly, only if "Keep the stream link ready" is on
 const http=require('http'),fs=require('fs'),path=require('path'),cp=require('child_process');
@@ -65,17 +65,38 @@ function serve(){
  tryPort();
  setInterval(()=>{if(!keepOn()&&Date.now()-lastPoll>IDLE)process.exit(0)},60e3).unref();// closes when nothing has shown it for 30 minutes, unless the stream link is kept ready
 }
+// opens the tracker in its own window: Edge, Chrome or another Chromium browser in app mode (no tabs, no address bar),
+// with its own taskbar or Dock icon. With none of those, it opens in the default browser.
+function appBrowser(){
+ const ex=p=>{try{return!!p&&fs.statSync(p).isFile()}catch(e){return false}},env=process.env;
+ if(process.platform==='win32'){
+  const roots=[env['ProgramFiles(x86)'],env.ProgramFiles,env.LOCALAPPDATA].filter(Boolean);
+  for(const rel of[['Microsoft','Edge','Application','msedge.exe'],['Google','Chrome','Application','chrome.exe'],['BraveSoftware','Brave-Browser','Application','brave.exe']])
+   for(const r of roots){const p=path.join(r,...rel);if(ex(p))return{cmd:p}}
+  return null;
+ }
+ if(process.platform==='darwin'){
+  for(const n of['Google Chrome','Microsoft Edge','Brave Browser','Chromium'])for(const d of['/Applications',path.join(require('os').homedir(),'Applications')]){const a=path.join(d,n+'.app');try{if(fs.statSync(a).isDirectory())return{mac:a}}catch(e){}}
+  return null;
+ }
+ for(const n of['google-chrome','google-chrome-stable','chromium','chromium-browser','microsoft-edge','microsoft-edge-stable','brave-browser'])
+  for(const d of String(env.PATH||'').split(path.delimiter)){const p=path.join(d,n);if(ex(p))return{cmd:p}}
+ return null;
+}
 function openUrl(url){
- const c=process.platform==='darwin'?['open',[url]]:process.platform==='win32'?['cmd',['/c','start','',url]]:['xdg-open',[url]];
- try{const k=cp.spawn(c[0],c[1],{stdio:'ignore',detached:true});k.on('error',()=>console.log('Open it in your browser: '+url));k.unref()}catch(e){}
+ const b=process.argv.includes('--tab')?null:appBrowser(),app=['--app='+url,'--window-size=1180,780'];
+ const c=b&&b.cmd?[b.cmd,app]:b&&b.mac?['open',['-na',b.mac,'--args',...app]]:
+  process.platform==='darwin'?['open',[url]]:process.platform==='win32'?['cmd',['/c','start','',url]]:['xdg-open',[url]];
+ try{const k=cp.spawn(c[0],c[1],{stdio:'ignore',detached:true,windowsHide:!b});k.on('error',()=>console.log('Open it in your browser: '+url));k.unref()}catch(e){}
+ return!!b;
 }
 // where the icon went, in words for the page and the command line
 function where(){return process.platform==='win32'?'on your desktop':process.platform==='darwin'?'in your Applications folder'+((S.load('settings.json',{}).icon||[]).length>1?' and on your desktop':''):'in your apps menu'+((S.load('settings.json',{}).icon||[]).length>1?' and on your desktop':'')}
 async function open(){
  SC.refresh();
- for(const p of PORTS)if(await hello(p)){const url=`http://127.0.0.1:${p}/`;if(!process.argv.includes('--no-browser'))openUrl(url);console.log(`AI Water Tracker is already running. Opened ${url}`);return}
+ for(const p of PORTS)if(await hello(p)){const url=`http://127.0.0.1:${p}/`;const w=!process.argv.includes('--no-browser')&&openUrl(url);console.log(`AI Water Tracker is already running. Opened it${w?' in its own window':''} at ${url}`);return}
  const child=cp.spawn(process.execPath,[__filename,'--serve'],{detached:true,stdio:'ignore',windowsHide:true});child.unref();
- for(let k=0;k<40;k++){await new Promise(r=>setTimeout(r,150));for(const p of PORTS)if(await hello(p)){const url=`http://127.0.0.1:${p}/`;if(!process.argv.includes('--no-browser'))openUrl(url);console.log(`AI Water Tracker opened at ${url} It counts your Claude Code use from now on, and closes by itself 30 minutes after nothing is showing it.`);return}}
+ for(let k=0;k<40;k++){await new Promise(r=>setTimeout(r,150));for(const p of PORTS)if(await hello(p)){const url=`http://127.0.0.1:${p}/`;const w=!process.argv.includes('--no-browser')&&openUrl(url);console.log(`AI Water Tracker opened${w?' in its own window':''} at ${url} It counts your Claude Code use from now on, and closes by itself 30 minutes after nothing is showing it.`);return}}
  console.log('AI Water Tracker could not start its page on this computer.');process.exitCode=1;
 }
 // when Claude Code starts: open the tracker quietly, but only if the user turned on "Keep the stream link ready"
