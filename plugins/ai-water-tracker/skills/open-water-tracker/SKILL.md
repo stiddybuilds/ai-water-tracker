@@ -1,6 +1,6 @@
 ---
 name: open-water-tracker
-description: Opens AI Water Tracker, the page that shows how much water the user's Claude Code use takes. Use when the user asks to open, show, start or bring up the water tracker (or "AI Water Tracker", "the water app", "the lake"), or asks to add or remove its desktop icon.
+description: Opens AI Water Tracker, the page that shows how much water the user's Claude Code and Codex use takes. Use when the user asks to open, show, start or bring up the water tracker (or "AI Water Tracker", "the water app", "the lake"), or asks to add or remove its desktop icon.
 allowed-tools: Bash(node:*)
 ---
 

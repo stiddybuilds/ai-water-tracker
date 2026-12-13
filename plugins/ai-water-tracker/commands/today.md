@@ -1,5 +1,5 @@
 ---
-description: Show today's estimated water and electricity from your Claude Code use
+description: Show today's estimated water and electricity from your Claude Code and Codex use
 allowed-tools: Bash(node:*)
 ---
 Run this command with the Bash tool, exactly as written, and nothing else:

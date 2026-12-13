@@ -1,5 +1,5 @@
 ---
-description: Open AI Water Tracker, the water works game that fills live as you use Claude Code
+description: Open AI Water Tracker, the water works game that fills live as you use Claude Code and Codex
 allowed-tools: Bash(node:*)
 ---
 Run this command with the Bash tool, exactly as written, and nothing else:

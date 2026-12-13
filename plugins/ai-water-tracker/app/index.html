@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AI Water Tracker</title>
 <script type="application/json" id="claude-artifacts-manifest">{"permissions": ["full-access", "menu-bar"]}</script>
-<meta name="claude:search" content="A calm incremental game that turns the estimated water and electricity used by your AI coding sessions into a realistic water system with dynamic water sounds. A pump pulls water from a small lake with a fisherman in a rowboat and pushes it out of a pipe with simple particle physics, filling a row of containers from a medicine cup to a coffee mug, 2-liter soda bottle, bucket, bathtub, hot tub and backyard pool. Filled containers stay full so you can look back at them. Small prompts drip, normal ones stream and huge ones gush. Minimal interface with a details panel. Installed as a desktop app from the Claude desktop app, it follows your real Claude Code and Cowork token use on your computer, live, and can show today's water in the menu bar.">
+<meta name="claude:search" content="A calm incremental game that turns the estimated water and electricity used by your AI coding sessions into a realistic water system with dynamic water sounds. A pump pulls water from a small lake with a fisherman in a rowboat and pushes it out of a pipe with simple particle physics, filling a row of containers from a medicine cup to a coffee mug, 2-liter soda bottle, bucket, bathtub, hot tub and backyard pool. Filled containers stay full so you can look back at them. Small prompts drip, normal ones stream and huge ones gush. Minimal interface with a details panel. Installed as a desktop app from the Claude desktop app, it follows your real Claude Code, Cowork and Codex token use on your computer, live, and can show today's water in the menu bar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -214,7 +214,7 @@ kbd{font:500 12px Inter,sans-serif;border:1px solid var(--line);border-radius:5p
         <p class="mute" id="lvTxt">Open AI Water Tracker in the Claude desktop app to follow your own use.</p>
         <div id="lvSrc" hidden></div>
         <p class="note" id="lvStat" aria-live="polite"></p>
-        <p class="note" id="lvMiss" hidden>Counts Claude Code and Cowork on this computer. Chats in Claude apps and anything that runs in the cloud aren’t saved on this computer, so they aren’t counted.</p>
+        <p class="note" id="lvMiss" hidden>Counts Claude Code, Cowork and Codex on this computer. Chats in Claude apps and anything that runs in the cloud aren’t saved on this computer, so they aren’t counted.</p>
         <div class="btns"><button class="btn" type="button" id="lvBtn" hidden></button></div>
         <label class="sw" id="lineSw" style="margin-top:10px" hidden>Show a line in Claude Code after each reply <input type="checkbox" id="lineT" checked></label>
         <label class="sw" id="iconSw" hidden>Desktop icon <input type="checkbox" id="iconT"></label>
@@ -230,6 +230,7 @@ kbd{font:500 12px Inter,sans-serif;border:1px solid var(--line);border-radius:5p
           <button class="btn" type="button" data-k="long">Long answer</button>
           <button class="btn" type="button" data-k="code">Claude Code turn</button>
           <button class="btn" type="button" data-k="huge">Huge agent run</button>
+          <button class="btn" type="button" data-k="codex">Codex turn</button>
           <button class="btn" type="button" data-k="day">A day of vibe coding</button>
           <button class="btn" type="button" data-k="year">A year of vibe coding</button>
         </div>
@@ -243,8 +244,8 @@ kbd{font:500 12px Inter,sans-serif;border:1px solid var(--line);border-radius:5p
             <thead><tr><th>Event</th><th>Electricity</th><th>Water</th><th>Looks like</th></tr></thead>
             <tbody id="dEst"></tbody>
           </table>
-          <p class="note">Chat message: between OpenAI's published median of 0.33 Wh and Google's 0.24 Wh. Claude Code turn: Zeke Hausfather's estimate of about 150 Wh per prompt (range 60 to 290). Long answer and huge agent run are our assumptions. Water: OpenAI's ratio of 0.91 mL per 0.33 Wh, about 2.8 mL per Wh, which includes water used to make the electricity. Anthropic hasn't published Claude's figures.</p>
-          <p class="note">Live use: each reply's real token counts, priced with Simon P. Couch's estimates of 390 Wh per million input tokens, 1,950 per million output tokens, 490 per million cache writes and 39 per million cache reads. Chats in the Claude apps aren't saved on your computer, so AI Water Tracker can't count them.</p>
+          <p class="note">Chat message: between OpenAI's published median of 0.33 Wh and Google's 0.24 Wh. Claude Code turn: Zeke Hausfather's estimate of about 150 Wh per prompt (range 60 to 290). Long answer and huge agent run are our assumptions. Codex turns: AI Water Tracker's demo uses 25 to 160 Wh. Water: OpenAI's ratio of 0.91 mL per 0.33 Wh, about 2.8 mL per Wh, which includes water used to make the electricity. Anthropic hasn't published Claude's figures.</p>
+          <p class="note">Live use: each reply's real token counts, priced with Simon P. Couch's estimates of 390 Wh per million input tokens, 1,950 per million output tokens, 490 per million cache writes and 39 per million cache reads. Codex turns use OpenAI's figures where they exist: OpenAI publishes energy per query, not per token, so AI Water Tracker takes Epoch AI's GPT-4o estimate of about 0.3 Wh for a 500-token reply and 2.4 Wh for a 10,000-token input, which works out to 600 Wh per million output tokens, 240 per million input tokens and 24 per million cached input tokens. Chats in the Claude and ChatGPT apps aren't saved on your computer, so AI Water Tracker can't count them.</p>
           <p class="note">There are three lakes, each bigger than the last: Mill pond (25,000 L, about a year of intense agentic coding at 150 Claude Code turns a day), Alder lake (250,000 L) and Hill reservoir (5,000,000 L). As each one drains, the plants around it brown and wilt, the animals leave, and then the pump moves on to the next. Sizes are scaled down and depths exaggerated so you can see the level. After the backyard pool come an Olympic swimming pool (2,500,000 L) and a 4,000,000 L public water reserve. Each time the reserve fills, the town drinks it down, your prestige goes up by one, and you fill it again.</p>
           <label class="sw" style="margin-top:6px">Count water used to make the electricity <input type="checkbox" id="plant" checked></label>
           <ul class="src">
@@ -267,7 +268,7 @@ kbd{font:500 12px Inter,sans-serif;border:1px solid var(--line);border-radius:5p
 <span class="probe" id="cW" style="color:var(--water)"></span><span class="probe" id="cI" style="color:var(--ink)"></span><span class="probe" id="cP" style="color:var(--panel)"></span><span class="probe" id="cB" style="color:var(--bg)"></span><span class="probe" id="cM" style="color:var(--mute)"></span>
 
 <script>
-// AI Water Tracker live core: reads Claude Code session logs (JSONL) and adds up real token use.
+// AI Water Tracker live core: reads Claude Code and Codex session logs (JSONL) and adds up real token use.
 // Shared by the desktop app page and the plugins. Only token counts are read, and nothing leaves the computer.
 (function(g){
 // Claude: Wh per million tokens, Simon P. Couch (Jan 2026)
@@ -282,7 +283,7 @@ const whOf=u=>whClaude(u)+whCodex(u);
 const tokClaude=u=>u.in+u.out+u.cw+u.cr,tokCodex=u=>(u.xin||0)+(u.xcr||0)+(u.xout||0);
 const tokOf=u=>tokClaude(u)+tokCodex(u);
 // each AI's share of a batch: {Claude:{wh,tok,n}, Codex:{wh,tok,n}}, only those with any use
-function byAI(a){const r={},c={wh:whClaude(a.u),tok:tokClaude(a.u),out:a.u.out||0,n:a.prompts-(a.xp||0)},x={wh:whCodex(a.u),tok:tokCodex(a.u),out:a.u.xout||0,n:a.xp||0};
+function byAI(a){const r={},c={wh:whClaude(a.u),tok:tokClaude(a.u),out:a.u.out||0,n:a.prompts-(a.xp||0),calls:(a.calls||0)-(a.xc||0),end:(a.end||0)-(a.xe||0)},x={wh:whCodex(a.u),tok:tokCodex(a.u),out:a.u.xout||0,n:a.xp||0,calls:a.xc||0,end:a.xe||0};
  if(c.wh>0||c.n>0)r.Claude=c;if(x.wh>0||x.n>0)r.Codex=x;return r}
 function isPrompt(j){
  if(j.type==='event_msg')return !!(j.payload&&j.payload.type==='user_message');// Codex
@@ -293,8 +294,27 @@ function isPrompt(j){
 }
 const remember=(seen,k,v)=>{seen.delete(k);seen.set(k,v);if(seen.size>30000)seen.delete(seen.keys().next().value)};
 // seen: Map of what's been counted already. Claude: message id -> usage (a message's usage repeats on each of its lines).
-// Codex: its running total per session, so a repeated or replayed token count isn't counted twice.
-// fst: optional state for one file (Codex's last running total, for logs that give only running totals)
+// fst: state for one file, kept between reads. For Codex: the session's id, the sessions it copied its start from (anc),
+// whether Codex started it itself (sub), its last few token events (last), and what its parents' files hold (inh, set by the reader).
+// Codex helpers. A token event is known by its running total and its last call together.
+const cxN=u=>[u.input_tokens,u.cached_input_tokens,u.output_tokens,u.reasoning_output_tokens,u.total_tokens].map(v=>+v||0).join(',');
+const cxKey=(T,L)=>'t:'+cxN(T)+'|'+(L?cxN(L):'');
+const cxPromptKey=P=>P.type==='user_message'?'p:'+String(P.message||'').slice(0,400)+'|'+((P.images||[]).length):'p:'+(P.item.id||P.turn_id||'');
+// the sessions a Codex session copied its start from: the one it was forked from, and a subagent's parent
+function cxAnc(P){const r=new Set();if(P.forked_from_id)r.add(String(P.forked_from_id));if(P.parent_thread_id)r.add(String(P.parent_thread_id));
+ (function f(o,d){if(!o||typeof o!=='object'||d>5)return;for(const k in o){if(k==='parent_thread_id'&&o[k])r.add(String(o[k]));else f(o[k],d+1)}})(P.source,0);
+ r.delete(String(P.id||''));return[...r].map(x=>x.toLowerCase())}
+// a session Codex started for itself (a subagent, a review, memory upkeep): its tokens count, its "prompts" aren't yours
+const cxSub=s=>!!s&&typeof s==='object'&&!!(s.subagent||s.internal||s.sub_agent);
+// everything in a Codex log that a copy of it would repeat: token events, prompts, ends of turns
+function cxPrints(text,set){set=set||new Set();const st={};
+ for(const line of text.split('\n')){if(line.length<20||line.indexOf('event_msg')<0)continue;let j;try{j=JSON.parse(line)}catch(e){continue}
+  const P=j&&j.type==='event_msg'&&j.payload;if(!P)continue;
+  if(P.type==='token_count'&&P.info&&P.info.total_token_usage)set.add(cxKey(P.info.total_token_usage,P.info.last_token_usage));
+  else if(P.type==='task_complete'||P.type==='turn_complete')set.add('e:'+(P.turn_id||''));
+  else if(P.type==='user_message'||(P.type==='item_completed'&&P.item&&P.item.type==='UserMessage'))set.add(cxPromptKey(P));
+ }
+ return set}
 function scan(text,seen,acc,fst){
  acc=acc||{u:zero(),prompts:0,calls:0,xp:0};fst=fst||{};
  for(const line of text.split('\n')){
@@ -312,28 +332,37 @@ function scan(text,seen,acc,fst){
    const v=was?{in:Math.max(was.in,u.in),out:Math.max(was.out,u.out),cw:Math.max(was.cw,u.cw),cr:Math.max(was.cr,u.cr)}:u;
    for(const k of ks)remember(seen,k,v);
    if(j.message.stop_reason==='end_turn')acc.end=(acc.end||0)+1;// the reply is finished
+  }else if(j.type==='session_meta'&&j.payload){
+   // Codex: the file's own header is its first session_meta; later ones were copied in from the session it was forked from
+   if(fst.cxId==null){const P=j.payload;fst.cxId=String(P.id||'');fst.anc=cxAnc(P);fst.sub=cxSub(P.source)}
   }else if(j.type==='event_msg'&&j.payload&&j.payload.type==='token_count'){
+   // Codex logs a running total and the last model call's own usage after every model call. The same event is logged
+   // again when only its rate limits change, or when a session is resumed, so a total already seen in this file is skipped.
+   // A forked session or a subagent starts with a copy of its parent's log; events found in the parent's file (fst.inh) aren't new.
    const info=j.payload.info;if(!info)continue;
-   const T=info.total_token_usage,L=info.last_token_usage;
+   const T=info.total_token_usage,L=info.last_token_usage,tk=T?cxKey(T,L):null;
+   if(tk){const last=fst.last||(fst.last=[]);if(last.includes(tk))continue;last.push(tk);if(last.length>8)last.shift();if(fst.inh&&fst.inh.has(tk))continue}
    let d=null;
-   if(T){const k='cx:'+[T.input_tokens,T.cached_input_tokens,T.output_tokens,T.reasoning_output_tokens,T.total_tokens].join(',');
-    if(seen.has(k))continue;remember(seen,k,1);
-    if(!L&&fst.xT)d={input_tokens:T.input_tokens-fst.xT.input_tokens,cached_input_tokens:T.cached_input_tokens-fst.xT.cached_input_tokens,output_tokens:T.output_tokens-fst.xT.output_tokens};
-    fst.xT={input_tokens:+T.input_tokens||0,cached_input_tokens:+T.cached_input_tokens||0,output_tokens:+T.output_tokens||0};
-   }
+   if(T){if(!L&&fst.xT)d={input_tokens:T.input_tokens-fst.xT.input_tokens,cached_input_tokens:T.cached_input_tokens-fst.xT.cached_input_tokens,output_tokens:T.output_tokens-fst.xT.output_tokens};
+    fst.xT={input_tokens:+T.input_tokens||0,cached_input_tokens:+T.cached_input_tokens||0,output_tokens:+T.output_tokens||0}}
    if(L)d=L;if(!d)continue;
-   const i=Math.max(0,+d.input_tokens||0),c=Math.min(i,Math.max(0,+d.cached_input_tokens||0)),o=Math.max(0,+d.output_tokens||0);// cached input is part of input
-   if(!i&&!o)continue;
-   acc.u.xin+=i-c;acc.u.xcr+=c;acc.u.xout+=o;acc.calls++;
-  }else if(j.type==='event_msg'&&j.payload&&j.payload.type==='task_complete'){acc.end=(acc.end||0)+1;
-  }else if(isPrompt(j)){acc.prompts++;if(j.type==='event_msg')acc.xp=(acc.xp||0)+1}
+   // input_tokens includes the cached part; output_tokens already includes reasoning
+   const i=Math.max(0,+d.input_tokens||0),c=Math.min(i,Math.max(0,+d.cached_input_tokens||0)),o=Math.max(0,+d.output_tokens||0);
+   if(!i&&!o)continue;// a "context window full" marker carries no use
+   acc.u.xin+=i-c;acc.u.xcr+=c;acc.u.xout+=o;acc.calls++;acc.xc=(acc.xc||0)+1;
+  }else if(j.type==='event_msg'&&j.payload&&(j.payload.type==='task_complete'||j.payload.type==='turn_complete')){
+   const k='e:'+(j.payload.turn_id||'');if(fst.sub||(fst.inh&&fst.inh.has(k)))continue;acc.end=(acc.end||0)+1;acc.xe=(acc.xe||0)+1;
+  }else if(j.type==='event_msg'&&j.payload&&(j.payload.type==='user_message'||(j.payload.type==='item_completed'&&j.payload.item&&j.payload.item.type==='UserMessage'))){
+   // Codex: a prompt you typed (older logs: user_message; newer ones: a completed UserMessage item). A subagent's task isn't yours.
+   const k=cxPromptKey(j.payload);if(fst.sub||(fst.inh&&fst.inh.has(k)))continue;acc.prompts++;acc.xp=(acc.xp||0)+1;
+  }else if(j.type!=='event_msg'&&isPrompt(j))acc.prompts++;
  }
  return acc;
 }
 // bytes from a file read: use whole lines only; returns [text, bytes used]
 function lines(bytes){let e=bytes.length;while(e>0&&bytes[e-1]!==10)e--;return[new TextDecoder().decode(bytes.subarray(0,e)),e]}
-const add=(a,b)=>{for(const k in a.u)a.u[k]+=b.u[k]||0;a.prompts+=b.prompts;a.calls+=b.calls;a.xp=(a.xp||0)+(b.xp||0);a.end=(a.end||0)+(b.end||0);return a};
-const X={WHM,XWH,zero,whOf,whClaude,whCodex,tokOf,byAI,scan,lines,add,isPrompt};
+const add=(a,b)=>{for(const k in a.u)a.u[k]+=b.u[k]||0;a.prompts+=b.prompts;a.calls+=b.calls;a.xp=(a.xp||0)+(b.xp||0);a.end=(a.end||0)+(b.end||0);a.xc=(a.xc||0)+(b.xc||0);a.xe=(a.xe||0)+(b.xe||0);return a};
+const X={WHM,XWH,zero,whOf,whClaude,whCodex,tokOf,byAI,scan,lines,add,isPrompt,cxPrints,cxAnc};
 if(typeof module!=='undefined'&&module.exports)module.exports=X;else g.TMCORE=X;
 })(typeof globalThis!=='undefined'?globalThis:this);
 </script>
@@ -358,7 +387,7 @@ const LAKES=[{n:'Mill pond',cap:25e6},{n:'Alder lake',cap:250e6},{n:'Hill reserv
 const lakeOf=k=>k<3?LAKES[k]:{n:`Hill reservoir ${k-1}`,cap:LAKES[2].cap};
 let lakeSwap=null,lkView=null;
 const PL=[{n:'AA battery',cap:2.7},{n:'Phone battery',cap:15},{n:'Laptop battery',cap:60},{n:'E-bike battery',cap:500},{n:'A US home for a day',cap:29000},{n:'Electric car battery',cap:75000}];
-const SIZES={chat:{n:'Chat message',wh:()=>.35*rnd(.6,1.4),src:'Claude'},long:{n:'Long answer',wh:()=>1.5*rnd(.7,1.3),src:'Claude'},code:{n:'Claude Code turn',wh:()=>rnd(40,260),src:'Claude Code'},huge:{n:'Huge agent run',wh:()=>rnd(600,1500),src:'Claude Code'}};
+const SIZES={chat:{n:'Chat message',wh:()=>.35*rnd(.6,1.4),src:'Claude'},long:{n:'Long answer',wh:()=>1.5*rnd(.7,1.3),src:'Claude'},code:{n:'Claude Code turn',wh:()=>rnd(40,260),src:'Claude Code'},huge:{n:'Huge agent run',wh:()=>rnd(600,1500),src:'Claude Code'},codex:{n:'Codex turn',wh:()=>rnd(25,160),src:'Codex'}};
 const KEY='tidemark-v4';
 const def=()=>({prompts:0,water:0,wh:0,drawn:0,wl:0,wv:0,pend:0,filled:[],plant:true,auto:true,sound:true,vol:.7,first:0,by:{},lakes:0,ld:0,towers:0,dry:[]});
 let S=def();
@@ -792,11 +821,11 @@ function drawMachine(g,now){
  ctx.restore();
 }
 // which AI the water came from: a colour for each, all-time and today's share, and a tag on the factory
-const AIC={Claude:[222,124,90],Codex:[24,168,132]};
+const AIC={Claude:[222,124,90],Codex:[16,163,127]};
 const aiOf=e=>e?e.ai||(e.src==='Codex'?'Codex':'Claude'):'Claude';
 const aiC=e=>AIC[aiOf(e)]||C.w;
 function addBy(ai,ml,wh){S.by=S.by||{};const b=S.by[ai]||(S.by[ai]={ml:0,wh:0});b.ml+=ml;b.wh+=wh}
-const byList=by=>Object.entries(by||{}).filter(([k,v])=>v.ml>0&&k!=='Codex').sort((a,b)=>b[1].ml-a[1].ml);
+const byList=by=>Object.entries(by||{}).filter(([k,v])=>v.ml>0).sort((a,b)=>b[1].ml-a[1].ml);
 let tagA=0,tagTxt='',tagCols=[];
 function stepTag(dt){
  const on=procEvs.length?procEvs:evs.filter(e=>e.t<.4+e.proc);
@@ -833,7 +862,7 @@ function aiUI(){
  const el=$('dAI');if(!el)return;const L=byList(S.by),tot=L.reduce((s,[k,v])=>s+v.ml,0);
  const day=typeof LD!=='undefined'&&LD.day.d===dayKey()?LD.day.by||{}:{},DL=byList(day);
  const key=L.map(([k,v])=>k+fmtV(v.ml)).join()+'|'+DL.map(([k,v])=>k+fmtV(v.ml)).join();if(el.dataset.k===key)return;el.dataset.k=key;
- if(!tot||L.length<2){el.innerHTML='';return}
+ if(!tot){el.innerHTML='';return}
  const bar=L.map(([k,v])=>`<i style="width:${(v.ml/tot*100).toFixed(2)}%;background:rgb(${AIC[k]||C.w})"></i>`).join('');
  const row=(l,t)=>l.map(([k,v])=>`<span><b style="color:rgb(${AIC[k]||C.w})">●</b> ${k} ${fmtV(v.ml)}${t?` (${Math.round(v.ml/t*100)}%)`:''}</span>`).join(' ');
  el.innerHTML=`<div class="aib">${bar}</div><p class="note">${row(L,tot)}</p>`+(DL.length?`<p class="note">Today: ${row(DL,0)}</p>`:'');
@@ -872,14 +901,37 @@ function drawDrain(g,now){
 }
 // a prompt card for each AI: it pops up the moment a prompt arrives, counts up the tokens and energy,
 // then shows the water that prompt took. Claude's card sits left of the container, Codex's on the right.
-const CARD={};let pill=null,rings=[];
+const CARD={};let pill=null,rings=[],PILLS={},HKC=0;const LASTSRC={};
+// which AIs have a hookup: Claude always, Codex once it has sent anything here
+const hasCodex=()=>!!(S.by&&S.by.Codex&&S.by.Codex.ml>0)||evs.some(e=>aiOf(e)==='Codex')||!!(CARD.Codex&&CARD.Codex.list.length);
+function drawHookups(g,mx0){
+ const two=hasCodex(),sy=g.mcY;HKC+=((two?1:0)-HKC)*(RM?1:.12);if(!two&&HKC<.01)HKC=0;
+ ctx.font='500 12px Inter,system-ui,sans-serif';
+ const one=(evs.length?evs[evs.length-1].src:lastEv&&lastEv.src)||'Claude Code';
+ const names={Claude:HKC>0?(LASTSRC.Claude||'Claude Code'):one,Codex:'Codex'},ais=HKC>0?['Claude','Codex']:['Claude'];
+ const tot=ai=>HKC>0&&S.by&&S.by[ai]&&S.by[ai].ml>0?fmtV(S.by[ai].ml):'';
+ const cw=Math.max(...ais.map(ai=>{let w=ctx.measureText(names[ai]).width+38;const t=tot(ai);if(t){ctx.font='500 11px Inter,system-ui,sans-serif';w+=ctx.measureText(t).width+14;ctx.font='500 12px Inter,system-ui,sans-serif'}return w}));
+ const cx0=Math.max(10,Math.min(16,mx0-cw-12));PILLS={};
+ if(mx0-cw-12<=4){pill=null;return}
+ const gap=17*HKC;
+ for(const ai of ais){const y=sy+(ai==='Codex'?gap:-gap),k=ai==='Codex'?HKC:1,col=AIC[ai],act=CARD[ai]&&CARD[ai].a>.01&&CARD[ai].list.length;
+  ctx.save();ctx.globalAlpha=k;
+  ctx.strokeStyle=A(C.i,.28);ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(cx0+cw,y);ctx.lineTo(mx0-10,y);ctx.stroke();
+  ctx.fillStyle=A(C.b,1);ctx.strokeStyle=HKC>0?A(col,.35):A(C.i,.16);ctx.beginPath();ctx.roundRect(cx0,y-14,cw,28,14);ctx.fill();ctx.stroke();
+  const lit=HKC>0?(act?1:.45):evs.length?1:.45,dc=HKC>0?col:evs.length?aiC(evs[evs.length-1]):aiC(lastEv);
+  ctx.fillStyle=A(dc,lit);ctx.beginPath();ctx.arc(cx0+14,y,3.5,0,7);ctx.fill();
+  ctx.fillStyle=A(C.i,.85);ctx.textBaseline='middle';ctx.textAlign='left';ctx.fillText(names[ai],cx0+24,y+.5);
+  const t=tot(ai);if(t){const nw=ctx.measureText(names[ai]).width;ctx.font='500 11px Inter,system-ui,sans-serif';ctx.fillStyle=A(C.m,1);ctx.fillText(t,cx0+24+nw+8,y+.5);ctx.font='500 12px Inter,system-ui,sans-serif'}
+  ctx.restore();PILLS[ai]={x:cx0,y,w:cw,x2:mx0-10,k}}
+ pill=PILLS.Claude;
+}
 const easeOut=t=>1-(1-t)**3,backOut=t=>{const c=1.7;return 1+(c+1)*(t-1)**3+c*(t-1)**2};
 function stepCards(dt){
  // prompts that arrive while an AI's card is still up add to it, so the card shows the whole burst
  for(const e of evs){if(e._card)continue;e._card=1;const ai=aiOf(e),c=CARD[ai]||(CARD[ai]={a:0,clock:0,list:[],shown:{tok:0,wh:0},bump:0});
   const fresh=!c.list.length||c.a<.05;if(fresh){c.list=[];c.clock=0;c.shown={tok:0,wh:0,out:0};c.ended=0}
   else c.shown=cardVals(c,true);
-  c.list.push({e,at:c.clock});if(e.end)c.ended=1;c.fresh=fresh&&!c.list.slice(0,-1).length;c.bump=1;if(fresh)rings.push({t:0,ai})}
+  c.list.push({e,at:c.clock});if(ai==='Claude'&&e.src)LASTSRC.Claude=e.src;if(e.end)c.ended=1;c.fresh=fresh&&!c.list.slice(0,-1).length;c.bump=1;if(fresh)rings.push({t:0,ai})}
  for(const k in CARD){const c=CARD[k];c.clock+=dt;c.bump=Math.max(0,c.bump-dt*2.2);
   const last=c.list.length?Math.max(...c.list.map(q=>q.at+.4+q.e.proc)):-9,on=c.list.length&&(c.clock<last+2.8||cardWorking(c));
   c.a+=((on?1:0)-c.a)*Math.min(1,dt*(on?9:2.2));if(c.a<.01&&!on){c.a=0;c.list=[]}}
@@ -904,7 +956,7 @@ function cardBox(ai,g){
 }
 function drawCards(g,now){
  // a ring pulse at the source tag each time a prompt comes in
- if(pill)for(const r of rings){const k=easeOut(clamp(r.t/1.1)),pad=k*14;ctx.strokeStyle=A(AIC[r.ai]||C.w,.75*(1-k));ctx.lineWidth=2.2;ctx.beginPath();ctx.roundRect(pill.x-pad,pill.y-14-pad,pill.w+pad*2,28+pad*2,14+pad);ctx.stroke()}
+ for(const r of rings){const P=PILLS[r.ai]||pill;if(!P)continue;const k=easeOut(clamp(r.t/1.1)),pad=k*14;ctx.strokeStyle=A(AIC[r.ai]||C.w,.75*(1-k));ctx.lineWidth=2.2;ctx.beginPath();ctx.roundRect(P.x-pad,P.y-14-pad,P.w+pad*2,28+pad*2,14+pad);ctx.stroke()}
  if(pill&&pill.x2-pill.x-pill.w>=140){drawWire(now);return}
  for(const ai of Object.keys(CARD).sort()){const c=CARD[ai];if(c.a<.01||!c.list.length)continue;drawCard(ai,c,g,now)}
 }
@@ -912,11 +964,11 @@ function drawCards(g,now){
 // above the wire, one short line says what came in
 const PT=.75;
 function drawWire(now){
- const x1=pill.x+pill.w,x2=pill.x2,y=pill.y,len=x2-x1;
  const act=Object.keys(CARD).filter(k=>CARD[k].a>.01&&CARD[k].list.length).sort((a,b)=>CARD[a].list[CARD[a].list.length-1].at-CARD[a].clock-(CARD[b].list[CARD[b].list.length-1].at-CARD[b].clock));
  if(!act.length)return;
  ctx.save();ctx.lineCap='round';
- for(const ai of act){const c=CARD[ai],col=AIC[ai]||C.w;
+ const two=!!PILLS.Codex;
+ for(const ai of act){const c=CARD[ai],col=AIC[ai]||C.w,P=PILLS[ai]||pill,x1=P.x+P.w,x2=P.x2,y=P.y,len=x2-x1;
   // the wire stays lit while the reply is going
   ctx.globalAlpha=c.a;ctx.strokeStyle=A(col,.35+.15*(RM?0:Math.sin(now/300)));ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(x1,y);ctx.lineTo(x2,y);ctx.stroke();
   for(const q of c.list){const t=c.clock-q.at;if(t<0||t>PT+.5)continue;
@@ -934,19 +986,24 @@ function drawWire(now){
    else{const k=(t-PT)/.5;ctx.globalAlpha=c.a*(1-k);ctx.fillStyle=A(col,.5);ctx.beginPath();ctx.arc(x2,y,4+10*k,0,7);ctx.fill()}
   }
  }
- // the label above the wire, for the reply that came in last
- const ai=act[act.length-1],c=CARD[ai],col=AIC[ai]||C.w,L=c.list,V=cardVals(c,true),steps=cardSteps(L),wk=cardWorking(c),last=L[L.length-1];
+ // the label: one AI's next to its own wire when both have one; otherwise above the wire, for the reply that came in last
+ for(const ai of two?act:act.slice(-1))wireLabel(ai,PILLS[ai]||pill,two&&ai==='Codex');
+ ctx.restore();
+}
+function wireLabel(ai,P,below){
+ const x1=P.x+P.w,y=P.y,len=P.x2-x1,y1=below?y+21:y-27,y2=below?y+38:y-10;
+ const c=CARD[ai],col=AIC[ai]||C.w,L=c.list,V=cardVals(c,true),steps=cardSteps(L),wk=cardWorking(c),last=L[L.length-1];
  const done=c.clock>=Math.max(...L.map(q=>q.at+.4+q.e.proc));
  const st=wk?(steps>1?`working · step ${steps}`:'working'):!done?'working':steps>1?`done · ${steps} steps`:'done';
  const room=len-14,lx=x1+12,show=clamp(c.clock/.3);
  ctx.globalAlpha=c.a*show;ctx.textAlign='left';ctx.textBaseline='alphabetic';
- ctx.font='600 11px Inter,system-ui,sans-serif';ctx.fillStyle=A(col,1);const nm=ai+' ';ctx.fillText(nm,lx,y-27,room);
- const nw=Math.min(room,ctx.measureText(nm).width);ctx.fillStyle=A(C.m,1);ctx.fillText('· '+st,lx+nw,y-27,room-nw);
- const tok=fmtTok(V.tok)+' tokens';ctx.font='700 14px Inter,system-ui,sans-serif';ctx.fillStyle=A(C.i,.95);ctx.fillText(tok,lx,y-10,room);
+ ctx.font='600 11px Inter,system-ui,sans-serif';ctx.fillStyle=A(col,1);const nm=ai+' ';ctx.fillText(nm,lx,y1,room);
+ const nw=Math.min(room,ctx.measureText(nm).width);ctx.fillStyle=A(C.m,1);ctx.fillText('· '+st,lx+nw,y1,room-nw);
+ const tok=fmtTok(V.tok)+' tokens';ctx.font='700 14px Inter,system-ui,sans-serif';ctx.fillStyle=A(C.i,.95);ctx.fillText(tok,lx,y2,room);
  const tw=ctx.measureText(tok).width;
- if(V.ml>0&&tw+70<room){const sr=Math.max(...L.map(q=>q.at+.4+q.e.proc).filter(r=>r<=c.clock),-9),k=clamp((c.clock-sr)/.35);ctx.fillStyle=A(C.m,1);ctx.fillText(' → ',lx+tw,y-10);const aw=ctx.measureText(' → ').width;
-  ctx.fillStyle=A(C.w,1);ctx.shadowColor=A(C.w,.8);ctx.shadowBlur=RM?0:8*(1-k);ctx.fillText(fmtV(V.ml),lx+tw+aw,y-10,room-tw-aw);ctx.shadowBlur=0}
- ctx.restore();
+ if(V.ml>0&&tw+70<room){const sr=Math.max(...L.map(q=>q.at+.4+q.e.proc).filter(r=>r<=c.clock),-9),k=clamp((c.clock-sr)/.35);ctx.fillStyle=A(C.m,1);ctx.fillText(' → ',lx+tw,y2);const aw=ctx.measureText(' → ').width;
+  ctx.fillStyle=A(C.w,1);ctx.shadowColor=A(C.w,.8);ctx.shadowBlur=RM?0:8*(1-k);ctx.fillText(fmtV(V.ml),lx+tw+aw,y2,room-tw-aw);ctx.shadowBlur=0}
+ ctx.globalAlpha=1;
 }
 function drawCard(ai,c,g,now){
  const L=c.list,q=L[L.length-1],e=q.e,col=AIC[ai]||C.w,B=cardBox(ai,g),{x,y,w,h}=B,t=c.clock-q.at,V=cardVals(c,true);
@@ -982,7 +1039,7 @@ function drawCard(ai,c,g,now){
 // connection: which AIs the app is hooked up to, shown like pairing a Bluetooth device.
 // A "Connected" card when tracking starts (and when a new AI shows up later), a status light in the Live pill
 // that blinks on every check, and a line for each AI in the details panel.
-const SRCS=['Claude Code','Cowork'],OK=[52,199,89];
+const SRCS=['Claude Code','Codex','Cowork'],OK=[52,199,89];
 const OFF=new Set((()=>{try{return JSON.parse(localStorage.getItem('awt-off')||'[]')}catch(e){return[]}})());
 function setOff(n,off){off?OFF.add(n):OFF.delete(n);try{localStorage.setItem('awt-off',JSON.stringify([...OFF]))}catch(e){}connUI()}
 let PAIR=null;
@@ -1023,7 +1080,7 @@ function drawPair(g,now){
  const nf=rows.filter(s=>s.found).length;
  ctx.fillText(!found?'Connecting…':P.first?(nf?'Connected':'Nothing found yet'):rows.map(s=>s.n).join(' and ')+' connected',x+60,y+33,w-72);
  ctx.font='500 12px Inter,system-ui,sans-serif';ctx.fillStyle=A(C.m,1);
- ctx.fillText(!found?'Looking for Claude Code':nf?'Tracking every prompt on this computer':'Use Claude Code and it shows up',x+60,y+51,w-72);
+ ctx.fillText(!found?'Looking for Claude Code and Codex':nf?'Tracking every prompt on this computer':'Use Claude Code, Codex or both and it shows up',x+60,y+51,w-72);
  rows.forEach((s,i)=>{const ry=y+80+i*26,q=RM?1:clamp((t-(P.first?1.15:.6)-i*.18)/.3);if(q<=0)return;ctx.globalAlpha=a*q;
   ctx.fillStyle=A(C.i,.06);ctx.beginPath();ctx.roundRect(x+12,ry-15,w-24,22,8);ctx.fill();
   const on=s.found,dc=on?OK:[150,156,165];ctx.fillStyle=A(dc,1);ctx.shadowColor=A(dc,.9);ctx.shadowBlur=on&&!RM?6:0;ctx.beginPath();ctx.arc(x+26,ry-4,4,0,7);ctx.fill();ctx.shadowBlur=0;
@@ -1192,11 +1249,7 @@ function draw(now){
  ctx.lineCap='round';
  // signal from the source
  const mx0=CW/2-g.mW/2;ctx.font='500 12px Inter,system-ui,sans-serif';
- const lbl=(evs.length?evs[evs.length-1].src:lastEv&&lastEv.src)||'Claude Code',cw=ctx.measureText(lbl).width+38,cx0=Math.max(10,Math.min(16,mx0-cw-12)),sy=g.mcY;
- if(mx0-cw-12>4){ctx.strokeStyle=A(C.i,.28);ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(cx0+cw,sy);ctx.lineTo(mx0-10,sy);ctx.stroke();
-  ctx.fillStyle=A(C.b,1);ctx.strokeStyle=A(C.i,.16);ctx.beginPath();ctx.roundRect(cx0,sy-14,cw,28,14);ctx.fill();ctx.stroke();
-  ctx.fillStyle=evs.length?A(aiC(evs[evs.length-1]),1):A(aiC(lastEv),.45);ctx.beginPath();ctx.arc(cx0+14,sy,3.5,0,7);ctx.fill();
-  ctx.fillStyle=A(C.i,.85);ctx.textBaseline='middle';ctx.fillText(lbl,cx0+24,sy+.5);drawSplit(cx0,sy,mx0-cx0-14);pill={x:cx0,y:sy,w:cw,x2:mx0-10}}else pill=null;
+ drawHookups(g,mx0);
  drawMachine(g,now);drawTag(g);drawDrain(g,now);
  // stations: filled ones keep their water so you can look back at them
  for(let i=Math.max(0,Math.floor(camI)-2);i<=Math.min(WL.length-1,Math.ceil(camI)+2);i++){
@@ -1432,7 +1485,7 @@ $('plant').addEventListener('change',e=>{S.plant=e.target.checked;ladKey='';save
 let armed=0;$('reset').addEventListener('click',e=>{const b=e.currentTarget;if(!armed){armed=1;b.textContent='Tap again to reset';b.classList.add('warn');setTimeout(()=>{armed=0;b.textContent='Reset progress';b.classList.remove('warn')},3000);return}
  armed=0;b.textContent='Reset progress';b.classList.remove('warn');const keep={auto:S.auto,plant:S.plant,sound:S.sound,vol:S.vol,intro:S.intro,real:S.real,tour:S.tour};S=Object.assign(def(),keep);lakeSwap=null;for(const q in NT)delete NT[q];evs=[];jobs=[];cur=null;PS=[];BU=[];SPK=[];carry=0;look=null;trans=null;lastEv=null;camI=0;hw.fill(0);vw.fill(0);ladKey='';save()});
 
-// live: real Claude Code and Cowork use on this computer (desktop app, or the Claude Code plugin's local page)
+// live: real Claude Code, Cowork and Codex use on this computer (desktop app, or the Claude Code plugin's local page)
 const TM=window.TMCORE,LKEY='tidemark-live-v1';
 let D=null,LIVE={mode:'',state:'',files:new Map(),seen:new Map(),home:'',plat:'',busy:0,disc:0,coldI:0,err:'',sessions:0,timer:0};
 let LD=(()=>{try{return JSON.parse(localStorage.getItem(LKEY)||'null')||{}}catch(e){return{}}})();
@@ -1448,10 +1501,10 @@ function feed(a,src){
   S.prompts+=n;S.water+=ml;S.wh+=wh;if(!S.first)S.first=Date.now();addBy(ai,ml,wh);
   if(LD.day.d!==dayKey())LD.day={d:dayKey(),ml:0,wh:0,n:0,tok:0,by:{}};
   LD.day.ml+=ml;LD.day.wh+=wh;LD.day.n+=n;LD.day.tok+=p.tok;const b=LD.day.by[ai]||(LD.day.by[ai]={ml:0,wh:0});b.ml+=ml;b.wh+=wh;
-  if(wh>0){flowAdd(ml);const eff=effOf(Math.max(wh,.05));evs.push({t:0,ml,wh,eff,proc:.5+eff*2.4,tok:p.tok,out:p.out||0,end:a.end?1:0,calls:Object.keys(parts).length===1?a.calls||0:0,label:n>1?`${n} prompts`:s,src:s,ai,mode:modeOf(ml),turn:n>0})}
+  if(wh>0){flowAdd(ml);const eff=effOf(Math.max(wh,.05));evs.push({t:0,ml,wh,eff,proc:.5+eff*2.4,tok:p.tok,out:p.out||0,end:p.end>0?1:0,calls:p.calls||0,label:n>1?`${n} prompts`:s,src:s,ai,mode:modeOf(ml),turn:n>0})}
  }
  // the reply finished: its card stops waiting for more steps
- if(a.end){const ai=src==='Codex'?'Codex':'Claude';if(CARD[ai]&&!evs.some(e=>!e._card&&aiOf(e)===ai))CARD[ai].ended=1}
+ for(const ai in parts)if(parts[ai].end>0&&CARD[ai]&&!evs.some(e=>!e._card&&aiOf(e)===ai))CARD[ai].ended=1;
  if(!any)return;saveLD();save();liveUI();tray();
 }
 const SKIP=new Set(['node_modules','.git','Cache','cache','Code Cache','GPUCache','blob_storage','IndexedDB','Local Storage','Session Storage','vm_bundles','logs']);
@@ -1463,11 +1516,14 @@ function roots(){
  const h=LIVE.home,E=LIVE.env||{},r=[[h+'/.claude/projects',3]],cx=E.codex||h+'/.codex';
  if(E.claude)r.push([E.claude+'/projects',3]);
  const app=LIVE.plat==='darwin'?h+'/Library/Application Support/Claude':LIVE.plat==='win32'?h+'/AppData/Roaming/Claude':h+'/.config/Claude';
- r.push([app+'/local-agent-mode-sessions',9],[app+'/claude-code-sessions',6],);return r;
+ r.push([app+'/local-agent-mode-sessions',9],[app+'/claude-code-sessions',6],[cx+'/sessions',4],[cx+'/archived_sessions',4]);return r;
 }
-const srcOf=p=>p.includes('local-agent-mode-sessions')?'Cowork':'Claude Code';
+const srcOf=p=>p.includes('/.codex/')||/\/(archived_)?sessions\/.*rollout-/.test(p)?'Codex':p.includes('local-agent-mode-sessions')?'Cowork':'Claude Code';
 const UID=/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i;
-const keyOf=p=>{const m=UID.exec(p.slice(p.lastIndexOf('/')+1));return m?'id:'+m[0].toLowerCase():p};
+const isCx=p=>/^rollout-.*\.jsonl$/i.test(p.slice(p.lastIndexOf('/')+1));
+const keyOf=p=>{const b=p.slice(p.lastIndexOf('/')+1);if(isCx(p))return'cx:'+b.toLowerCase();const m=UID.exec(b);return m?'id:'+m[0].toLowerCase():p};
+const cxIdOf=p=>{const m=UID.exec(p.slice(p.lastIndexOf('/')+1));return m?m[0].toLowerCase():''};
+const cxTsOf=p=>(/^rollout-([0-9T:-]+?)-[0-9a-f]{8}-/i.exec(p.slice(p.lastIndexOf('/')+1))||[])[1]||'';
 async function discover(first){
  const out=[];for(const[d,n]of roots())await walk(d,n,out);
  const now=Date.now(),known=new Set(out),keys=new Set(out.map(keyOf));
@@ -1477,16 +1533,21 @@ async function discover(first){
   // a new file found on the very first connect starts at its end
   const k=keyOf(p),was=LD.off[k]??LD.off[p],fresh=first&&!LD.base;
   if([...LIVE.files.values()].some(f=>f.k===k))continue;// the same session under two paths for a moment
-  LIVE.files.set(p,{k,off:was!=null?Math.min(was,st.size):fresh?st.size:0,size:fresh?st.size:-1,hot:now-st.mtimeMs<7200e3,chk:0,mt:st.mtimeMs});
+  const f={k,off:was!=null?Math.min(was,st.size):fresh?st.size:0,size:fresh?st.size:-1,hot:now-st.mtimeMs<7200e3,chk:0,mt:st.mtimeMs};
+  if(isCx(p)){f.cx=1;const s=LD.cx&&LD.cx[k];if(s)Object.assign(f,{cxId:s.cxId,anc:s.anc,sub:s.sub,last:s.last,xT:s.xT})}
+  LIVE.files.set(p,f);
  }
  for(const p of[...LIVE.files.keys()])if(!known.has(p))LIVE.files.delete(p);
  for(const k in LD.off)if(!keys.has(k))delete LD.off[k];
+ if(LD.cx)for(const k in LD.cx)if(!keys.has(k))delete LD.cx[k];
+ // every file being followed keeps its place, also one that hasn't grown since it was found, so a restart never reads it from the start
+ for(const f of LIVE.files.values())if(f.k&&LD.off[f.k]==null)LD.off[f.k]=f.off;
  LD.base=1;LIVE.disc=now;LIVE.sessions=LIVE.files.size;srcCount();
  for(const[d]of roots()){const n=srcOf(d+'/x/rollout-');if(LIVE.src[n]&&!LIVE.src[n].dir)try{LIVE.src[n].dir=await D.fs.exists(d)}catch(e){}}
  saveLD();
 }
 // sessions and last use for each AI, for the connection card and the details panel
-function srcCount(){const o={};for(const n of['Claude Code','Cowork'])o[n]={files:0,last:0,dir:LIVE.src&&LIVE.src[n]&&LIVE.src[n].dir};for(const[p,f]of LIVE.files){const v=o[srcOf(p)];v.files++;v.last=Math.max(v.last,f.mt||0)}LIVE.src=o}
+function srcCount(){const o={};for(const n of['Claude Code','Codex','Cowork'])o[n]={files:0,last:0,dir:LIVE.src&&LIVE.src[n]&&LIVE.src[n].dir};for(const[p,f]of LIVE.files){const v=o[srcOf(p)];v.files++;v.last=Math.max(v.last,f.mt||0)}LIVE.src=o}
 const shq=s=>"'"+s.replace(/'/g,"'\\''")+"'";
 async function tail(p,off,len){
  let cmd;
@@ -1500,13 +1561,30 @@ async function tail(p,off,len){
  const s=atob(r.stdout.replace(/\s+/g,'')),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return b;
 }
 const FULL=1e6,STEP=2e6;
+async function chunkOf(p,off,len,size){if(size<=FULL){const all=await D.fs.readFile(p);return all.subarray(off,Math.min(all.length,off+len))}return tail(p,off,len)}
+// a Codex log's own header (its first session_meta): whether it was forked from, or started by, another session
+async function cxHead(p,f,size){try{const b=await chunkOf(p,0,Math.min(size,262144),size),t=new TextDecoder().decode(b);for(const line of t.split('\n'))if(line.indexOf('"session_meta"')>0){let j;try{j=JSON.parse(line)}catch(e){continue}if(j&&j.type==='session_meta'){TM.scan(line,new Map(),null,f);return}}}catch(e){}}
+// what the logs this one copied its start from hold: its parents (fork, subagent) and older logs of the same session (revert)
+const INHD=new Map();
+async function cxInherit(p,f){
+ if(INHD.has(f.k))return INHD.get(f.k);const id=f.cxId||cxIdOf(p),anc=new Set(f.anc||[]),set=new Set(),me=p.slice(p.lastIndexOf('/')+1).toLowerCase(),done=new Set([me]);
+ for(const q of LIVE.files.keys()){if(!isCx(q))continue;const qb=q.slice(q.lastIndexOf('/')+1).toLowerCase();if(done.has(qb))continue;const qi=cxIdOf(q);
+  if(!(anc.has(qi)||(qi===id&&cxTsOf(q)<cxTsOf(p))))continue;done.add(qb);
+  let st;try{st=await D.fs.stat(q)}catch(e){continue}
+  for(let off=0;off<st.size;){const b=await chunkOf(q,off,Math.min(st.size-off,STEP),st.size),[txt,used]=TM.lines(b);if(!used){off+=b.length||STEP;continue}off+=used;TM.cxPrints(txt,set)}
+ }
+ const r=set.size?set:null;INHD.set(f.k,r);return r;
+}
 async function readNew(p,f,size,acc){
+ if(f.cx&&!f.ready){if(f.cxId==null)await cxHead(p,f,size);const id=f.cxId||cxIdOf(p);
+  if((f.anc&&f.anc.length)||[...LIVE.files.keys()].some(q=>q!==p&&isCx(q)&&cxIdOf(q)===id))f.inh=await cxInherit(p,f);f.ready=1}
  const len=Math.min(size-f.off,STEP);let chunk;
  if(size<=FULL){const all=await D.fs.readFile(p);chunk=all.subarray(f.off,Math.min(all.length,f.off+len))}
  else chunk=await tail(p,f.off,len);
  const[txt,used]=TM.lines(chunk);if(!used&&len>=STEP){f.off+=len;return}// one line longer than a chunk: skip it
  f.off+=used;LD.off[f.k||keyOf(p)]=f.off;
  const a=TM.scan(txt,LIVE.seen,null,f);a.src=srcOf(p);acc.push(a);
+ if(f.cx){LD.cx=LD.cx||{};LD.cx[f.k]={cxId:f.cxId,anc:f.anc,sub:f.sub,last:f.last,xT:f.xT}}
 }
 async function pollDesk(){
  if(LIVE.busy)return;LIVE.busy=1;const now=Date.now(),acc=[];
@@ -1547,11 +1625,11 @@ async function shellEnv(){
  try{const win=LIVE.plat==='win32',r=await D.childProcess.exec(win?'echo AWT:%CODEX_HOME%^|%CLAUDE_CONFIG_DIR%':'"${SHELL:-/bin/sh}" -lc \'printf "AWT:%s|%s" "$CODEX_HOME" "$CLAUDE_CONFIG_DIR"\'',{timeout:6000});
   const m=/AWT:([^|\r\n]*)\|([^\r\n]*)/.exec(r.stdout||'');if(!m)return;const ok=v=>v&&!/%/.test(v)?v.trim().replace(/\\/g,'/').replace(/\/$/,''):'';LIVE.env={codex:ok(m[1]),claude:ok(m[2])}}catch(e){}
 }
-async function startDesk(){LIVE.home=(await D.os.homedir()).replace(/\\/g,'/');await restoreFile();if(LIVE.fromNow){LD.off={};LD.base=0;LIVE.fromNow=0}await shellEnv();$('lvTxt').textContent='Connecting\u2026';await discover(true);goLive()}
+async function startDesk(){LIVE.home=(await D.os.homedir()).replace(/\\/g,'/');await restoreFile();if(LIVE.fromNow){LD.off={};LD.cx={};LD.base=0;LIVE.fromNow=0}await shellEnv();$('lvTxt').textContent='Connecting\u2026';await discover(true);goLive()}
 async function tray(){
  if(LIVE.mode!=='desk'||LIVE.state!=='on'||LIVE.tray===0)return;
  try{if(LIVE.tray==null)LIVE.tray=(await D.permissions.state('menu-bar'))==='granted'?1:0;if(!LIVE.tray)return;
-  await D.tray.set({icon:trayIcon(),title:(LD.day.d===dayKey()?fmtV(LD.day.ml):'0 mL')+' today',toolTip:'Water and electricity estimated from your Claude Code use today',click:()=>D.window.show()})}catch(e){LIVE.tray=0}
+  await D.tray.set({icon:trayIcon(),title:(LD.day.d===dayKey()?fmtV(LD.day.ml):'0 mL')+' today',toolTip:'Water and electricity estimated from your Claude Code and Codex use today',click:()=>D.window.show()})}catch(e){LIVE.tray=0}
 }
 function trayIcon(){const c=document.createElement('canvas');c.width=c.height=36;const x=c.getContext('2d');x.fillStyle='#000';x.beginPath();x.moveTo(18,3);x.bezierCurveTo(10,14,6,20,6,24);x.arc(18,24,12,Math.PI,0,true);x.bezierCurveTo(30,20,26,14,18,3);x.fill();return c.toDataURL('image/png')}
 function appIcon(){
@@ -1564,7 +1642,7 @@ function appIcon(){
 const PFILE='~/.ai-water-tracker/desktop-progress.json';let pT=0;
 async function restoreFile(){
  try{const j=JSON.parse(await D.fs.readFile(PFILE,'utf8'));if(!j||!j.S||!(j.S.at>(S.at||0)))return;
-  applyProgress(j.S);if(j.LD){LD=Object.assign(LD,j.LD);LD.off=j.LD.off||{};saveLD()}
+  applyProgress(j.S);if(j.LD){LD=Object.assign(LD,j.LD);LD.off=j.LD.off||{};LD.cx=j.LD.cx||{};saveLD()}
  }catch(e){}
 }
 function persist(){
@@ -1636,14 +1714,14 @@ function liveUI(){welcomeUI();
  b.hidden=true;s.textContent='';
  const lp=$('livePill');lp.hidden=LIVE.state!=='on';if(lp.classList)lp.classList.toggle('warn',!!LIVE.err||!!LIVE.beat&&Date.now()-LIVE.beat>15000);connUI();
  if(LIVE.state==='on'){
-  t.textContent=LIVE.mode==='local'?'Connected to Claude Code on this computer.':'Connected to Claude Code and Cowork on this computer. Only token counts are read, and nothing leaves your computer.';
-  const sp=byList(day.by);s.textContent=`Today: ${fmtV(day.ml)} and ${fmtE(day.wh)} from ${n0(day.tok)} tokens and ${n0(day.n)} prompts`+''+'.'+(LIVE.err?' '+LIVE.err:'');
+  t.textContent=LIVE.mode==='local'?'Connected to Claude Code and Codex on this computer.':'Connected to Claude Code, Cowork and Codex on this computer. Only token counts are read, and nothing leaves your computer.';
+  const sp=byList(day.by);s.textContent=`Today: ${fmtV(day.ml)} and ${fmtE(day.wh)} from ${n0(day.tok)} tokens and ${n0(day.n)} prompts`+(sp.length>1?` (${sp.map(([k,v])=>k+' '+fmtV(v.ml)).join(', ')})`:sp.length?`, all from ${sp[0][0]}`:'')+'.'+(LIVE.err?' '+LIVE.err:'');
   return;
  }
  if(LIVE.mode==='desk'){
-  if(LIVE.state==='denied'){t.textContent='AI Water Tracker needs full access to read Claude Code’s session logs on this computer. You turned it off.';b.textContent='Change permissions';b.onclick=()=>D.permissions.manage().then(boot,()=>{});b.hidden=false;return}
+  if(LIVE.state==='denied'){t.textContent='AI Water Tracker needs full access to read Claude Code’s and Codex’s session logs on this computer. You turned it off.';b.textContent='Change permissions';b.onclick=()=>D.permissions.manage().then(boot,()=>{});b.hidden=false;return}
   if(LIVE.state==='blocked'){t.textContent='This copy of AI Water Tracker can’t read files on this computer. Your Claude organization may not allow it for this app.';return}
-  t.textContent='Connect to count your Claude Code and Cowork use from now on. Only token counts are read, and nothing leaves your computer.';
+  t.textContent='Connect to count your Claude Code, Cowork and Codex use from now on. Only token counts are read, and nothing leaves your computer.';
   b.textContent='Connect';b.onclick=connect;b.hidden=false;if(LIVE.err)s.textContent=LIVE.err;return;
  }
  if(LIVE.mode==='install'){t.textContent='Install AI Water Tracker as an app from the Claude desktop app to follow your own use. This is a demo until then.';
@@ -1670,7 +1748,7 @@ async function boot0(){
  LIVE.mode=LIVE.inst==='available'||LIVE.inst==='installed'?'install':'';liveUI();
 }
 const demoOK=()=>LIVE.ready&&LIVE.mode!=='desk'&&LIVE.mode!=='local';
-let autoT=0;function auto(){clearTimeout(autoT);autoT=setTimeout(()=>{if(S.auto&&demoOK()&&!document.hidden){const r=Math.random();send(r<.66?'chat':r<.86?'long':r<.99?'code':'huge')}auto()},4000+Math.random()*5000)}
+let autoT=0;function auto(){clearTimeout(autoT);autoT=setTimeout(()=>{if(S.auto&&demoOK()&&!document.hidden){const r=Math.random();send(r<.66?'chat':r<.82?'long':r<.91?'codex':r<.99?'code':'huge')}auto()},4000+Math.random()*5000)}
 let uiT=0;function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;step(dt,now);draw(now);if(now-uiT>150){uiT=now;ui()}requestAnimationFrame(loop)}
 function start(d){
  try{const j=d&&d.prompts!=null?d:JSON.parse(localStorage.getItem(KEY)||'null');if(j){S=Object.assign(def(),j);if(j.ld==null){S.ld=S.drawn;drainLake();lakeSwap=null}}}catch(e){}

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Serves the AI Water Tracker game on this computer only (127.0.0.1) and feeds it your Claude Code use.
+// Serves the AI Water Tracker game on this computer only (127.0.0.1) and feeds it your Claude Code and Codex use.
 //   node server.js --open   start it if needed, then open it in your browser
 //   node server.js --serve  run the server in the foreground
 //   node server.js --hook   (Claude Code start) open it quietly, only if "Keep the stream link ready" is on
@@ -17,7 +17,7 @@ function serve(){
  // what each reply used, numbered, so every open page (the game and a stream widget) gets every reply once
  const feed=S.load('feed.json',{seq:0,b:[]});if(!Array.isArray(feed.b)||!(feed.seq>=0)){feed.seq=0;feed.b=[]}
  const tick=()=>{lastTick=Date.now();let a;try{a=S.collect('page.json',seen)}catch(e){return}info={files:a.files||0,src:a.src||{}};
-  if(a.calls||a.prompts||a.end||S.C.tokOf(a.u)>0){feed.seq++;feed.b.push([feed.seq,{u:a.u,prompts:a.prompts,calls:a.calls,xp:a.xp||0,end:a.end||0}]);if(feed.b.length>3000)feed.b.splice(0,feed.b.length-3000);try{S.store('feed.json',feed)}catch(e){}}};
+  if(a.calls||a.prompts||a.end||S.C.tokOf(a.u)>0){feed.seq++;feed.b.push([feed.seq,{u:a.u,prompts:a.prompts,calls:a.calls,xp:a.xp||0,end:a.end||0,xc:a.xc||0,xe:a.xe||0}]);if(feed.b.length>3000)feed.b.splice(0,feed.b.length-3000);try{S.store('feed.json',feed)}catch(e){}}};
  const srv=http.createServer((req,res)=>{
   const host=String(req.headers.host||'');
   if(host!==`127.0.0.1:${port}`&&host!==`localhost:${port}`){res.writeHead(403).end();return}// no DNS rebinding
@@ -26,7 +26,7 @@ function serve(){
   if(u.pathname==='/api/hello'){res.writeHead(200,{...h,'Content-Type':'application/json'}).end('{"app":"ai-water-tracker"}');return}
   if(u.pathname==='/api/poll'){
    lastPoll=Date.now();if(Date.now()-lastTick>1000)tick();
-   const since=parseInt(u.searchParams.get('since'),10),a={u:S.C.zero(),prompts:0,calls:0,xp:0};
+   const since=parseInt(u.searchParams.get('since'),10),a={u:S.C.zero(),prompts:0,calls:0,xp:0,end:0,xc:0,xe:0};
    if(since>=0&&since<=feed.seq)for(const[n,b]of feed.b)if(n>since)S.C.add(a,b);// a page new to this list starts from now
    res.writeHead(200,{...h,'Content-Type':'application/json'}).end(JSON.stringify({...a,seq:feed.seq,files:info.files,src:info.src}));return;
   }

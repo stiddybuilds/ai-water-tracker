@@ -2,11 +2,15 @@
 
 **See how much water your AI coding uses, as it happens.**
 
-Every Claude Code reply takes electricity, and making electricity takes water. AI Water Tracker turns your use into water you can watch, filling one container after another as you work.
+Every Claude Code and Codex reply takes electricity, and making electricity takes water. AI Water Tracker turns your use into water you can watch, filling one container after another as you work.
 
 <p align="center"><img src="docs/app.png" alt="A spark runs along the wire from Claude Code to the water works, with the reply's tokens and water written above it" width="760"></p>
 
 The pump draws from a lake. Scroll up to see how much of it you've used.
+
+Using Codex too? It gets its own green wire under Claude's orange one, and both can spark at once. There's nothing extra to install: the Claude Code plugin reads Codex's logs on the same computer.
+
+<p align="center"><img src="docs/both.png" alt="Claude Code on an orange wire and Codex on a green wire, both sending a spark into the water works at once" width="760"></p>
 
 <p align="center"><img src="docs/lake.png" alt="The full app: the lake with a fisherman, and the water works and pipe beneath it" width="760"></p>
 
@@ -33,7 +37,7 @@ To add it to OBS or Streamlabs, press the stream widget button at the top of the
 
 ## Privacy
 
-It reads only the token counts that Claude Code already saves on your computer, never your prompts, code or files. Nothing leaves your computer.
+It reads only the token counts that Claude Code and Codex already save on your computer, never your prompts, code or files. Nothing leaves your computer.
 
 ## Remove it
 
