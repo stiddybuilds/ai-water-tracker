@@ -1259,8 +1259,8 @@ function stepFlow(dt){
  if(FR>(S.fpeak||0)+1)S.fpeak=FR;
  if(FTup){FTup.t+=dt;if(FTup.t>2.6)FTup=null}
 }
-// the falling water takes the tier's colour; the water in the container stays water
-function drawWater(){const k=FTi>=2?.85:FTi===1?.4:0;if(!k){drawWater0();return}const w=C.w,c=ftC(FTi);C.w=w.map((v,j)=>Math.round(v+(c[j]-v)*k));try{drawWater0()}finally{C.w=w}}
+// the water stays the same blue at every tier; the tiers show in the stats and the pour, not the water's colour
+function drawWater(){drawWater0()}
 // stream widget: a small readout under everything, plus a moment when you climb a tier
 function drawFlowWid(x0,room,cf){
  if(FTi<1&&FR<.5&&!FTup)return;
