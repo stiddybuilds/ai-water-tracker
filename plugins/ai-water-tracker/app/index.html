@@ -1065,8 +1065,9 @@ function drawFlowWid(x0,room,cf){
 }
 // the caption over the number turns into the new tier's name for a moment when you climb one
 function flowCaption(x,y,room,cf){
- const k=FTup&&FTup.i>=2?FTup.t:-1,a=k<0?0:clamp(k/.15)*(1-clamp((k-1.9)/.6));
- if(a<1){ctx.globalAlpha=1-a;ctx.fillText('AI water used',x,y,room)}
+ const k=FTup&&FTup.i>=2?FTup.t:-1;// the tier's name fades out before the label fades back, so the two never overlap
+ const a=k<0?0:clamp(k/.15)*(1-clamp((k-1.9)/.3)),la=k<0?1:k<1?1-clamp(k/.15):clamp((k-2.2)/.3);
+ if(la>0){ctx.globalAlpha=la;ctx.fillText('AI water used',x,y,room)}
  if(a>0){const c=ftC(FTup.i),s=1+.3*(1-ease(clamp(k/.45))),f=cf*1.25*s;ctx.save();ctx.globalAlpha=a;ctx.font=`900 ${f}px Inter,system-ui,sans-serif`;const hw=room*.45;ctx.fillStyle=ftFill(FTup.i,x-hw,x+hw);
   if(!RM){ctx.shadowColor=A(c,.9);ctx.shadowBlur=(8+2*FTup.i)*ftGlow()}ctx.fillText(FT[FTup.i].n.toUpperCase()+'!',x,y+(f-cf)*.3,room);ctx.restore()}
  ctx.globalAlpha=1;
