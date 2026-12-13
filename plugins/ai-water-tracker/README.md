@@ -62,10 +62,11 @@ Both run only on your computer, read only token counts, and send nothing anywher
 
 Everything AI Water Tracker does happens on your computer. It makes no internet requests: its fonts and sounds come with the plugin.
 
-- **Reads:** only the token counts in Claude Code's and Codex's session logs (`~/.claude/projects`, and `~/.codex/sessions` or your `CODEX_HOME`). Never your prompts, code or files.
+- **Reads:** Claude Code's and Codex's session logs (`~/.claude/projects`, and `~/.codex/sessions` or your `CODEX_HOME`), and keeps only the token counts from them. Your prompts, code and files are never saved, shown or sent.
 - **Writes:** your progress and settings, in the `.ai-water-tracker` folder in your home folder. If you turn on the desktop icon, it also writes that shortcut (on Windows it uses PowerShell to make the shortcut file).
 - **Runs:** the two hooks above, both `node` scripts in `scripts/`. `/ai-water-tracker:open` starts a small server that answers only on your own computer (`127.0.0.1`, port 47321) and opens the page in a browser app window.
 - **Sends:** nothing. The links under Details in the game are to the published sources for the estimates, and open only if you click them.
+- **Who can reach it:** only your own computer. The server listens on `127.0.0.1` and refuses requests from other websites, other pages and other computers. The stream link (`http://127.0.0.1:47321/#stream`) is the same on every computer and points back to the one it's opened on, so showing it on stream doesn't reveal your IP address or let anyone in.
 
 ## How it's estimated
 

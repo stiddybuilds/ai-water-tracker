@@ -21,8 +21,11 @@ function serve(){
  const srv=http.createServer((req,res)=>{
   const host=String(req.headers.host||'');
   if(host!==`127.0.0.1:${port}`&&host!==`localhost:${port}`){res.writeHead(403).end();return}// no DNS rebinding
-  if(req.headers['sec-fetch-site']==='cross-site'){res.writeHead(403).end();return}// other websites can't read or drain the feed
-  const u=new URL(req.url,'http://x'),h={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
+  // only the tracker's own page, or an address typed in (a browser window, OBS), may use it: other websites and other
+  // pages on this computer get nothing (browsers that don't send this header still can't read or write across sites)
+  const sfs=req.headers['sec-fetch-site'];if(sfs&&sfs!=='same-origin'&&sfs!=='none'){res.writeHead(403).end();return}
+  const u=new URL(req.url,'http://x'),h={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY',
+   'Content-Security-Policy':"frame-ancestors 'none'",'Referrer-Policy':'no-referrer','Cross-Origin-Resource-Policy':'same-origin'};
   if(u.pathname==='/api/hello'){res.writeHead(200,{...h,'Content-Type':'application/json'}).end('{"app":"ai-water-tracker"}');return}
   if(u.pathname==='/api/poll'){
    lastPoll=Date.now();if(Date.now()-lastTick>1000)tick();
@@ -55,7 +58,7 @@ function serve(){
      if(!(old.S&&old.S.at>(j.S.at||0)))S.store('progress.json',{S:j.S,LD:j.LD&&{day:j.LD.day}});res.writeHead(204,h).end()}catch(e){res.writeHead(400,h).end()}});
    return;
   }
-  let rel=u.pathname==='/'?'index.html':decodeURIComponent(u.pathname.slice(1));
+  let rel;try{rel=u.pathname==='/'?'index.html':decodeURIComponent(u.pathname.slice(1))}catch(e){res.writeHead(400,h).end();return}
   if(!/^(index\.html|audio\/[a-z0-9_]+\.wav|fonts\/[a-z0-9-]+\.woff2)$/.test(rel)){res.writeHead(404,h).end('Not found');return}
   fs.readFile(path.join(APP,rel),(e,b)=>{if(e){res.writeHead(404,h).end('Not found');return}res.writeHead(200,{...h,'Content-Type':TYPES[path.extname(rel)]||'application/octet-stream'}).end(b)});
  });
