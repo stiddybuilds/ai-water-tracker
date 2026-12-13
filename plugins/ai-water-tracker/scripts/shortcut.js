@@ -38,7 +38,7 @@ function make(opt={}){
   const ps="$d=[Environment]::GetFolderPath('Desktop');$p=Join-Path $d 'AI Water Tracker.lnk';$s=(New-Object -ComObject WScript.Shell).CreateShortcut($p);"+
    "$s.TargetPath=$env:AWT_NODE;$s.Arguments='\"'+$env:AWT_OPEN+'\"';$s.WorkingDirectory=$env:AWT_DIR;$s.WindowStyle=7;$s.IconLocation=$env:AWT_ICO;$s.Description='Open AI Water Tracker';$s.Save();Write-Output $p";
   if(opt.dry)return{ps};
-  const out=cp.execFileSync('powershell.exe',['-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-Command',ps],{encoding:'utf8',timeout:20000,windowsHide:true,
+  const out=cp.execFileSync('powershell.exe',['-NoProfile','-NonInteractive','-Command',ps],{encoding:'utf8',timeout:20000,windowsHide:true,
    env:{...process.env,AWT_NODE:node,AWT_OPEN:L,AWT_DIR:dir,AWT_ICO:path.join(dir,'icon.ico')}}).trim().split(/\r?\n/).pop();
   if(out&&fs.existsSync(out))made.push(out);else throw new Error('Windows did not make the shortcut');
  }else if(plat==='darwin'){

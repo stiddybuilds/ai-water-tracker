@@ -61,6 +61,8 @@ Press the stream widget button at the top of the app and it shrinks to the small
 
 It reads only the token counts that Claude Code and Codex already save on your computer, never your prompts, code or files. Nothing leaves your computer.
 
+The plugin makes no internet requests: its fonts and sounds come with it, and its small server answers only on your own computer (`127.0.0.1`). It writes only your progress, in the `.ai-water-tracker` folder in your home folder, and the desktop icon if you turn it on. The full list of what it runs, reads and writes is in the [plugin's README](plugins/ai-water-tracker/README.md#what-it-runs-reads-and-writes).
+
 ## Remove it
 
 In Claude Code, type `/plugin`, pick **AI Water Tracker** in the list, and uninstall it there. If the `claude` command works in your terminal, you can do it in one step instead by pasting this into Command Prompt, PowerShell or Terminal:

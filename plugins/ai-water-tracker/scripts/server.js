@@ -8,7 +8,7 @@ const major=+process.versions.node.split('.')[0];
 if(major<18){console.log(`AI Water Tracker needs Node.js 18 or newer; this is ${process.version}.`);process.exit(1)}
 const S=require('./scan.js'),SC=require('./shortcut.js');
 const APP=path.join(__dirname,'..','app'),PORTS=[47321,47322,47323,47324],IDLE=30*60e3;
-const TYPES={'.html':'text/html; charset=utf-8','.wav':'audio/wav','.js':'text/javascript','.png':'image/png'};
+const TYPES={'.html':'text/html; charset=utf-8','.wav':'audio/wav','.js':'text/javascript','.png':'image/png','.woff2':'font/woff2'};
 const hello=port=>new Promise(r=>{const q=http.get({host:'127.0.0.1',port,path:'/api/hello',timeout:800},res=>{let b='';res.on('data',d=>b+=d).on('end',()=>r(b.includes('"ai-water-tracker"')))});q.on('error',()=>r(false)).on('timeout',()=>{q.destroy();r(false)})});
 // "Keep the stream link ready", off unless the user turns it on in the page
 const keepOn=()=>!!S.load('settings.json',{}).keep;
@@ -56,7 +56,7 @@ function serve(){
    return;
   }
   let rel=u.pathname==='/'?'index.html':decodeURIComponent(u.pathname.slice(1));
-  if(!/^(index\.html|audio\/[a-z0-9_]+\.wav)$/.test(rel)){res.writeHead(404,h).end('Not found');return}
+  if(!/^(index\.html|audio\/[a-z0-9_]+\.wav|fonts\/[a-z0-9-]+\.woff2)$/.test(rel)){res.writeHead(404,h).end('Not found');return}
   fs.readFile(path.join(APP,rel),(e,b)=>{if(e){res.writeHead(404,h).end('Not found');return}res.writeHead(200,{...h,'Content-Type':TYPES[path.extname(rel)]||'application/octet-stream'}).end(b)});
  });
  let i=0;const tryPort=()=>{port=PORTS[i];srv.listen(port,'127.0.0.1')};
