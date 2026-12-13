@@ -63,8 +63,12 @@ It reads only the token counts that Claude Code and Codex already save on your c
 
 ## Remove it
 
+In Claude Code, type `/plugin`, pick **AI Water Tracker** in the list, and uninstall it there. If the `claude` command works in your terminal, you can do it in one step instead by pasting this into Command Prompt, PowerShell or Terminal:
+
 ```
-/plugin uninstall ai-water-tracker@stiddy-builds
+claude plugin uninstall ai-water-tracker@stiddy-builds
 ```
+
+Your saved water stays in the `.ai-water-tracker` folder in your home folder, so it's still there if you install it again. Delete that folder to clear it.
 
 Water figures are estimates from published research. Made by [Stiddy Builds](https://github.com/stiddybuilds), MIT License.

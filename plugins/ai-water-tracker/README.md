@@ -55,6 +55,10 @@ AI Water Tracker counts from when you install it. Your progress is saved on your
 
 ## Remove
 
+In Claude Code, type `/plugin`, pick **AI Water Tracker** in the list, and uninstall it there. If the `claude` command works in your terminal, you can do it in one step instead by pasting this into Command Prompt, PowerShell or Terminal:
+
 ```
-/plugin uninstall ai-water-tracker@stiddy-builds
+claude plugin uninstall ai-water-tracker@stiddy-builds
 ```
+
+Your saved water stays in the `.ai-water-tracker` folder in your home folder, so it's still there if you install it again. Delete that folder to clear it.
