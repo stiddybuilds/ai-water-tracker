@@ -39,6 +39,10 @@ button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{o
 .toast.show{opacity:1;transform:translate(-50%,0)}
 #lake{position:absolute;left:max(20px,env(safe-area-inset-left,0px));top:64px;z-index:2;opacity:0;transition:opacity .4s;pointer-events:none;max-width:320px}
 #lake.show{opacity:1}
+#lkNav{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;color:var(--mute)}#lkNav[hidden]{display:none}
+#lake.show #lkNav{pointer-events:auto}
+#lkNav button{width:28px;height:28px;border-radius:999px;border:1px solid var(--line,rgba(0,0,0,.12));background:var(--bg,#fff);color:inherit;font:600 16px/1 Inter,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0 0 2px}
+#lkNav button:disabled{opacity:.3;cursor:default}
 #lake h2{margin:0;font:600 13px Inter,sans-serif;color:var(--mute)}
 #lake .big{font:600 clamp(28px,4vw,40px)/1.1 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:2px 0}
 #lake p{margin:0;color:var(--mute);font-size:14px}
@@ -72,6 +76,18 @@ button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{o
 .btn.warn{border-color:#d4442e;color:#d4442e}
 #welcome{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:20px;background:color-mix(in srgb,var(--bg) 62%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 #welcome[hidden]{display:none}
+#welcome{transition:opacity .6s ease}#welcome.out{opacity:0;pointer-events:none}#welcome.out .wc{transform:translateY(-14px) scale(.97)}
+.wc{transition:transform .6s ease}
+.wc.slim{text-align:center;padding:34px 28px 22px;width:min(360px,100%)}.wc.slim h1{font-size:30px;margin-bottom:6px}.wc.slim .wl{color:var(--mute);margin-bottom:20px}.wc.slim .wb{justify-content:center}.wc.slim .wb .btn{min-width:160px;min-height:46px;font-size:15px;border-radius:12px}
+#tourDown{position:absolute;left:50%;bottom:max(22px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:transparent;color:var(--ink);font:600 13px Inter,sans-serif;cursor:pointer;opacity:0;transition:opacity .5s}
+#tourDown.show{opacity:.9}#tourDown[hidden]{display:none}#tourDown svg{width:30px;height:30px;animation:tdb 1.3s ease-in-out infinite}
+@keyframes tdb{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+.coach{position:absolute;z-index:4;width:min(250px,calc(100% - 24px));background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.16);font-size:14px;line-height:1.4;opacity:0;transform:translateY(-6px);transition:opacity .4s,transform .4s}
+.coach.show{opacity:1;transform:none}.coach[hidden]{display:none}.coach p{margin:0 0 10px}.coach b{font-weight:600}
+.coach::before{content:"";position:absolute;top:-7px;right:var(--ax,18px);width:12px;height:12px;background:var(--bg);border-left:1px solid var(--line);border-top:1px solid var(--line);transform:rotate(45deg)}
+.coach .btn{min-height:34px;padding:4px 14px}
+html.wid #tourDown,html.wid .coach{display:none!important}
+#widBtn.glow{box-shadow:0 0 0 2px var(--water);animation:wglow 1.4s ease-in-out infinite}@keyframes wglow{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--water) 25%,transparent)}}
 .wc{width:min(440px,100%);max-height:100%;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:26px 24px 20px;box-shadow:0 12px 40px rgba(0,0,0,.12)}
 .wc h1{margin:0 0 8px;font:600 26px/1.15 "Inter Tight",Inter,sans-serif;letter-spacing:-.01em}
 .wl{margin:0 0 14px;font-size:15px;line-height:1.45;color:var(--ink)}
@@ -122,24 +138,25 @@ kbd{font:500 12px Inter,sans-serif;border:1px solid var(--line);border-radius:5p
     <button class="ib" id="snd" type="button" aria-label="Sound on" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path id="sw1" d="M16.5 8.5a5 5 0 010 7"/><path id="sw2" d="M19 6a8.5 8.5 0 010 12"/></svg></button>
     <button class="ib" id="infoBtn" type="button" aria-label="Details" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></button>
   </div>
-  <div id="lake"><h2 id="lkN">Mill pond</h2><p class="big" id="lkL">25,000 L</p><p id="lkP">left of 25,000 L</p><p id="lkPace" style="margin-top:6px"></p><p id="lkD" style="margin-top:6px"></p></div>
+  <div id="lake"><h2 id="lkN">Mill pond</h2><p class="big" id="lkL">25,000 L</p><p id="lkP">left of 25,000 L</p><p id="lkPace" style="margin-top:6px"></p><p id="lkD" style="margin-top:6px"></p><div id="lkNav" hidden><button id="lkPrev" aria-label="Previous lake">‹</button><span id="lkWhich"></span><button id="lkNext" aria-label="Next lake">›</button></div></div>
   <button id="wExit" type="button">Exit stream widget</button>
   <div id="wWait" hidden>Waiting for AI Water Tracker to open…</div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div id="welcome" role="dialog" aria-modal="true" aria-labelledby="wT" hidden>
-    <div class="wc">
+    <div class="wc slim">
       <h1 id="wT">AI Water Tracker</h1>
-      <p class="wl">Every AI prompt runs in a data centre that uses electricity, and water to cool it and to make that electricity. This turns your own AI use into water you can see: a lake, pumped into a cup, a mug, a bathtub and on.</p>
-      <ol class="ws">
-        <li><b>Install it</b> as an app from the Claude desktop app.</li>
-        <li><b>Connect</b> it to Claude Code, Codex or both, whichever you use. It reads only the token counts in your session logs, and nothing leaves your computer.</li>
-        <li><b>Work as usual</b> and watch the water move.</li>
-      </ol>
+      <p class="wl">See the water your AI use takes, as it happens.</p>
       <p class="wn" id="wNote"></p>
-      <div class="wb"><button class="btn pri" type="button" id="wGo">Watch the demo</button><button class="btn" type="button" id="wDemo">Just watch the demo</button></div>
-      <p class="we">All figures are estimates from published research. AI companies don't publish exact per-prompt numbers, and Anthropic hasn't published Claude's. <a href="#" id="wSrc">How it's estimated, and sources</a><span id="wProj"></span></p>
+      <div class="wb"><button class="btn pri" type="button" id="wGo">Start</button><button class="btn" type="button" id="wDemo" hidden>Not now</button></div>
+      <p class="we">Nothing leaves your computer, and your progress saves on its own. <a href="#" id="wSrc">How it works</a><span id="wProj"></span></p>
     </div>
   </div>
+  <button id="tourDown" type="button" hidden aria-label="Scroll down to the pump"><span>Scroll down</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+  <div class="coach" id="coach" role="dialog" aria-label="Stream widget" hidden><p><b>Streaming?</b> This button opens a clean view with just the water and the number, sized for a corner of your stream.</p><button class="btn pri" type="button" id="coachOk">Got it</button></div>
+  <div class="coach" id="wPop" role="dialog" aria-label="Stream widget" hidden><p><b>Stream widget</b></p><div class="btns" style="margin-top:0"><button class="btn pri" type="button" id="widOn">Open the stream widget</button></div><div id="sLink" hidden><p class="mute" style="margin-top:12px">For OBS or Streamlabs, add a Browser source with this link. Only the water and the number show.</p>
+          <div class="slink"><code id="sUrl"></code><button class="btn" type="button" id="sCopy">Copy</button></div>
+          <label class="sw" style="margin-top:10px">Keep the stream link ready <input type="checkbox" id="sKeep"></label>
+          <p class="note">Keeps the tracker open after you close it, so your stream always finds it.</p></div><p class="mute" id="sTxt" hidden></p></div>
 
   <aside class="drawer" id="drawer" aria-label="Details">
     <div class="dh"><h2>Details</h2><button class="ib" id="closeBtn" type="button" aria-label="Close details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -167,7 +184,6 @@ kbd{font:500 12px Inter,sans-serif;border:1px solid var(--line);border-radius:5p
         <p class="k">Sound</p>
         <label class="sw">Sound <input type="checkbox" id="sndT" checked></label>
         <label class="rng">Volume <input type="range" id="vol" min="0" max="100" step="1" value="70"></label>
-        <p class="mute">The water and the underground factory are real recordings, shaped in Ableton. The simulation plays them live: the flow blends a trickle, a stream and a gush, each landing drop plays a drop sized to it, and the container's air gap rises in pitch as it fills. Every water sound runs through the same filter, so drops and pours sound like the same water. The factory hums steadily underneath and lifts a little when it works hard. <kbd>M</kbd> mutes.</p>
       </div>
       <div class="sec">
         <p class="k">Stations</p>
@@ -178,25 +194,14 @@ kbd{font:500 12px Inter,sans-serif;border:1px solid var(--line);border-radius:5p
         <p class="big" id="fNow">0 mL/min</p>
         <p class="note" id="fTier"></p>
         <ul class="lad" id="fLad"></ul>
-        <p class="mute">The flow rate is the water your AI used in the last minute. Use more at once and it climbs through the tiers. The last ones take a whole swarm of agents running flat out.</p>
-      </div>
-      <div class="sec">
-        <p class="k">Streaming</p>
-        <p class="mute" id="sTxt">The stream widget shows only the water pouring in and one big number in liters, sized for a small box on your stream. Capture this window in OBS and make it as small as you like. Press Esc or double-click it to come back.</p>
-        <div class="btns"><button class="btn" type="button" id="widOn">Stream widget</button></div>
-        <div id="sLink" hidden>
-          <p class="mute" style="margin-top:12px">For OBS or Streamlabs, add a Browser source with this link. Its background is see-through, so only the water and the number show.</p>
-          <div class="slink"><code id="sUrl"></code><button class="btn" type="button" id="sCopy">Copy</button></div>
-          <label class="sw" style="margin-top:10px">Keep the stream link ready <input type="checkbox" id="sKeep"></label>
-          <p class="note">Off is the normal setting: the tracker closes by itself 30 minutes after nothing is showing it. Turn this on if you stream, and it stays open after you close this page and opens again quietly when you start Claude Code, so your stream always finds it. Turn it off here any time.</p>
-        </div>
+        <p class="mute">Water used in the last minute. Use more at once and it climbs the tiers.</p>
       </div>
       <div class="sec">
         <p class="k">Connection</p>
-        <p class="mute" id="lvTxt">AI Water Tracker can follow your real Claude Code use when it runs as an app from the Claude desktop app. For now a demo feed stands in.</p>
+        <p class="mute" id="lvTxt">Open AI Water Tracker in the Claude desktop app to follow your own use.</p>
         <div id="lvSrc" hidden></div>
         <p class="note" id="lvStat" aria-live="polite"></p>
-        <p class="note" id="lvMiss" hidden>Not counted: Claude Code on the web and Codex cloud tasks, which run on their servers, and chats in the Claude and ChatGPT apps, which aren't saved on this computer. Each computer keeps its own count. On Windows, Claude Code or Codex inside WSL counts through the Claude Code plugin run inside WSL.</p>
+        <p class="note" id="lvMiss" hidden>Counts Claude Code, Cowork and Codex on this computer. Chats in Claude apps and anything that runs in the cloud aren’t saved on this computer, so they aren’t counted.</p>
         <div class="btns"><button class="btn" type="button" id="lvBtn" hidden></button></div>
         <label class="sw" id="lineSw" style="margin-top:10px" hidden>Show a line in Claude Code after each reply <input type="checkbox" id="lineT" checked></label>
       </div>
@@ -239,7 +244,8 @@ kbd{font:500 12px Inter,sans-serif;border:1px solid var(--line);border-radius:5p
         </details>
       </div>
       <div class="sec">
-        <p class="mute">Keys: <kbd>↑</kbd> lake, <kbd>↓</kbd> stations, <kbd>←</kbd> <kbd>→</kbd> look back at filled containers, <kbd>I</kbd> details. Progress is saved in this browser.</p>
+        <p class="mute">Keys: <kbd>↑</kbd> lake, <kbd>↓</kbd> stations, <kbd>←</kbd> <kbd>→</kbd> look back at filled containers, <kbd>I</kbd> details.</p>
+        <p class="mute" id="saveNote" style="margin-top:6px">Progress is saved in this browser.</p>
         <div class="btns"><button class="btn" type="button" id="showWelcome">Welcome screen</button><button class="btn" type="button" id="reset">Reset progress</button></div>
       </div>
     </div>
@@ -263,7 +269,7 @@ const whOf=u=>whClaude(u)+whCodex(u);
 const tokClaude=u=>u.in+u.out+u.cw+u.cr,tokCodex=u=>(u.xin||0)+(u.xcr||0)+(u.xout||0);
 const tokOf=u=>tokClaude(u)+tokCodex(u);
 // each AI's share of a batch: {Claude:{wh,tok,n}, Codex:{wh,tok,n}}, only those with any use
-function byAI(a){const r={},c={wh:whClaude(a.u),tok:tokClaude(a.u),n:a.prompts-(a.xp||0)},x={wh:whCodex(a.u),tok:tokCodex(a.u),n:a.xp||0};
+function byAI(a){const r={},c={wh:whClaude(a.u),tok:tokClaude(a.u),out:a.u.out||0,n:a.prompts-(a.xp||0)},x={wh:whCodex(a.u),tok:tokCodex(a.u),out:a.u.xout||0,n:a.xp||0};
  if(c.wh>0||c.n>0)r.Claude=c;if(x.wh>0||x.n>0)r.Codex=x;return r}
 function isPrompt(j){
  if(j.type==='event_msg')return !!(j.payload&&j.payload.type==='user_message');// Codex
@@ -272,7 +278,7 @@ function isPrompt(j){
  if(typeof c==='string'){const s=c.trimStart();return !!s&&!s.startsWith('<command-')&&!s.startsWith('<local-command')&&!s.startsWith('Caveat:')}
  return Array.isArray(c)&&c.some(x=>x&&x.type==='text')&&!c.some(x=>x&&x.type==='tool_result');
 }
-const remember=(seen,k,v)=>{seen.delete(k);seen.set(k,v);if(seen.size>6000)seen.delete(seen.keys().next().value)};
+const remember=(seen,k,v)=>{seen.delete(k);seen.set(k,v);if(seen.size>30000)seen.delete(seen.keys().next().value)};
 // seen: Map of what's been counted already. Claude: message id -> usage (a message's usage repeats on each of its lines).
 // Codex: its running total per session, so a repeated or replayed token count isn't counted twice.
 // fst: optional state for one file (Codex's last running total, for logs that give only running totals)
@@ -283,10 +289,16 @@ function scan(text,seen,acc,fst){
   if(!j||typeof j!=='object')continue;
   if(j.type==='assistant'&&j.message&&j.message.usage&&j.message.model!=='<synthetic>'){
    const x=j.message.usage,u={in:+x.input_tokens||0,out:+x.output_tokens||0,cw:+x.cache_creation_input_tokens||0,cr:+x.cache_read_input_tokens||0};
-   const id=j.message.id||j.requestId||j.uuid,was=id&&seen.get(id);
+   // one model call is logged on several lines (one per part of the reply), and the same call can show up again in another
+   // copy of the session, sometimes with only some of its ids. So a call is known by any of: its message id, its request id,
+   // or what it read (model + input + cache sizes, which stay the same on every line of one call), and counted once.
+   const ks=[j.message.id,j.requestId,u.in+u.cw+u.cr>0?'fp:'+[j.message.model,u.in,u.cw,u.cr].join(','):null].filter(Boolean);
+   let was=null;for(const k of ks){was=seen.get(k);if(was)break}
    if(!was)acc.calls++;
    for(const k in u){const d=u[k]-(was?was[k]:0);if(d>0)acc.u[k]+=d}
-   if(id)remember(seen,id,was?{in:Math.max(was.in,u.in),out:Math.max(was.out,u.out),cw:Math.max(was.cw,u.cw),cr:Math.max(was.cr,u.cr)}:u);
+   const v=was?{in:Math.max(was.in,u.in),out:Math.max(was.out,u.out),cw:Math.max(was.cw,u.cw),cr:Math.max(was.cr,u.cr)}:u;
+   for(const k of ks)remember(seen,k,v);
+   if(j.message.stop_reason==='end_turn')acc.end=(acc.end||0)+1;// the reply is finished
   }else if(j.type==='event_msg'&&j.payload&&j.payload.type==='token_count'){
    const info=j.payload.info;if(!info)continue;
    const T=info.total_token_usage,L=info.last_token_usage;
@@ -300,13 +312,14 @@ function scan(text,seen,acc,fst){
    const i=Math.max(0,+d.input_tokens||0),c=Math.min(i,Math.max(0,+d.cached_input_tokens||0)),o=Math.max(0,+d.output_tokens||0);// cached input is part of input
    if(!i&&!o)continue;
    acc.u.xin+=i-c;acc.u.xcr+=c;acc.u.xout+=o;acc.calls++;
+  }else if(j.type==='event_msg'&&j.payload&&j.payload.type==='task_complete'){acc.end=(acc.end||0)+1;
   }else if(isPrompt(j)){acc.prompts++;if(j.type==='event_msg')acc.xp=(acc.xp||0)+1}
  }
  return acc;
 }
 // bytes from a file read: use whole lines only; returns [text, bytes used]
 function lines(bytes){let e=bytes.length;while(e>0&&bytes[e-1]!==10)e--;return[new TextDecoder().decode(bytes.subarray(0,e)),e]}
-const add=(a,b)=>{for(const k in a.u)a.u[k]+=b.u[k]||0;a.prompts+=b.prompts;a.calls+=b.calls;a.xp=(a.xp||0)+(b.xp||0);return a};
+const add=(a,b)=>{for(const k in a.u)a.u[k]+=b.u[k]||0;a.prompts+=b.prompts;a.calls+=b.calls;a.xp=(a.xp||0)+(b.xp||0);a.end=(a.end||0)+(b.end||0);return a};
 const X={WHM,XWH,zero,whOf,whClaude,whCodex,tokOf,byAI,scan,lines,add,isPrompt};
 if(typeof module!=='undefined'&&module.exports)module.exports=X;else g.TMCORE=X;
 })(typeof globalThis!=='undefined'?globalThis:this);
@@ -330,11 +343,11 @@ const WL=[
  {n:'Public water reserve',cap:4e9,H:1273,prof:[[0,400],[50,470],[110,500],[1273,500]],t:14,b:12,x:'tower',loop:true}];
 const LAKES=[{n:'Mill pond',cap:25e6},{n:'Alder lake',cap:250e6},{n:'Hill reservoir',cap:5e9}];
 const lakeOf=k=>k<3?LAKES[k]:{n:`Hill reservoir ${k-1}`,cap:LAKES[2].cap};
-let lakeSwap=null;
+let lakeSwap=null,lkView=null;
 const PL=[{n:'AA battery',cap:2.7},{n:'Phone battery',cap:15},{n:'Laptop battery',cap:60},{n:'E-bike battery',cap:500},{n:'A US home for a day',cap:29000},{n:'Electric car battery',cap:75000}];
 const SIZES={chat:{n:'Chat message',wh:()=>.35*rnd(.6,1.4),src:'Claude'},long:{n:'Long answer',wh:()=>1.5*rnd(.7,1.3),src:'Claude'},code:{n:'Claude Code turn',wh:()=>rnd(40,260),src:'Claude Code'},huge:{n:'Huge agent run',wh:()=>rnd(600,1500),src:'Claude Code'},codex:{n:'Codex turn',wh:()=>rnd(25,160),src:'Codex'}};
 const KEY='tidemark-v4';
-const def=()=>({prompts:0,water:0,wh:0,drawn:0,wl:0,wv:0,pend:0,filled:[],plant:true,auto:true,sound:true,vol:.7,first:0,by:{},lakes:0,ld:0,towers:0});
+const def=()=>({prompts:0,water:0,wh:0,drawn:0,wl:0,wv:0,pend:0,filled:[],plant:true,auto:true,sound:true,vol:.7,first:0,by:{},lakes:0,ld:0,towers:0,dry:[]});
 let S=def();
 const RATIO=()=>S.plant?2.8:1.1;
 
@@ -499,7 +512,7 @@ function full(){
  if(v.loop){trans={t:0,from:i,tower:true};S.wv=0;look=null;save();return}
  trans={t:0,from:i};S.wl=i+1;S.wv=priorOf(i+1);S.cum=1;look=null;save();
 }
-function drainLake(){while(S.ld>=lakeOf(S.lakes).cap){const old=lakeOf(S.lakes);S.ld-=old.cap;S.lakes++;lakeSwap={t:0,from:S.lakes-1};toast(`${old.n} drained · moving on to ${lakeOf(S.lakes).n}`);save()}}
+function drainLake(){while(S.ld>=lakeOf(S.lakes).cap){const old=lakeOf(S.lakes);S.ld-=old.cap;(S.dry=S.dry||[])[S.lakes]=Date.now();S.lakes++;if(lkView!=null)lkView=null;lakeSwap={t:0,from:S.lakes-1};toast(`${old.n} drained · moving on to ${lakeOf(S.lakes).n}`);save()}}
 function step(dt,now){
  if(lakeSwap){lakeSwap.t+=dt;if(lakeSwap.t>3.7)lakeSwap=null}
  const g=geo();stepDrain(dt);stepTag(dt);stepCards(dt);stepPair(dt);stepWid(dt);stepFlow(dt);
@@ -542,10 +555,12 @@ function step(dt,now){
 function visVol(i){if(trans&&trans.tower&&i===trans.from)return WL[i].cap*(trans.t<1.6?1:1-ease(clamp((trans.t-1.6)/1.6)));return i<S.wl?WL[i].cap:i===S.wl?S.wv:0}
 
 // the lake: one boat, one fisherman
-let bob={next:4,dip:0,ring:-1};
+let bob={next:4,dip:0,ring:-1};let fallS=0,fallLast=0;
+// eased topple with a small settle, f in 0..1 of a ~1.1 s fall
+const fallE=t=>t<.7?Math.pow(t/.7,2):1+Math.sin((t-.7)/.4*Math.PI)*.06*(1-(t-.7)/.4);
 function updateLife(dt,now){bob.next-=dt;if(bob.next<0){bob.dip=.7;bob.ring=0;bob.next=rnd(7,14)}bob.dip=Math.max(0,bob.dip-dt);if(bob.ring>=0){bob.ring+=dt;if(bob.ring>2.4)bob.ring=-1}}
 function hullPath(B){ctx.beginPath();ctx.moveTo(-.5*B,-.17*B);ctx.quadraticCurveTo(-.05*B,-.07*B,.44*B,-.13*B);ctx.lineTo(.41*B,.03*B);ctx.bezierCurveTo(.2*B,.11*B,-.2*B,.11*B,-.36*B,.03*B);ctx.quadraticCurveTo(-.45*B,-.04*B,-.5*B,-.17*B);ctx.closePath()}
-function drawBoat(bx,by,B,rot,surfY,now,man=true){
+function drawBoat(bx,by,B,rot,surfY,now,man=true,fall=0){
  ctx.save();ctx.translate(bx,by);ctx.rotate(rot);ctx.lineCap='round';ctx.lineJoin='round';
  const ink=a=>A(C.i,a);
  // oar resting in its lock, blade under the surface
@@ -553,17 +568,22 @@ function drawBoat(bx,by,B,rot,surfY,now,man=true){
  ctx.fillStyle=ink(.45);ctx.save();ctx.translate(-.5*B,.16*B);ctx.rotate(-.64);ctx.beginPath();ctx.ellipse(0,0,B*.075,B*.022,0,0,7);ctx.fill();ctx.restore();
  // fisherman, seated, facing the bow-side of the line
  const jacket=ink(.72),skin=ink(.42);let tip=[.98*B,-.8*B];if(man){
+ // once the boat grounds he topples forward over the bow, rod and all (pivot: his seat)
+ ctx.save();if(fall>0){ctx.beginPath();ctx.rect(-B,-2*B,2*B,1.875*B);ctx.clip();ctx.translate(0,-.1*B);ctx.rotate(fall*1.2);ctx.translate(0,.1*B)}
  ctx.fillStyle=jacket;ctx.beginPath();ctx.moveTo(-.07*B,-.1*B);ctx.quadraticCurveTo(-.09*B,-.3*B,-.02*B,-.36*B);ctx.quadraticCurveTo(.05*B,-.38*B,.07*B,-.3*B);ctx.lineTo(.08*B,-.1*B);ctx.closePath();ctx.fill();
  ctx.fillStyle=skin;ctx.beginPath();ctx.arc(.015*B,-.42*B,.052*B,0,7);ctx.fill();
- ctx.fillStyle=ink(.8);ctx.beginPath();ctx.ellipse(.015*B,-.455*B,.1*B,.016*B,0,0,7);ctx.fill();
- ctx.beginPath();ctx.moveTo(-.045*B,-.46*B);ctx.quadraticCurveTo(-.04*B,-.52*B,.015*B,-.525*B);ctx.quadraticCurveTo(.07*B,-.52*B,.075*B,-.46*B);ctx.closePath();ctx.fill();
+ var hat=(x,y,a)=>{ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.fillStyle=ink(.8);ctx.beginPath();ctx.ellipse(0,.015*B,.1*B,.016*B,0,0,7);ctx.fill();
+ ctx.beginPath();ctx.moveTo(-.06*B,.01*B);ctx.quadraticCurveTo(-.055*B,-.05*B,0,-.055*B);ctx.quadraticCurveTo(.055*B,-.05*B,.06*B,.01*B);ctx.closePath();ctx.fill();ctx.restore()};
+ if(!fall)hat(.015*B,-.47*B,0);
  // arm to the rod
  ctx.strokeStyle=jacket;ctx.lineWidth=B*.045;ctx.beginPath();ctx.moveTo(.03*B,-.31*B);ctx.quadraticCurveTo(.12*B,-.27*B,.17*B,-.25*B);ctx.stroke();
  // rod: tapered, flexing a little when the bobber dips
  const flex=bob.dip>0?Math.sin(bob.dip/.7*Math.PI)*.05*B:0;
  tip=[.98*B,-.8*B+flex*2];const ctl=[.6*B,-.62*B+flex];
- for(const [w,t0] of [[2.2,0],[1.4,.35],[.8,.7]]){ctx.strokeStyle=ink(.62);ctx.lineWidth=Math.max(.6,w*B/80);ctx.beginPath();const P=t=>{const u=1-t;return[u*u*.12*B+2*u*t*ctl[0]+t*t*tip[0],u*u*-.22*B+2*u*t*ctl[1]+t*t*tip[1]]};let q=P(t0);ctx.moveTo(q[0],q[1]);for(let t=t0;t<=1.001;t+=.05){q=P(Math.min(1,t));ctx.lineTo(q[0],q[1])}ctx.stroke()}
- ctx.fillStyle=ink(.75);ctx.beginPath();ctx.arc(.17*B,-.25*B,.02*B,0,7);ctx.fill();}
+ var rodDraw=()=>{for(const [w,t0] of [[2.2,0],[1.4,.35],[.8,.7]]){ctx.strokeStyle=ink(.62);ctx.lineWidth=Math.max(.6,w*B/80);ctx.beginPath();const P=t=>{const u=1-t;return[u*u*.12*B+2*u*t*ctl[0]+t*t*tip[0],u*u*-.22*B+2*u*t*ctl[1]+t*t*tip[1]]};let q=P(t0);ctx.moveTo(q[0],q[1]);for(let t=t0;t<=1.001;t+=.05){q=P(Math.min(1,t));ctx.lineTo(q[0],q[1])}ctx.stroke()}};if(!fall)rodDraw();
+ ctx.fillStyle=ink(.75);ctx.beginPath();ctx.arc(.17*B,-.25*B,.02*B,0,7);ctx.fill();ctx.restore();
+ // fallen: the rod tips over the bow about his grip, so the line's end moves with it
+ if(fall>0){const a=fall*.75,c=Math.cos(a),sn=Math.sin(a),gx=tip[0]-.17*B,gy=tip[1]+.25*B;tip=[.17*B+gx*c-gy*sn,-.25*B+gx*sn+gy*c]}}
  // hull
  hullPath(B);const hg=ctx.createLinearGradient(0,-.17*B,0,.1*B);hg.addColorStop(0,ink(.78));hg.addColorStop(1,ink(.9));ctx.fillStyle=hg;ctx.fill();
  ctx.save();hullPath(B);ctx.clip();ctx.strokeStyle='rgba(255,255,255,.14)';ctx.lineWidth=1;
@@ -571,6 +591,9 @@ function drawBoat(bx,by,B,rot,surfY,now,man=true){
  ctx.restore();
  ctx.strokeStyle=ink(.95);ctx.lineWidth=Math.max(1.4,B*.022);ctx.beginPath();ctx.moveTo(-.5*B,-.17*B);ctx.quadraticCurveTo(-.05*B,-.07*B,.44*B,-.13*B);ctx.stroke();
  ctx.fillStyle=ink(.9);ctx.beginPath();ctx.arc(-.02*B,-.2*B,.012*B+.8,0,7);ctx.fill();
+ if(man&&fall>0){ctx.save();ctx.translate(.17*B,-.25*B);ctx.rotate(fall*.75);ctx.translate(-.17*B,.25*B);rodDraw();ctx.restore();
+  // his hat tumbles out over the bow and lands in the mud
+  const ht=clamp(fall);hat(lerp(.015*B,.66*B,ht),lerp(-.47*B,.07*B,ht)-Math.sin(ht*Math.PI)*.18*B,ht*2.6)}
  ctx.restore();
  // submerged part of the hull and oar seen through the water
  ctx.save();ctx.beginPath();ctx.rect(bx-B,surfY,B*2,B);ctx.clip();ctx.translate(bx,by);ctx.rotate(rot);hullPath(B);ctx.fillStyle=A(C.w,.38);ctx.fill();ctx.restore();
@@ -579,6 +602,7 @@ function drawBoat(bx,by,B,rot,surfY,now,man=true){
 function drawLake(g,now){
  let k=S.lakes,frac=1-S.ld/lakeOf(k).cap,fade=0;
  if(lakeSwap){const t=lakeSwap.t;if(t<3){k=lakeSwap.from;frac=0}fade=t<2.4?0:t<3?(t-2.4)/.6:1-(t-3)/.7}
+ if(lkView!=null&&!lakeSwap){k=lkView;frac=0;fade=0}
  const L=LKV[Math.min(k,2)],vis=Math.min(k,2),off=-(CH-STRIP),bottom=off+CH-4,R=L.rmax,top=bottom-L.H,cx=CW/2,nowS=now/1000;
  const inner=L.inner.map(p=>[cx+p[0],bottom-p[1]]);frac=clamp(frac);const h=frac;
  const gg=ctx.createLinearGradient(0,top,0,bottom);gg.addColorStop(0,A(C.p,1));gg.addColorStop(1,A(C.p,.6));ctx.fillStyle=gg;ctx.fillRect(0,top,CW,bottom-top+8);
@@ -602,19 +626,29 @@ function drawLake(g,now){
  poly(inner,false);ctx.strokeStyle=A(C.i,.22);ctx.lineWidth=1;ctx.stroke();
  if(vis===2)drawDam(cx,R,top,bottom,sc);
  ctx.setLineDash([3,5]);ctx.strokeStyle=A(C.i,.3);ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(cx-R-20,top);ctx.lineTo(cx+R+20,top);ctx.stroke();ctx.setLineDash([]);
- if(vy>.5){ctx.fillStyle=A(C.m,1);ctx.font='500 12px Inter,system-ui,sans-serif';ctx.textAlign='right';ctx.fillText('Original waterline',cx+R+20,top-8);ctx.textAlign='left'}
+ if(vy>.5&&surf>top+24){ctx.fillStyle=A(C.m,1);ctx.font='500 12px Inter,system-ui,sans-serif';ctx.textAlign='right';ctx.fillText('Original waterline',cx+R-26,top+16);ctx.textAlign='left'}
  ctx.fillStyle=A(C.i,.5);ctx.beginPath();ctx.roundRect(cx-10,bottom-4,20,5,2);ctx.fill();
  drawSurface(vis,{cx,R,top,bottom,sc,h,surf,wave,nowS,L});
- const B=clamp(R*.34,54,120);
- if(frac<.03){drawBoat(cx-R*.3,bottom-B*.13,B,.07,bottom+99,now,false)}
+ const B=clamp(R*.34,54,120),hw=frac>0?prof(L,bottom-surf):0,
+  bedY=x=>{const d=Math.abs(x-cx);if(d<=L.prof[0][1])return bottom;for(let i=1;i<L.prof.length;i++){const a=L.prof[i-1],b=L.prof[i];if(d<=b[1])return bottom-(a[0]+(b[0]-a[0])*(d-a[1])/(b[1]-a[1]))}return top};
+ // nothing on the lake may poke into the ground: clip to the air above the land plus the basin
+ ctx.save();ctx.beginPath();ctx.rect(0,off,CW,top-off);inner.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.closePath();ctx.clip('evenodd');
+ const fdt=fallLast?Math.min(.1,(now-fallLast)/1000):0;fallLast=now;
+ const grounded=g=>{fallS=g?(natReady?Math.min(1.1,fallS+fdt):1.1):0;return fallE(fallS)};
+ if(frac<.03){drawBoat(cx-R*.3,bottom-B*.13,B,.07,bottom+99,now,true,grounded(true))}
  else{
- const bx=cx-R*.38+Math.sin(now/14000)*R*.08,by=surf+wave(bx)+Math.sin(now/1900)*.6,rot=Math.sin(now/2100)*.02;
- const tip=drawBoat(bx,by,B,rot,surf,now,true);
- const fx=bx+B*1.22,fy=surf+wave(fx)+(bob.dip>0?Math.sin(bob.dip/.7*Math.PI)*3:0)+Math.sin(now/1300)*.4;
- if(bob.ring>=0){const r=4+bob.ring*16;ctx.strokeStyle=`rgba(255,255,255,${.6*(1-bob.ring/2.4)})`;ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(fx,surf+wave(fx),r,r*.22,0,0,7);ctx.stroke()}
+ // keep the boat on the water as it narrows, and let it settle on the bed when it gets too shallow to float
+ const bx=clamp(cx-R*.38+Math.sin(now/14000)*R*.08,cx-hw+B*.62,Math.max(cx-hw+B*.62,cx+hw-B*1.3));
+ let by=surf+wave(bx)+Math.sin(now/1900)*.6,rot=Math.sin(now/2100)*.02;
+ const rest=Math.min(bedY(bx)-B*.1,bedY(bx-B*.42)-B*.03,bedY(bx+B*.38)-B*.03);const gr=by>rest;if(gr){by=rest;rot=.04}
+ const tip=drawBoat(bx,by,B,rot,surf,now,true,grounded(gr));
+ const fx=Math.min(bx+B*1.22,cx+hw-8),fs=surf+wave(fx),fy=fs+(bob.dip>0?Math.sin(bob.dip/.7*Math.PI)*3:0)+Math.sin(now/1300)*.4;
+ // ripple rings spread on the surface: only the near half shows, below the waterline, never up in the air
+ if(bob.ring>=0){const r=Math.min(4+bob.ring*16,Math.max(2,Math.min(fx-(cx-hw),cx+hw-fx)-2));ctx.save();ctx.beginPath();ctx.rect(cx-hw,fs,2*hw,40);ctx.clip();ctx.strokeStyle=`rgba(255,255,255,${.6*(1-bob.ring/2.4)})`;ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(fx,fs,r,r*.22,0,0,Math.PI);ctx.stroke();ctx.restore()}
  ctx.strokeStyle=A(C.i,.3);ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(tip[0],tip[1]);ctx.quadraticCurveTo(lerp(tip[0],fx,.7),lerp(tip[1],fy,.95)+6,fx,fy-3.5);ctx.stroke();
  const br=clamp(B*.035,2.6,4.5);ctx.fillStyle='#d9472f';ctx.beginPath();ctx.ellipse(fx,fy-1.5,br,br*1.25,0,Math.PI,0);ctx.fill();ctx.fillStyle='#f5f5f2';ctx.beginPath();ctx.ellipse(fx,fy-1.5,br,br*.9,0,0,Math.PI);ctx.fill();
  ctx.strokeStyle=A(C.i,.35);ctx.lineWidth=.6;ctx.beginPath();ctx.ellipse(fx,fy-1.5,br,br*1.25,0,Math.PI,0);ctx.ellipse(fx,fy-1.5,br,br*.9,0,0,Math.PI);ctx.stroke()}
+ ctx.restore();
  natReady=true;
  if(fade>0){ctx.fillStyle=A(C.b,clamp(fade));ctx.fillRect(0,off,CW,CH-STRIP)}
 }
@@ -660,7 +694,7 @@ function drawShore(vis,o){const {cx,R,top,sc,h,wall,nowS}=o,bl=cx-R,br=cx+R;
  if(vis===0){if(bl>34*sc)tree('willow',bl-30*sc,top,sc,h,nowS);if(bl>150*sc)tree('round',bl-120*sc,top,sc*.9,h,nowS);if(CW-br>40*sc)tree('round',br+34*sc,top,sc*.8,h,nowS);if(CW-br>140*sc)tree('willow',br+110*sc,top,sc*.85,h,nowS)}
  if(vis===1){if(bl>34*sc)tree('round',bl-28*sc,top,sc,h,nowS);if(bl>80*sc)tree('round',bl-68*sc,top,sc*.85,h,nowS);if(CW-br>40*sc)tree('round',br+60*sc,top,sc*.9,h,nowS);if(CW-br>120*sc)tree('round',br+100*sc,top,sc*.75,h,nowS);if(bl>150*sc)tree('round',bl-130*sc,top,sc*.95,h,nowS);
   const g_=gone('heron',h,.4,nowS);if(g_<0)heron(br+16*sc,top,sc,false,nowS);else if(g_<4)heron(br+16*sc+g_*60*sc,top-30*sc-g_*g_*14*sc,sc,true,nowS)}
- if(vis===2){for(const [d,s] of [[18,1],[42,.85],[70,.95],[100,.8],[135,1],[165,.85]])if(bl>d*sc+12)tree('pine',bl-d*sc,top,sc*s,h,nowS);
+ if(vis===2){for(const [d,s] of [[40,1],[62,.85],[84,.95],[106,.8],[130,1],[154,.85],[178,.9]])if(bl>d*sc+12)tree('pine',bl-d*sc,top,sc*s,h,nowS);
   const g_=gone('deer',h,.5,nowS);if(g_<0)deer(bl-12*sc,top,sc,1,0);else if(g_<5){ctx.globalAlpha=1-g_/5;deer(bl-12*sc-g_*26*sc,top,sc,-1,nowS);ctx.globalAlpha=1}}}
 function drawFish(vis,o){const {cx,R,bottom,sc,h,surf,nowS}=o,n=vis===0?2:3;
  for(let q=0;q<n;q++){
@@ -669,8 +703,8 @@ function drawFish(vis,o){const {cx,R,bottom,sc,h,surf,nowS}=o,n=vis===0?2:3;
   const depth=bottom-surf,y=lerp(surf+depth*.35,bottom-depth*.2,(q+.5)/n)+Math.sin(nowS*.7+q*2)*3,span=R*lerp(.35,.7,clamp(depth/90)),ph=nowS*(.12+q*.03)+q*2.1,x=cx+Math.sin(ph)*span,dir=Math.cos(ph)>0?1:-1;
   ctx.save();ctx.translate(x,y);ctx.scale(dir,1);ctx.fillStyle=A(C.i,.28);ctx.beginPath();ctx.ellipse(0,0,6*sc,2.2*sc,0,0,7);ctx.fill();const tw=Math.sin(nowS*8+q)*1.2;ctx.beginPath();ctx.moveTo(-5*sc,0);ctx.lineTo(-9.5*sc,-2.6*sc+tw);ctx.lineTo(-9.5*sc,2.6*sc+tw);ctx.fill();ctx.restore()}}
 function drawSurface(vis,o){const {cx,R,bottom,sc,h,surf,wave,nowS}=o;
- if(vis===1){for(const [f,r] of [[.25,7],[.42,5],[.6,6]]){const x=cx+f*R,y=h>0?surf+wave(x)+.5:bottom-1.5;ctx.fillStyle=A(h>0?pc(h):DEAD,h>0?.6:.5);ctx.beginPath();ctx.ellipse(x,y,r*sc,r*sc*.28,0,.25,Math.PI*2-.05);ctx.lineTo(x,y);ctx.fill()}}
- if(vis===0){const g_=gone('ducks',h,.55,nowS);for(let q=0;q<2;q++){const bx=cx+R*(.18+q*.14)+Math.sin(nowS*.15+q)*R*.05;
+ if(vis===1){const hw=h>0?prof(o.L,bottom-surf):o.L.prof[0][1];for(const [f,r] of [[.25,7],[.42,5],[.6,6]]){const x=cx+f*Math.min(R,(hw-r*sc-6)/.6),y=h>0?surf+wave(x)+.5:bottom-1.5;ctx.fillStyle=A(h>0?pc(h):DEAD,h>0?.6:.5);ctx.beginPath();ctx.ellipse(x,y,r*sc,r*sc*.28,0,.25,Math.PI*2-.05);ctx.lineTo(x,y);ctx.fill()}}
+ if(vis===0){const g_=gone('ducks',h,.55,nowS),hw=h>0?prof(o.L,bottom-surf):R;for(let q=0;q<2;q++){const bx=Math.min(cx+R*(.18+q*.14)+Math.sin(nowS*.15+q)*R*.05,cx+hw-12*sc-q*14*sc);
   if(g_<0)duck(bx,surf+wave(bx)+Math.sin(nowS*1.7+q)*.5,sc,false,nowS);else if(g_<4){ctx.globalAlpha=1-g_/4;duck(bx+g_*70*sc,surf-12-g_*g_*16*sc-q*6,sc,true,nowS+q);ctx.globalAlpha=1}}}}
 function drawDam(cx,R,top,bottom,sc){const x0=cx+R-4,w=Math.min(CW-x0,48*sc);ctx.fillStyle=A(C.i,.06);ctx.strokeStyle=A(C.i,.35);ctx.lineWidth=1;
  ctx.beginPath();ctx.moveTo(x0,top-6*sc);ctx.lineTo(x0+w*.35,top-6*sc);ctx.lineTo(x0+w,bottom-(bottom-top)*.1);ctx.lineTo(x0+w,bottom+4);ctx.lineTo(x0,bottom+4);ctx.closePath();ctx.fill();ctx.stroke();
@@ -830,19 +864,22 @@ const easeOut=t=>1-(1-t)**3,backOut=t=>{const c=1.7;return 1+(c+1)*(t-1)**3+c*(t
 function stepCards(dt){
  // prompts that arrive while an AI's card is still up add to it, so the card shows the whole burst
  for(const e of evs){if(e._card)continue;e._card=1;const ai=aiOf(e),c=CARD[ai]||(CARD[ai]={a:0,clock:0,list:[],shown:{tok:0,wh:0},bump:0});
-  const fresh=!c.list.length||c.a<.05;if(fresh){c.list=[];c.clock=0;c.shown={tok:0,wh:0}}
+  const fresh=!c.list.length||c.a<.05;if(fresh){c.list=[];c.clock=0;c.shown={tok:0,wh:0,out:0};c.ended=0}
   else c.shown=cardVals(c,true);
-  c.list.push({e,at:c.clock});c.fresh=fresh;c.bump=1;rings.push({t:0,ai})}
+  c.list.push({e,at:c.clock});if(e.end)c.ended=1;c.fresh=fresh&&!c.list.slice(0,-1).length;c.bump=1;if(fresh)rings.push({t:0,ai})}
  for(const k in CARD){const c=CARD[k];c.clock+=dt;c.bump=Math.max(0,c.bump-dt*2.2);
-  const last=c.list.length?Math.max(...c.list.map(q=>q.at+.4+q.e.proc)):-9,on=c.list.length&&c.clock<last+2.8;
+  const last=c.list.length?Math.max(...c.list.map(q=>q.at+.4+q.e.proc)):-9,on=c.list.length&&(c.clock<last+2.8||cardWorking(c));
   c.a+=((on?1:0)-c.a)*Math.min(1,dt*(on?9:2.2));if(c.a<.01&&!on){c.a=0;c.list=[]}}
  for(const r of rings)r.t+=dt;rings=rings.filter(r=>r.t<1.1);
 }
-// what a card shows now: tokens and energy count up while the prompt travels in, the water once it's done
+// a live reply is still going until its log says it's finished (or nothing new comes for a minute)
+const cardSteps=L=>L.reduce((n,q)=>n+(q.e.calls||0),0);
+const cardWorking=c=>!c.ended&&c.list.some(q=>q.e.end===0)&&c.clock<c.list[c.list.length-1].at+60;
+// what a card shows now: tokens and energy count up smoothly to each new step's total, the water once each step lands
 function cardVals(c,now){
- const L=c.list,last=L[L.length-1],age=c.clock-last.at,k=now?easeOut(clamp(age/.45)):1;
- const tok=L.reduce((s,q)=>s+q.e.tok,0),wh=L.reduce((s,q)=>s+q.e.wh,0);
- return{tok:lerp(c.shown.tok,tok,k),wh:lerp(c.shown.wh,wh,k),ml:L.filter(q=>c.clock>=q.at+.4+q.e.proc).reduce((s,q)=>s+q.e.ml,0)};
+ const L=c.list,last=L[L.length-1],age=c.clock-last.at,k=now?easeOut(clamp(age/1.1)):1;
+ const tok=L.reduce((s,q)=>s+q.e.tok,0),wh=L.reduce((s,q)=>s+q.e.wh,0),out=L.reduce((s,q)=>s+(q.e.out||0),0);
+ return{tok:lerp(c.shown.tok,tok,k),wh:lerp(c.shown.wh,wh,k),out:lerp(c.shown.out||0,out,k),hasOut:L.some(q=>q.e.out!=null),ml:L.filter(q=>c.clock>=q.at+.4+q.e.proc).reduce((s,q)=>s+q.e.ml,0)};
 }
 function cardBox(ai,g){
  // side positions come from the window centre, so they hold still while the camera slides to a new station
@@ -868,14 +905,15 @@ function drawCard(ai,c,g,now){
  ctx.fillStyle=A(col,.1+.08*glow);ctx.fill();ctx.strokeStyle=A(col,.55+.4*glow);ctx.lineWidth=1.5;ctx.stroke();
  ctx.textBaseline='alphabetic';ctx.textAlign='left';
  // row 1: a pulsing light, the AI's name, and where the prompt is
- const live=!done,pulse=live&&!RM?.5+.5*Math.sin(now/120):1;
+ const live=!done||cardWorking(c),pulse=live&&!RM?.5+.5*Math.sin(now/120):1;
  ctx.fillStyle=A(col,1);ctx.shadowColor=A(col,1);ctx.shadowBlur=RM?0:8*pulse;ctx.beginPath();ctx.arc(x+16,y+19,4.2,0,7);ctx.fill();ctx.shadowBlur=0;
  ctx.font='700 14px Inter,system-ui,sans-serif';ctx.fillStyle=A(col,1);ctx.fillText(ai,x+27,y+24);
- const st=t<.4?'Prompt received':!done?'Processing':e.turn===false?'Still working':L.length>1?`${L.length} prompts`:(e.label||'Done');
+ const wk=cardWorking(c),st=t<.4&&c.fresh?'Prompt received':wk?(cardSteps(L)>1?`Working · step ${cardSteps(L)}`:'Working'):!done?'Processing':e.end===0?'Paused':L.some(q=>q.e.end!=null)?(cardSteps(L)>1?`Done · ${cardSteps(L)} steps`:'Done'):L.length>1?`${L.length} prompts`:(e.label||'Done');
  ctx.font='600 11px Inter,system-ui,sans-serif';ctx.textAlign='right';ctx.fillStyle=t<.4||!done?A(C.i,.85):A(C.m,1);ctx.fillText(st,x+w-14,y+23,w-ctx.measureText(ai).width-60);ctx.textAlign='left';
  // row 2: tokens counting up
- ctx.font='800 26px Inter,system-ui,sans-serif';ctx.fillStyle=A(C.i,.96);const tt=fmtTok(V.tok);ctx.fillText(tt,x+14,y+55);
- const tw=ctx.measureText(tt).width;ctx.font='500 12px Inter,system-ui,sans-serif';ctx.fillStyle=A(C.m,1);ctx.fillText('tokens',x+20+tw,y+55);
+ ctx.font='800 26px Inter,system-ui,sans-serif';ctx.fillStyle=A(C.i,.96);const tt=fmtTok(V.hasOut?V.out:V.tok);ctx.fillText(tt,x+14,y+55);
+ const tw=ctx.measureText(tt).width;ctx.font='500 12px Inter,system-ui,sans-serif';ctx.fillStyle=A(C.m,1);
+ ctx.fillText(V.hasOut?`written · ${fmtTok(Math.max(0,V.tok-V.out))} read`:'tokens',x+20+tw,y+55,x+w-14-(x+20+tw));
  // row 3: energy, then the water once the prompt is done
  ctx.font='600 13px Inter,system-ui,sans-serif';ctx.fillStyle=A(C.i,.8);const et=fmtE(V.wh);ctx.fillText(et,x+14,y+80);
  let ax=x+14+ctx.measureText(et).width+8;ctx.fillStyle=A(C.m,1);ctx.fillText('→',ax,y+80);ax+=ctx.measureText('→').width+8;
@@ -883,7 +921,7 @@ function drawCard(ai,c,g,now){
   ctx.font='800 19px Inter,system-ui,sans-serif';ctx.fillStyle=A(C.w,1);ctx.shadowColor=A(C.w,.8);ctx.shadowBlur=RM?0:10*(1-clamp(sinceRel/1));ctx.fillText(fmtV(V.ml)+' water',0,1,x+w-14-ax);ctx.restore()}
  else{ctx.fillStyle=A(C.w,.8);for(let i=0;i<3;i++){const b=RM?.6:.35+.65*Math.max(0,Math.sin(now/160-i*.9));ctx.globalAlpha=c.a*b;ctx.beginPath();ctx.arc(ax+4+i*9,y+76,2.6,0,7);ctx.fill()}ctx.globalAlpha=c.a}
  // progress along the bottom edge
- const bw=w-28,f=clamp(t/rel);ctx.fillStyle=A(C.i,.1);ctx.beginPath();ctx.roundRect(x+14,y+h-9,bw,3,2);ctx.fill();
+ const bw=w-28,f=cardWorking(c)&&done?.85+.1*Math.sin(now/500):clamp(t/rel);ctx.fillStyle=A(C.i,.1);ctx.beginPath();ctx.roundRect(x+14,y+h-9,bw,3,2);ctx.fill();
  ctx.fillStyle=A(done?C.w:col,.95);ctx.beginPath();ctx.roundRect(x+14,y+h-9,Math.max(3,bw*f),3,2);ctx.fill();
  ctx.restore();
 }
@@ -1166,7 +1204,7 @@ function drawWater0(){
 let AC=null,N={},B={},VO=[],IMP=[],roomI=-1,LP={},FL={trickle:0,stream:0,gush:0},rate={trickle:0,stream:0,gush:0},motOn=false,motT=0,motLow=0,spd=0,lastSplash=0,gushWas=0;
 const SB='audio/',SF={drops:['drop_01','drop_02','drop_03','drop_04','drop_05','drop_06','drop_07','drop_08'],loops:['trickle_loop','stream_loop','gush_loop'],splash:['splash_01','splash_02','splash_03'],tick:[],fac:['motor_loop','buzz_loop','motor_start','motor_stop']};
 // levels, set by measuring each file's loudness so the mix holds together; water loops at full flow, factory far below
-const LV={trickle:.8,stream:1,gush:1,drop:.11,splash:.4,tick:.1,motor:.085,buzz:.06};
+const LV={trickle:.8,stream:1,gush:1,tex:0,woosh:1.1,wbody:.8,snip:1.5,drop:.11,splash:.22,tick:.1,motor:.085,buzz:.06};
 const VMAX=20,MAT={cup:.9,mug:.75,soda:1.05,bucket:.7,tub:.85,hottub:.65,pool:.6};
 async function loadSnd(name){try{const r=await fetch(SB+name+'.wav');if(!r.ok)return;const a=await r.arrayBuffer();B[name]=await new Promise((ok,no)=>AC.decodeAudioData(a,ok,no))}catch(e){}}
 function audioInit(){if(AC)return;try{AC=new(window.AudioContext||window.webkitAudioContext)();
@@ -1181,6 +1219,26 @@ function audioInit(){if(AC)return;try{AC=new(window.AudioContext||window.webkitA
  N.bus.connect(N.cav).connect(N.sh).connect(N.lp).connect(N.hp);N.hp.connect(N.dry).connect(N.out);N.hp.connect(N.rv).connect(N.wet).connect(N.out);
  N.ui=AC.createGain();N.ui.gain.value=1;N.ui.connect(N.out);
  N.fac=AC.createGain();N.fac.gain.value=1;N.fac.connect(N.out);
+ // pour chain: the recorded loops are band-limited and carry hum-like tones and a boxy 1 kHz honk, so they're cleaned up
+ // and kept as texture: hum band cut, honk dipped, grainy top rolled off, level pumping smoothed
+ N.flow=AC.createGain();const fc=AC.createDynamicsCompressor();fc.threshold.value=-30;fc.knee.value=10;fc.ratio.value=3;fc.attack.value=.06;fc.release.value=.5;
+ N.flow.connect(bq('highpass',230,.6)).connect(bq('peaking',1100,1,-7)).connect(bq('peaking',520,.8,-2)).connect(bq('lowpass',2100,.6)).connect(bq('lowpass',2400,.5)).connect(fc).connect(N.bus);
+ // the pour itself: shaped white noise, no recordings. It sits between the data centre's motor hum (below ~200 Hz)
+ // and anything harsh (above ~2 kHz), with a dip where the electronic buzz lives, so the two sit together.
+ const sr=AC.sampleRate,nb=AC.createBuffer(2,sr*8,sr);for(let c=0;c<2;c++){const d=nb.getChannelData(c);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  const F=4000;for(let i=0;i<F;i++){const a=i/F;d[i]=d[i]*a+d[d.length-F+i]*(1-a)}}
+ const bed=AC.createBufferSource();bed.buffer=nb;bed.loop=true;bed.loopEnd=nb.duration-4000/sr;
+ // main woosh: 24 dB/oct either side, cutoff opens with the flow
+ N.wlp1=bq('lowpass',600,.6);N.wlp2=bq('lowpass',650,.55);N.woosh=AC.createGain();N.woosh.gain.value=0;
+ bed.connect(bq('highpass',190,.6)).connect(bq('highpass',190,.6)).connect(bq('peaking',747,2.2,-12)).connect(bq('peaking',2600,.8,-8)).connect(N.wlp1).connect(N.wlp2).connect(bq('highshelf',900,.7,-5)).connect(N.woosh).connect(N.out);
+ // body for a big pour: a warm low band, still kept above the hum
+ N.wbody=AC.createGain();N.wbody.gain.value=0;bed.connect(bq('highpass',150,.7)).connect(bq('lowpass',360,.6)).connect(bq('lowpass',380,.6)).connect(N.wbody).connect(N.out);
+ bed.start();N.nb=nb;
+ // drops: very short snippets of the same woosh, through the same EQ
+ N.snip=AC.createGain();N.snip.gain.value=1;N.snip.connect(bq('highpass',170,.6)).connect(bq('peaking',747,2.2,-12)).connect(bq('lowpass',1000,.6)).connect(bq('lowpass',1100,.6)).connect(bq('highshelf',600,.7,-8)).connect(N.out);
+ // a soft dark tail on the pour only, for a calm, roomy sound that hides what's left of the grain
+ N.lr=AC.createConvolver();{const len=Math.round(sr*2.4),ir=AC.createBuffer(2,len,sr);for(let c=0;c<2;c++){const d=ir.getChannelData(c);let l=0;for(let i=0;i<len;i++){l+=.08*((Math.random()*2-1)-l);d[i]=l*Math.exp(-i/sr/.7)*4}}N.lr.buffer=ir}
+ N.lrs=AC.createGain();N.lrs.gain.value=.3;N.flow.connect(N.lrs);N.woosh.connect(N.lrs);N.wbody.connect(N.lrs);N.snip.connect(N.lrs);N.lrs.connect(N.lr).connect(bq('lowpass',1800,.6)).connect(N.out);
  setVol();
  Promise.all(Object.values(SF).flat().map(loadSnd)).then(startLoops)}catch(e){AC=null}}
 // every loop runs all the time at zero volume, so a pour fades in without a start click
@@ -1189,7 +1247,7 @@ function startLoops(){if(!AC)return;const t=AC.currentTime+.05;
   let src=s;
   // the hum is split at 210 Hz: the low rumble stays put, and the tones above it get their own copy that can be pitched up with effort
   if(n==='buzz_loop'){src=s.connect(bq('lowpass',210)).connect(bq('lowpass',210))}
-  src.connect(g).connect(n.startsWith('motor')||n.startsWith('buzz')?N.fac:N.bus);s.start(t,Math.random()*B[n].duration);LP[n]={s,g}}
+  src.connect(g).connect(n.startsWith('motor')||n.startsWith('buzz')?N.fac:N.flow);s.start(t,Math.random()*B[n].duration);LP[n]={s,g}}
  if(B.buzz_loop){const s=AC.createBufferSource(),g=AC.createGain(),pk=bq('peaking',747,5,8);s.buffer=B.buzz_loop;s.loop=true;g.gain.value=0;
   s.connect(bq('highpass',210)).connect(bq('highpass',210)).connect(pk).connect(g).connect(N.fac);s.start(t,Math.random()*B.buzz_loop.duration);LP.buzz_hi={s,g,pk}}}
 function bq(type,f,Q=.707,gain=0){const b=AC.createBiquadFilter();b.type=type;b.frequency.value=f;b.Q.value=Q;b.gain.value=gain;return b}
@@ -1204,7 +1262,12 @@ function play(name,a,t,rate=1,dest=N.bus,cap=false,soft=0){const b=B[name];if(!b
  if(soft){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+.012);g.gain.setTargetAtTime(0,t+soft*.45,soft*.18);s.connect(g).connect(dest);s.start(t);s.stop(t+soft+.05)}else{g.gain.value=a;s.connect(g).connect(dest);s.start(t)}}
 const pick=a=>a.filter(n=>B[n]);
 // a drop: bigger drops pick the rounder samples; a little pitch spread so no two are the same
-function drop(r,sp,a,t){const L=pick(SF.drops);if(!L.length)return;const k=clamp(Math.round((r-.6)/1.6*(L.length-1)+rnd(-1,1)),0,L.length-1);play(L[k],a*clamp(sp/550,.6,1.1),t,rnd(.93,1.07),N.bus,true,.16)}
+// a drop is a tiny puff of the woosh: a soft 30 ms swell (no slap), dark, falling away; bigger drops a touch longer and lower
+function drop(r,sp,a,t){if(!N.nb||a<=0)return;const len=clamp(.09+r*.04,.1,.19)*rnd(.85,1.15);if(!voice(t,len+.05))return;
+ const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain(),pk=a*LV.snip*clamp(sp/550,.6,1.1);
+ s.buffer=N.nb;f.type='lowpass';f.Q.value=.7;f.frequency.setValueAtTime(clamp(720-r*90,480,720)*rnd(.92,1.08),t);f.frequency.exponentialRampToValueAtTime(260,t+len);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(pk,t+.03);g.gain.setTargetAtTime(0,t+.035,len/3);
+ s.connect(f).connect(g).connect(N.snip);s.start(t,Math.random()*(N.nb.duration-1));s.stop(t+len+.15)}
 // a drop on the bare container floor
 function tick(a,t){const L=pick(SF.tick),m=MAT[WL[S.wl].x]||.8;if(L.length)play(L[Math.random()*L.length|0],a,t,m*rnd(.95,1.05),N.bus,false,.12);else drop(1.2,500,a*.6,t)}
 function sndImpact(mode,r,sp,kid){if(IMP.length<240)IMP.push({mode,r,sp,kid})}
@@ -1225,12 +1288,17 @@ function audioTick(dt,s){if(!AC||!N.out)return;const k=on()?1:0,t=AC.currentTime
  const jv=clamp(jetV,0,600),want={trickle:clamp(rate.trickle/30),stream:clamp(rate.stream/30)*clamp(.7+jv/800),gush:clamp(rate.gush/30)*clamp(.6+jv/1000)};
  for(const m in FL)FL[m]+=(want[m]-FL[m])*Math.min(1,dt*(want[m]>FL[m]?6:2.2));
  const shut=!k||trans||bare;
- for(const m of['trickle','stream','gush']){const L=LP[m+'_loop'];if(!L)continue;T(L.g.gain,shut?0:FL[m]*LV[m],.08);
+ // the woosh: louder and a little brighter as the flow grows, drifting slowly in level and tone so it breathes
+ {const tot=clamp(.3*FL.trickle+.7*FL.stream+FL.gush),dr=.5+.5*Math.sin(t*.13)*Math.sin(t*.071+1),dr2=.5+.5*Math.sin(t*.09+2);
+  T(N.woosh.gain,shut?0:Math.pow(tot,.7)*LV.woosh*(.8+.2*dr),.45);
+  T(N.wlp1.frequency,420+1100*tot+120*dr2,.6);T(N.wlp2.frequency,460+1200*tot+120*dr2,.6);
+  T(N.wbody.gain,shut?0:(.35*tot+.65*FL.gush)*LV.wbody*(.85+.15*dr),.6)}
+ for(const m of['trickle','stream','gush']){const L=LP[m+'_loop'];if(!L)continue;T(L.g.gain,shut?0:FL[m]*LV[m]*LV.tex,.12);
   // the pour rises in pitch a little as the container fills, and with a faster jet
   T(L.s.playbackRate,(1+.05*fill)*(1+jv/20000),.3)}
  if(!k||trans)return;
  // a gush that starts hitting: one splash
- if(FL.gush>.35&&gushWas<=.35&&t-lastSplash>1.5){const L=pick(SF.splash);if(L.length){lastSplash=t;play(L[Math.random()*L.length|0],LV.splash,t+.01,rnd(.95,1.05))}}
+ if(FL.gush>.35&&gushWas<=.35&&t-lastSplash>1.5){const L=pick(SF.splash);if(L.length){lastSplash=t;play(L[Math.random()*L.length|0],LV.splash,t+.01,rnd(.95,1.05),N.flow)}}
  gushWas=FL.gush;
  let kids=0;
  for(const e of list){const t0=t+.012+Math.random()*.02;
@@ -1259,9 +1327,14 @@ function ui(){
  $('lakeTxt').textContent=view?'Stations':`${S.lakes?LK.n:'Lake'} ${(100-pct).toFixed(pct<.01?4:pct<1?3:1)}%`;
  $('chev').setAttribute('d',view?'M6 9l6 6 6-6':'M6 15l6-6 6 6');
  $('lake').classList.toggle('show',vy>.6);
- $('lkL').textContent=fmtV(lakeLeft);$('lkN').textContent=LK.n;$('lkP').textContent=`left of ${fmtV(LK.cap)} · ${pct.toFixed(pct<1?4:2)}% drained`;$('lkD').textContent=`Total water used: ${fmtV(S.water)} · Lakes drained: ${S.lakes}`+(S.towers?` · Prestige ${S.towers}`:'');
+ $('lkNav').hidden=!S.lakes;
+ if(lkView!=null){const PL=lakeOf(lkView),dt_=(S.dry||[])[lkView];$('lkL').textContent='0 L';$('lkN').textContent=PL.n+' · drained';
+  $('lkP').textContent=`all ${fmtV(PL.cap)} gone`+(dt_?` · drained ${new Date(dt_).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'})}`:'');
+  $('lkWhich').textContent=`Past lake ${lkView+1} of ${S.lakes}`;$('lkPrev').disabled=lkView<=0;$('lkNext').disabled=false}
+ else{$('lkL').textContent=fmtV(lakeLeft);$('lkN').textContent=LK.n;$('lkP').textContent=`left of ${fmtV(LK.cap)} · ${pct.toFixed(pct<1?4:2)}% drained`;
+  $('lkWhich').textContent=S.lakes?'See drained lakes':'';$('lkPrev').disabled=!S.lakes;$('lkNext').disabled=true}$('lkD').textContent=`Total water used: ${fmtV(S.water)} · Lakes drained: ${S.lakes}`+(S.towers?` · Prestige ${S.towers}`:'');
  const days=S.first?Math.max(1/24,(Date.now()-S.first)/864e5):0,perDay=days?S.drawn/days:0;
- $('lkPace').textContent=perDay>0?`At your pace, about ${perDay*365>=lakeLeft?n0(lakeLeft/perDay)+' days':n0(lakeLeft/perDay/365)+' years'} to drain it.`:'';
+ $('lkPace').textContent=lkView!=null?'Left as you drained it.':perDay>0?`At your pace, about ${perDay*365>=lakeLeft?n0(lakeLeft/perDay)+' days':n0(lakeLeft/perDay/365)+' years'} to drain it.`:'';
  $('dSt').textContent=v.n;$('dAmt').textContent=fmtV(shown);$('dCap').textContent=fmtV(v.cap);$('dBar').style.width=(shown/v.cap*100).toFixed(2)+'%';
  $('dGo').textContent=left<=0?'Filling now.':`About ${n0(Math.ceil(left/code))} Claude Code turns or ${n0(Math.ceil(left/chat))} chat messages to go.`;
  aiUI();$('dP').textContent=n0(S.prompts);$('dW').textContent=fmtV(S.water);$('dE').textContent=fmtE(S.wh);
@@ -1275,10 +1348,14 @@ $('dEst').innerHTML=[['Chat message',.35],['Long answer',1.5],['Claude Code turn
 function save(){S.at=Date.now();S.fly=evs.filter(e=>e.t<.4+e.proc).reduce((a,e)=>a+e.ml,0);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(typeof persist==='function')persist()}
 // water still on its way when the app closed goes into the containers next time
 function applyProgress(j){S=Object.assign(def(),j);if(S.fly>0){S.pend+=S.fly;S.fly=0}S.wl=Math.min(S.wl,WL.length-1);cumFix();camI=S.wl;jobs=[];cur=null;PS=[];carry=0;if(S.pend>1e-9)jobs.push(newJob(S.pend));save();if(typeof aiUI==='function')aiUI()}
-function setView(v){view=WID?0:v}
+function setView(v){if(lkView!=null)lkView=null;view=WID?0:v}
 // browse the stations you've already filled; it drifts back to the pump after a while
 function browse(d){if(view)return;const base=look!==null?look:S.wl,n=clamp(base+d,0,S.wl);look=n===S.wl?null:n;lookT=8}
 $('lakeBtn').addEventListener('click',()=>setView(view?0:1));
+// browse the lakes you've already drained, shown as you left them
+const lkGo=v=>{lkView=v;natReady=false;fallS=0;ui()};
+$('lkPrev').addEventListener('click',()=>{if(!S.lakes)return;lkGo(lkView==null?S.lakes-1:Math.max(0,lkView-1))});
+$('lkNext').addEventListener('click',()=>{if(lkView==null)return;lkGo(lkView+1>=S.lakes?null:lkView+1)});
 let hoverT=0,pY=null;
 cv.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=cv.getBoundingClientRect(),y=e.clientY-r.top,prev=pY;pY=y;if(prev===null)return;const want=view===0&&y<STRIP&&prev>=STRIP?1:view===1&&y>CH-70&&prev<=CH-70?0:null;if(want!==null){clearTimeout(hoverT);hoverT=setTimeout(()=>setView(want),350)}else if(!(view===0&&y<STRIP)&&!(view===1&&y>CH-70))clearTimeout(hoverT)});
 cv.addEventListener('pointerleave',()=>clearTimeout(hoverT));
@@ -1299,7 +1376,7 @@ document.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>
 $('auto').addEventListener('change',e=>{S.auto=e.target.checked;save()});
 $('plant').addEventListener('change',e=>{S.plant=e.target.checked;ladKey='';save()});
 let armed=0;$('reset').addEventListener('click',e=>{const b=e.currentTarget;if(!armed){armed=1;b.textContent='Tap again to reset';b.classList.add('warn');setTimeout(()=>{armed=0;b.textContent='Reset progress';b.classList.remove('warn')},3000);return}
- armed=0;b.textContent='Reset progress';b.classList.remove('warn');const keep={auto:S.auto,plant:S.plant,sound:S.sound,vol:S.vol,intro:S.intro,real:S.real};S=Object.assign(def(),keep);lakeSwap=null;for(const q in NT)delete NT[q];evs=[];jobs=[];cur=null;PS=[];BU=[];SPK=[];carry=0;look=null;trans=null;lastEv=null;camI=0;hw.fill(0);vw.fill(0);ladKey='';save()});
+ armed=0;b.textContent='Reset progress';b.classList.remove('warn');const keep={auto:S.auto,plant:S.plant,sound:S.sound,vol:S.vol,intro:S.intro,real:S.real,tour:S.tour};S=Object.assign(def(),keep);lakeSwap=null;for(const q in NT)delete NT[q];evs=[];jobs=[];cur=null;PS=[];BU=[];SPK=[];carry=0;look=null;trans=null;lastEv=null;camI=0;hw.fill(0);vw.fill(0);ladKey='';save()});
 
 // live: real Claude Code, Cowork and Codex use on this computer (desktop app, or the Claude Code plugin's local page)
 const TM=window.TMCORE,LKEY='tidemark-live-v1';
@@ -1317,8 +1394,10 @@ function feed(a,src){
   S.prompts+=n;S.water+=ml;S.wh+=wh;if(!S.first)S.first=Date.now();addBy(ai,ml,wh);
   if(LD.day.d!==dayKey())LD.day={d:dayKey(),ml:0,wh:0,n:0,tok:0,by:{}};
   LD.day.ml+=ml;LD.day.wh+=wh;LD.day.n+=n;LD.day.tok+=p.tok;const b=LD.day.by[ai]||(LD.day.by[ai]={ml:0,wh:0});b.ml+=ml;b.wh+=wh;
-  if(wh>0){flowAdd(ml);const eff=effOf(Math.max(wh,.05));evs.push({t:0,ml,wh,eff,proc:.5+eff*2.4,tok:p.tok,label:n>1?`${n} prompts`:s,src:s,ai,mode:modeOf(ml),turn:n>0})}
+  if(wh>0){flowAdd(ml);const eff=effOf(Math.max(wh,.05));evs.push({t:0,ml,wh,eff,proc:.5+eff*2.4,tok:p.tok,out:p.out||0,end:a.end?1:0,calls:Object.keys(parts).length===1?a.calls||0:0,label:n>1?`${n} prompts`:s,src:s,ai,mode:modeOf(ml),turn:n>0})}
  }
+ // the reply finished: its card stops waiting for more steps
+ if(a.end){const ai=src==='Codex'?'Codex':'Claude';if(CARD[ai]&&!evs.some(e=>!e._card&&aiOf(e)===ai))CARD[ai].ended=1}
  if(!any)return;saveLD();save();liveUI();tray();
 }
 const SKIP=new Set(['node_modules','.git','Cache','cache','Code Cache','GPUCache','blob_storage','IndexedDB','Local Storage','Session Storage','vm_bundles','logs']);
@@ -1366,7 +1445,7 @@ async function tail(p,off,len){
  if(r.code!==0||r.truncated)throw new Error('tail failed');
  const s=atob(r.stdout.replace(/\s+/g,'')),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return b;
 }
-const FULL=4e6,STEP=2e6;
+const FULL=1e6,STEP=2e6;
 async function readNew(p,f,size,acc){
  const len=Math.min(size-f.off,STEP);let chunk;
  if(size<=FULL){const all=await D.fs.readFile(p);chunk=all.subarray(f.off,Math.min(all.length,f.off+len))}
@@ -1378,7 +1457,7 @@ async function readNew(p,f,size,acc){
 async function pollDesk(){
  if(LIVE.busy)return;LIVE.busy=1;const now=Date.now(),acc=[];
  try{
-  if(now-LIVE.disc>20000)await discover(false);
+  if(now-LIVE.disc>6000)await discover(false);
   const ps=[...LIVE.files.keys()];let cold=0;
   for(let i=0;i<ps.length;i++){
    const p=ps[i],f=LIVE.files.get(p);if(!f)continue;
@@ -1396,25 +1475,25 @@ async function pollDesk(){
 }
 async function pollLocal(){
  try{const r=await fetch('/api/poll?since='+(S.seq>=0?S.seq:''),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();LIVE.sessions=j.files||0;LIVE.src=j.src||LIVE.src;LIVE.err='';$('wWait').hidden=true;
-  const moved=j.seq!==S.seq;if(j.seq>=0)S.seq=j.seq;if(j.calls||j.prompts)feed(j,'Claude Code');else{liveUI();if(moved)save()}beat()}
+  const moved=j.seq!==S.seq;if(j.seq>=0)S.seq=j.seq;if(j.calls||j.prompts||j.end||TM.tokOf(j.u)>0)feed(j,'Claude Code');else{liveUI();if(moved)save()}beat()}
  catch(e){LIVE.err='AI Water Tracker is closed right now. Type /ai-water-tracker:open in Claude Code to open it again.';$('wWait').hidden=false;liveUI();connUI()}
 }
 function goLive(){
  if(LIVE.state==='on')return;LIVE.state='on';
  if(!S.real){const keep={auto:false,plant:S.plant,sound:S.sound,vol:S.vol,intro:S.intro};S=Object.assign(def(),keep,{real:1,first:Date.now()});evs=[];jobs=[];cur=null;PS=[];BU=[];SPK=[];carry=0;look=null;trans=null;lastEv=null;camI=0;lakeSwap=null;ladKey='';save()}
  if(S.auto){S.auto=false;$('auto').checked=false;save()}
- clearInterval(LIVE.timer);const f=LIVE.mode==='local'?pollLocal:pollDesk;f();LIVE.timer=setInterval(f,3000);liveUI();tray();
+ clearInterval(LIVE.timer);const f=LIVE.mode==='local'?pollLocal:pollDesk;f();LIVE.timer=setInterval(f,1000);liveUI();tray();
 }
 async function connect(){
  try{const r=await D.permissions.request(['full-access','menu-bar']);if(r['full-access']!=='granted'){LIVE.state=r['full-access']==='denied'?'denied':'blocked';liveUI();return}
-  await startDesk();
+  LIVE.fromNow=1;await startDesk();
  }catch(e){LIVE.err=String(e.message||e).slice(0,100);liveUI()}
 }
 async function shellEnv(){
  try{const win=LIVE.plat==='win32',r=await D.childProcess.exec(win?'echo AWT:%CODEX_HOME%^|%CLAUDE_CONFIG_DIR%':'"${SHELL:-/bin/sh}" -lc \'printf "AWT:%s|%s" "$CODEX_HOME" "$CLAUDE_CONFIG_DIR"\'',{timeout:6000});
   const m=/AWT:([^|\r\n]*)\|([^\r\n]*)/.exec(r.stdout||'');if(!m)return;const ok=v=>v&&!/%/.test(v)?v.trim().replace(/\\/g,'/').replace(/\/$/,''):'';LIVE.env={codex:ok(m[1]),claude:ok(m[2])}}catch(e){}
 }
-async function startDesk(){LIVE.home=(await D.os.homedir()).replace(/\\/g,'/');await restoreFile();await shellEnv();$('lvTxt').textContent='Looking for Claude Code and Codex sessions on this computer\u2026';await discover(true);goLive()}
+async function startDesk(){LIVE.home=(await D.os.homedir()).replace(/\\/g,'/');await restoreFile();if(LIVE.fromNow){LD.off={};LD.base=0;LIVE.fromNow=0}await shellEnv();$('lvTxt').textContent='Connecting\u2026';await discover(true);goLive()}
 async function tray(){
  if(LIVE.mode!=='desk'||LIVE.state!=='on'||LIVE.tray===0)return;
  try{if(LIVE.tray==null)LIVE.tray=(await D.permissions.state('menu-bar'))==='granted'?1:0;if(!LIVE.tray)return;
@@ -1441,23 +1520,37 @@ function persist(){
 }
 // welcome: shown on first launch; its main button follows what this copy can do
 const PROJECT_URL='';
-function welcomeUI(){if($('welcome').hidden)return;const go=$('wGo'),demo=$('wDemo'),n=$('wNote');demo.hidden=false;n.textContent='';
- if(LIVE.state==='on'){go.textContent='Start';go.onclick=closeWelcome;demo.hidden=true;n.textContent='Connected. The pump now runs on your real Claude Code and Codex use.';return}
- if(LIVE.mode==='local'){go.textContent='Start';go.onclick=closeWelcome;demo.hidden=true;return}
+function welcomeUI(){if($('welcome').hidden)return;const go=$('wGo'),n=$('wNote');$('wDemo').hidden=true;n.textContent='';go.disabled=false;
+ if(!LIVE.ready&&!LIVE.mode){go.textContent='Start';go.disabled=true;return}
+ if(LIVE.state==='on'){go.textContent='Start';go.onclick=()=>closeWelcome(1);n.textContent='Connected. Counting from now on.';return}
+ if(LIVE.mode==='local'){go.textContent='Start';go.onclick=()=>closeWelcome(1);return}
  if(LIVE.mode==='desk'){
-  if(LIVE.state==='denied'){go.textContent='Change permissions';go.onclick=()=>D.permissions.manage().then(boot,()=>{});n.textContent='It needs full access to read the session logs. You turned that off.';return}
-  if(LIVE.state==='blocked'){go.textContent='Watch the demo';go.onclick=closeWelcome;demo.hidden=true;n.textContent='This copy can’t read files on this computer. Your organization may not allow it.';return}
-  go.textContent='Connect';go.onclick=()=>{go.disabled=true;connect().finally(()=>{go.disabled=false;welcomeUI()})};return}
- if(LIVE.mode==='install'){go.textContent=LIVE.inst==='installed'?'Open the app':'Install as app';go.onclick=()=>D.install[LIVE.inst==='installed'&&D.install.open?'open':'request']().then(r=>{if(r==='installed'){LIVE.inst='installed';welcomeUI()}},()=>{});return}
- go.textContent='Watch the demo';go.onclick=closeWelcome;demo.hidden=true;n.textContent='To follow your real use, open this in the Claude desktop app and install it as an app.'}
+  if(LIVE.state==='denied'){go.textContent='Change permissions';go.onclick=()=>D.permissions.manage().then(boot,()=>{});n.textContent='It needs access to read your AI session logs. You turned that off.';return}
+  if(LIVE.state==='blocked'){go.textContent='Look around';go.onclick=()=>closeWelcome(1);n.textContent='This copy can’t read files on this computer.';return}
+  go.textContent='Connect';go.onclick=()=>{go.disabled=true;go.textContent='Connecting…';connect().finally(()=>{if(LIVE.state==='on')closeWelcome(1);else welcomeUI()})};return}
+ if(LIVE.mode==='install'){go.textContent=LIVE.inst==='installed'?'Open the app':'Install as app';go.onclick=()=>D.install[LIVE.inst==='installed'&&D.install.open?'open':'request']().then(r=>{if(r==='installed'){LIVE.inst='installed';welcomeUI()}},()=>{});$('wDemo').hidden=false;$('wDemo').textContent='Watch a demo';return}
+ go.textContent='Watch a demo';go.onclick=()=>closeWelcome(1);n.textContent='To track your own use, open it in the Claude desktop app.'}
 function openWelcome(){$('welcome').hidden=false;welcomeUI();setTimeout(()=>$('wGo').focus(),50)}
-function closeWelcome(){$('welcome').hidden=true;S.intro=1;save()}
-$('wDemo').onclick=closeWelcome;
-$('wSrc').onclick=e=>{e.preventDefault();closeWelcome();openD(true);$('estD').open=true;setTimeout(()=>$('estD').scrollIntoView({block:'start'}),350)};
+function closeWelcome(tour){const w=$('welcome');if(w.hidden)return;S.intro=1;save();
+ if(tour&&!S.tour){w.classList.add('out');setTimeout(()=>{w.hidden=true;w.classList.remove('out')},620);startTour()}else w.hidden=true}
+// first start: show the mill pond, point down to the pump, then show where the stream widget is
+let TOUR=null;
+function startTour(){if(TOUR)return;TOUR={};look=null;setView(1);
+ TOUR.a=setTimeout(()=>{const d=$('tourDown');d.hidden=false;requestAnimationFrame(()=>d.classList.add('show'));
+  TOUR.w=setInterval(()=>{if(view===0&&!$('tourDown').hidden)tourPump()},150)},2600)}
+function tourPump(){const d=$('tourDown');if(d.hidden&&!TOUR)return;clearInterval(TOUR&&TOUR.w);d.classList.remove('show');setTimeout(()=>{d.hidden=true},500);setView(0);
+ TOUR&&(TOUR.c=setTimeout(tourCoach,1500))}
+function tourCoach(){const c=$('coach'),b=$('widBtn'),ap=$('app').getBoundingClientRect(),r=b.getBoundingClientRect();
+ c.hidden=false;const w=c.offsetWidth,left=Math.max(12,Math.min(ap.width-w-12,r.right-ap.left-w+6));c.style.left=left+'px';c.style.top=(r.bottom-ap.top+10)+'px';
+ c.style.setProperty('--ax',Math.max(12,left+w-(r.left-ap.left+r.width/2)-6)+'px');b.classList.add('glow');requestAnimationFrame(()=>c.classList.add('show'));$('coachOk').focus()}
+function endTour(){if(TOUR){clearTimeout(TOUR.a);clearTimeout(TOUR.c);clearInterval(TOUR.w)}TOUR=null;S.tour=1;save();const c=$('coach');c.classList.remove('show');setTimeout(()=>{c.hidden=true},400);$('widBtn').classList.remove('glow');const d=$('tourDown');d.classList.remove('show');d.hidden=true}
+$('tourDown').onclick=tourPump;$('coachOk').onclick=endTour;
+$('wDemo').onclick=()=>closeWelcome(1);
+$('wSrc').onclick=e=>{e.preventDefault();closeWelcome();S.tour=1;save();openD(true);$('estD').open=true;setTimeout(()=>$('estD').scrollIntoView({block:'start'}),350)};
 if(PROJECT_URL)$('wProj').innerHTML=` · <a href="${PROJECT_URL}" target="_blank" rel="noopener">Our work</a>`;
 $('showWelcome').onclick=()=>{openD(false);openWelcome()};
 $('startOver').onclick=()=>{try{localStorage.removeItem(KEY);localStorage.removeItem(LKEY)}catch(e){}location.reload()};
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('welcome').hidden)closeWelcome()});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('welcome').hidden)closeWelcome();else if(!$('coach').hidden)endTour();else if(!$('wPop').hidden)$('wPop').hidden=true});
 if(location.hash==='#stream')document.documentElement.classList.add('bare');
 if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname)&&location.protocol==='http:'){
  const url=`http://127.0.0.1:${location.port||80}/#stream`;$('sLink').hidden=false;$('sUrl').textContent=url;
@@ -1467,7 +1560,10 @@ if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname)&&location.protocol==='ht
  $('lineT').onchange=e=>{const on=e.target.checked;fetch('/api/settings',{method:'POST',headers:{'Content-Type':'application/json','X-AWT':'1'},body:JSON.stringify({line:on})}).then(r=>{if(!r.ok)throw 0;toast(on?'You will see a line after each reply':'No more line after each reply')}).catch(()=>{e.target.checked=!on})};
  $('sKeep').onchange=e=>{const on=e.target.checked;fetch('/api/settings',{method:'POST',headers:{'Content-Type':'application/json','X-AWT':'1'},body:JSON.stringify({keep:on})}).then(r=>{if(!r.ok)throw 0;toast(on?'The stream link stays ready':'The stream link is back to normal')}).catch(()=>{e.target.checked=!on})};
 }
-$('widBtn').onclick=()=>setWid(true);$('widOn').onclick=()=>setWid(true);$('wExit').onclick=()=>setWid(false);
+function wPop(){const p=$('wPop'),b=$('widBtn'),ap=$('app').getBoundingClientRect(),r=b.getBoundingClientRect();p.hidden=false;const w=p.offsetWidth,left=Math.max(12,Math.min(ap.width-w-12,r.right-ap.left-w+6));p.style.left=left+'px';p.style.top=(r.bottom-ap.top+10)+'px';p.style.setProperty('--ax',Math.max(12,left+w-(r.left-ap.left+r.width/2)-6)+'px');requestAnimationFrame(()=>p.classList.add('show'))}
+$('widBtn').onclick=()=>{if(!$('coach').hidden)endTour();if($('sLink').hidden){setWid(true);return}if(!$('wPop').hidden){$('wPop').hidden=true;return}wPop()};
+$('widOn').onclick=()=>{$('wPop').hidden=true;setWid(true)};
+addEventListener('pointerdown',e=>{const p=$('wPop');if(!p.hidden&&!p.contains(e.target)&&!$('widBtn').contains(e.target))p.hidden=true});$('wExit').onclick=()=>setWid(false);
 cv.addEventListener('dblclick',()=>{if(WID)setWid(false)});addEventListener('keydown',e=>{if(WID&&e.key==='Escape')setWid(false)});
 if(WID)document.documentElement.classList.add('wid');
 function liveUI(){welcomeUI();
@@ -1475,22 +1571,26 @@ function liveUI(){welcomeUI();
  b.hidden=true;s.textContent='';
  const lp=$('livePill');lp.hidden=LIVE.state!=='on';if(lp.classList)lp.classList.toggle('warn',!!LIVE.err||!!LIVE.beat&&Date.now()-LIVE.beat>15000);connUI();
  if(LIVE.state==='on'){
-  t.textContent=LIVE.mode==='local'?'Live: following Claude Code and Codex on this computer through the AI Water Tracker plugin.':'Live: following Claude Code, Cowork and Codex on this computer. Only token counts are read, and nothing leaves your computer.';
-  const sp=byList(day.by);s.textContent=`Today: ${fmtV(day.ml)} and ${fmtE(day.wh)} from ${n0(day.tok)} tokens and ${n0(day.n)} prompts`+(sp.length>1?` (${sp.map(([k,v])=>k+' '+fmtV(v.ml)).join(', ')})`:sp.length?`, all from ${sp[0][0]}`:'')+`. Watching ${n0(LIVE.sessions)} session files.`+(LIVE.err?' '+LIVE.err:'');
+  t.textContent=LIVE.mode==='local'?'Connected to Claude Code and Codex on this computer.':'Connected to Claude Code, Cowork and Codex on this computer. Only token counts are read, and nothing leaves your computer.';
+  const sp=byList(day.by);s.textContent=`Today: ${fmtV(day.ml)} and ${fmtE(day.wh)} from ${n0(day.tok)} tokens and ${n0(day.n)} prompts`+(sp.length>1?` (${sp.map(([k,v])=>k+' '+fmtV(v.ml)).join(', ')})`:sp.length?`, all from ${sp[0][0]}`:'')+'.'+(LIVE.err?' '+LIVE.err:'');
   return;
  }
  if(LIVE.mode==='desk'){
   if(LIVE.state==='denied'){t.textContent='AI Water Tracker needs full access to read Claude Code’s and Codex’s session logs on this computer. You turned it off.';b.textContent='Change permissions';b.onclick=()=>D.permissions.manage().then(boot,()=>{});b.hidden=false;return}
   if(LIVE.state==='blocked'){t.textContent='This copy of AI Water Tracker can’t read files on this computer. Your Claude organization may not allow it for this app.';return}
-  t.textContent='Connect AI Water Tracker to Claude Code and Codex to run the pump on your real use. It reads only the token counts in their session logs on this computer, and nothing leaves your computer.';
+  t.textContent='Connect to count your Claude Code, Cowork and Codex use from now on. Only token counts are read, and nothing leaves your computer.';
   b.textContent='Connect';b.onclick=connect;b.hidden=false;if(LIVE.err)s.textContent=LIVE.err;return;
  }
- if(LIVE.mode==='install'){t.textContent='Install AI Water Tracker as an app from the Claude desktop app and it can follow your real Claude Code and Codex use on this computer. For now a demo feed stands in.';
+ if(LIVE.mode==='install'){t.textContent='Install AI Water Tracker as an app from the Claude desktop app to follow your own use. This is a demo until then.';
   b.textContent=LIVE.inst==='installed'?'Open app':'Install as app';b.hidden=false;
   b.onclick=()=>D.install[LIVE.inst==='installed'&&D.install.open?'open':'request']().then(r=>{if(r==='installed'){LIVE.inst='installed';liveUI()}},()=>{});return}
- t.textContent='AI Water Tracker can follow your real Claude Code and Codex use when it runs as an app from the Claude desktop app. For now a demo feed stands in.';
+ t.textContent='Open AI Water Tracker in the Claude desktop app to follow your own use. This is a demo until then.';
 }
-async function boot(){
+async function boot(){try{await boot0()}finally{if(!LIVE.ready){LIVE.ready=1;afterBoot()}}}
+function afterBoot(){const real=LIVE.mode==='desk'||LIVE.mode==='local';$('testSec').hidden=real;
+ $('saveNote').textContent=real?'Progress saves on this computer as you go. Close the app any time: what you use while it\u2019s closed is added when you open it again.':'Progress is saved in this browser.';
+ if(demoOK()&&!S.prompts&&!S.real)send('chat');welcomeUI()}
+async function boot0(){
  if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname)&&location.protocol==='http:'){LIVE.mode='local';goLive();return}
  try{D=await window.claude?.use?.('desktop')}catch(e){D=null}
  if(D?.fs){
@@ -1498,13 +1598,14 @@ async function boot(){
   try{LIVE.plat=await D.os.platform()}catch(e){}
   let st='prompt';try{st=await D.permissions.state('full-access')}catch(e){}
   if(st==='granted')return startDesk().catch(e=>{LIVE.err=String(e.message||e).slice(0,100);liveUI()});
-  if(st==='unavailable'&&(LIVE.tries=(LIVE.tries||0)+1)<4){setTimeout(boot,5000);return}
+  if(st==='unavailable'&&(LIVE.tries=(LIVE.tries||0)+1)<4){setTimeout(boot0,5000);return}
   LIVE.state=st==='denied'?'denied':st==='unavailable'?'blocked':'';liveUI();return;
  }
  try{LIVE.inst=await D?.install?.state()}catch(e){}
  LIVE.mode=LIVE.inst==='available'||LIVE.inst==='installed'?'install':'';liveUI();
 }
-let autoT=0;function auto(){clearTimeout(autoT);autoT=setTimeout(()=>{if(S.auto&&!document.hidden){const r=Math.random();send(r<.66?'chat':r<.82?'long':r<.91?'codex':r<.99?'code':'huge')}auto()},4000+Math.random()*5000)}
+const demoOK=()=>LIVE.ready&&LIVE.mode!=='desk'&&LIVE.mode!=='local';
+let autoT=0;function auto(){clearTimeout(autoT);autoT=setTimeout(()=>{if(S.auto&&demoOK()&&!document.hidden){const r=Math.random();send(r<.66?'chat':r<.82?'long':r<.91?'codex':r<.99?'code':'huge')}auto()},4000+Math.random()*5000)}
 let uiT=0;function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;step(dt,now);draw(now);if(now-uiT>150){uiT=now;ui()}requestAnimationFrame(loop)}
 function start(d){
  try{const j=d&&d.prompts!=null?d:JSON.parse(localStorage.getItem(KEY)||'null');if(j){S=Object.assign(def(),j);if(j.ld==null){S.ld=S.drawn;drainLake();lakeSwap=null}}}catch(e){}
@@ -1512,7 +1613,7 @@ function start(d){
  addEventListener('pagehide',()=>{save();saveLD()});document.addEventListener('visibilitychange',()=>{if(document.hidden){save();saveLD()}});setInterval(save,5000);
  $('auto').checked=S.auto;$('plant').checked=S.plant;$('vol').value=Math.round((S.vol??.7)*100);setSound(S.sound);
  window.claude?.hot?.snapshot?.(()=>S);
- if(!S.prompts&&!S.real)send('chat');if(!S.intro)openWelcome();
+ if(!S.intro)openWelcome();
  auto();requestAnimationFrame(loop);boot();
 }
 const hot=window.claude?.hot;

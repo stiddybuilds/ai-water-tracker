@@ -17,7 +17,7 @@ function serve(){
  // what each reply used, numbered, so every open page (the game and a stream widget) gets every reply once
  const feed=S.load('feed.json',{seq:0,b:[]});if(!Array.isArray(feed.b)||!(feed.seq>=0)){feed.seq=0;feed.b=[]}
  const tick=()=>{lastTick=Date.now();let a;try{a=S.collect('page.json',seen)}catch(e){return}info={files:a.files||0,src:a.src||{}};
-  if(a.calls||a.prompts){feed.seq++;feed.b.push([feed.seq,{u:a.u,prompts:a.prompts,calls:a.calls,xp:a.xp||0}]);if(feed.b.length>3000)feed.b.splice(0,feed.b.length-3000);try{S.store('feed.json',feed)}catch(e){}}};
+  if(a.calls||a.prompts||a.end||S.C.tokOf(a.u)>0){feed.seq++;feed.b.push([feed.seq,{u:a.u,prompts:a.prompts,calls:a.calls,xp:a.xp||0,end:a.end||0}]);if(feed.b.length>3000)feed.b.splice(0,feed.b.length-3000);try{S.store('feed.json',feed)}catch(e){}}};
  const srv=http.createServer((req,res)=>{
   const host=String(req.headers.host||'');
   if(host!==`127.0.0.1:${port}`&&host!==`localhost:${port}`){res.writeHead(403).end();return}// no DNS rebinding

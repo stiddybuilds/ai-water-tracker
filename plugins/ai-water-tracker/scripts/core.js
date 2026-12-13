@@ -13,7 +13,7 @@ const whOf=u=>whClaude(u)+whCodex(u);
 const tokClaude=u=>u.in+u.out+u.cw+u.cr,tokCodex=u=>(u.xin||0)+(u.xcr||0)+(u.xout||0);
 const tokOf=u=>tokClaude(u)+tokCodex(u);
 // each AI's share of a batch: {Claude:{wh,tok,n}, Codex:{wh,tok,n}}, only those with any use
-function byAI(a){const r={},c={wh:whClaude(a.u),tok:tokClaude(a.u),n:a.prompts-(a.xp||0)},x={wh:whCodex(a.u),tok:tokCodex(a.u),n:a.xp||0};
+function byAI(a){const r={},c={wh:whClaude(a.u),tok:tokClaude(a.u),out:a.u.out||0,n:a.prompts-(a.xp||0)},x={wh:whCodex(a.u),tok:tokCodex(a.u),out:a.u.xout||0,n:a.xp||0};
  if(c.wh>0||c.n>0)r.Claude=c;if(x.wh>0||x.n>0)r.Codex=x;return r}
 function isPrompt(j){
  if(j.type==='event_msg')return !!(j.payload&&j.payload.type==='user_message');// Codex
@@ -22,7 +22,7 @@ function isPrompt(j){
  if(typeof c==='string'){const s=c.trimStart();return !!s&&!s.startsWith('<command-')&&!s.startsWith('<local-command')&&!s.startsWith('Caveat:')}
  return Array.isArray(c)&&c.some(x=>x&&x.type==='text')&&!c.some(x=>x&&x.type==='tool_result');
 }
-const remember=(seen,k,v)=>{seen.delete(k);seen.set(k,v);if(seen.size>6000)seen.delete(seen.keys().next().value)};
+const remember=(seen,k,v)=>{seen.delete(k);seen.set(k,v);if(seen.size>30000)seen.delete(seen.keys().next().value)};
 // seen: Map of what's been counted already. Claude: message id -> usage (a message's usage repeats on each of its lines).
 // Codex: its running total per session, so a repeated or replayed token count isn't counted twice.
 // fst: optional state for one file (Codex's last running total, for logs that give only running totals)
@@ -33,10 +33,16 @@ function scan(text,seen,acc,fst){
   if(!j||typeof j!=='object')continue;
   if(j.type==='assistant'&&j.message&&j.message.usage&&j.message.model!=='<synthetic>'){
    const x=j.message.usage,u={in:+x.input_tokens||0,out:+x.output_tokens||0,cw:+x.cache_creation_input_tokens||0,cr:+x.cache_read_input_tokens||0};
-   const id=j.message.id||j.requestId||j.uuid,was=id&&seen.get(id);
+   // one model call is logged on several lines (one per part of the reply), and the same call can show up again in another
+   // copy of the session, sometimes with only some of its ids. So a call is known by any of: its message id, its request id,
+   // or what it read (model + input + cache sizes, which stay the same on every line of one call), and counted once.
+   const ks=[j.message.id,j.requestId,u.in+u.cw+u.cr>0?'fp:'+[j.message.model,u.in,u.cw,u.cr].join(','):null].filter(Boolean);
+   let was=null;for(const k of ks){was=seen.get(k);if(was)break}
    if(!was)acc.calls++;
    for(const k in u){const d=u[k]-(was?was[k]:0);if(d>0)acc.u[k]+=d}
-   if(id)remember(seen,id,was?{in:Math.max(was.in,u.in),out:Math.max(was.out,u.out),cw:Math.max(was.cw,u.cw),cr:Math.max(was.cr,u.cr)}:u);
+   const v=was?{in:Math.max(was.in,u.in),out:Math.max(was.out,u.out),cw:Math.max(was.cw,u.cw),cr:Math.max(was.cr,u.cr)}:u;
+   for(const k of ks)remember(seen,k,v);
+   if(j.message.stop_reason==='end_turn')acc.end=(acc.end||0)+1;// the reply is finished
   }else if(j.type==='event_msg'&&j.payload&&j.payload.type==='token_count'){
    const info=j.payload.info;if(!info)continue;
    const T=info.total_token_usage,L=info.last_token_usage;
@@ -50,13 +56,14 @@ function scan(text,seen,acc,fst){
    const i=Math.max(0,+d.input_tokens||0),c=Math.min(i,Math.max(0,+d.cached_input_tokens||0)),o=Math.max(0,+d.output_tokens||0);// cached input is part of input
    if(!i&&!o)continue;
    acc.u.xin+=i-c;acc.u.xcr+=c;acc.u.xout+=o;acc.calls++;
+  }else if(j.type==='event_msg'&&j.payload&&j.payload.type==='task_complete'){acc.end=(acc.end||0)+1;
   }else if(isPrompt(j)){acc.prompts++;if(j.type==='event_msg')acc.xp=(acc.xp||0)+1}
  }
  return acc;
 }
 // bytes from a file read: use whole lines only; returns [text, bytes used]
 function lines(bytes){let e=bytes.length;while(e>0&&bytes[e-1]!==10)e--;return[new TextDecoder().decode(bytes.subarray(0,e)),e]}
-const add=(a,b)=>{for(const k in a.u)a.u[k]+=b.u[k]||0;a.prompts+=b.prompts;a.calls+=b.calls;a.xp=(a.xp||0)+(b.xp||0);return a};
+const add=(a,b)=>{for(const k in a.u)a.u[k]+=b.u[k]||0;a.prompts+=b.prompts;a.calls+=b.calls;a.xp=(a.xp||0)+(b.xp||0);a.end=(a.end||0)+(b.end||0);return a};
 const X={WHM,XWH,zero,whOf,whClaude,whCodex,tokOf,byAI,scan,lines,add,isPrompt};
 if(typeof module!=='undefined'&&module.exports)module.exports=X;else g.TMCORE=X;
 })(typeof globalThis!=='undefined'?globalThis:this);
