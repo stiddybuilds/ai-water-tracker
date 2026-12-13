@@ -15,7 +15,7 @@ The pump draws from a lake. Scroll up to see how much of it you've used.
 In Claude Code, type these two lines where you normally talk to Claude, pressing Enter after each, then restart Claude Code:
 
 ```
-/plugin marketplace add stiddybuilds/ai-water-tracker-repo
+/plugin marketplace add stiddybuilds/ai-water-tracker
 /plugin install ai-water-tracker@stiddy-builds
 ```
 

@@ -7,7 +7,7 @@ AI Water Tracker turns your real Claude Code use into water you can see. After e
 In Claude Code, type these two lines, one at a time, then close and reopen Claude Code:
 
 ```
-/plugin marketplace add stiddybuilds/ai-water-tracker-repo
+/plugin marketplace add stiddybuilds/ai-water-tracker
 /plugin install ai-water-tracker@stiddy-builds
 ```
 
