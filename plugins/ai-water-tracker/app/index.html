@@ -151,6 +151,11 @@ kbd{font:500 12px Inter,sans-serif;border:1px solid var(--line);border-radius:5p
       <div class="wb"><button class="btn pri" type="button" id="wGo">Start</button><button class="btn" type="button" id="wDemo" hidden>Not now</button></div>
       <p class="we">Nothing leaves your computer, and your progress saves on its own. <a href="#" id="wSrc">How it works</a><span id="wProj"></span></p>
     </div>
+    <div class="wc slim" id="wcC" hidden>
+      <h1 id="cT" style="font-size:24px">Closing the tracker</h1>
+      <p class="wl">When you close this window, the tracker stops for now. Your progress is saved, and what you use while it’s closed is added when you open it again.</p>
+      <div class="wb"><button class="btn pri" type="button" id="cOk">Got it</button></div>
+    </div>
     <div class="wc slim wx" id="wcX" hidden>
       <h1 id="xT">A couple of extras</h1>
       <p class="wl">Both stay off unless you turn them on. You can change them later in Details.</p>
@@ -218,6 +223,8 @@ kbd{font:500 12px Inter,sans-serif;border:1px solid var(--line);border-radius:5p
         <div class="btns"><button class="btn" type="button" id="lvBtn" hidden></button></div>
         <label class="sw" id="lineSw" style="margin-top:10px" hidden>Show a line in Claude Code after each reply <input type="checkbox" id="lineT" checked></label>
         <label class="sw" id="iconSw" hidden>Desktop icon <input type="checkbox" id="iconT"></label>
+        <label class="sw" id="traySw" hidden>Show today’s water in the <span id="trayL">menu bar</span> <input type="checkbox" id="trayT"></label>
+        <p class="note" id="trayN" hidden>While it’s on, closing the window keeps the tracker running there.</p>
       </div>
       <!-- TESTING: everything in this section is for testing and gets removed before release -->
       <div class="sec" id="testSec">
@@ -1617,7 +1624,7 @@ function goLive(){
  clearInterval(LIVE.timer);const f=LIVE.mode==='local'?pollLocal:pollDesk;f();LIVE.timer=setInterval(f,1000);liveUI();tray();
 }
 async function connect(){
- try{const r=await D.permissions.request(['full-access','menu-bar']);if(r['full-access']!=='granted'){LIVE.state=r['full-access']==='denied'?'denied':'blocked';liveUI();return}
+ try{const r=await D.permissions.request(['full-access']);if(r['full-access']!=='granted'){LIVE.state=r['full-access']==='denied'?'denied':'blocked';liveUI();return}
   LIVE.fromNow=1;await startDesk();
  }catch(e){LIVE.err=String(e.message||e).slice(0,100);liveUI()}
 }
@@ -1626,11 +1633,28 @@ async function shellEnv(){
   const m=/AWT:([^|\r\n]*)\|([^\r\n]*)/.exec(r.stdout||'');if(!m)return;const ok=v=>v&&!/%/.test(v)?v.trim().replace(/\\/g,'/').replace(/\/$/,''):'';LIVE.env={codex:ok(m[1]),claude:ok(m[2])}}catch(e){}
 }
 async function startDesk(){LIVE.home=(await D.os.homedir()).replace(/\\/g,'/');await restoreFile();if(LIVE.fromNow){LD.off={};LD.cx={};LD.base=0;LIVE.fromNow=0}await shellEnv();$('lvTxt').textContent='Connecting\u2026';await discover(true);goLive()}
+const trayOn=()=>{try{return localStorage.getItem('awt-tray')==='1'}catch(e){return false}};
 async function tray(){
- if(LIVE.mode!=='desk'||LIVE.state!=='on'||LIVE.tray===0)return;
+ if(LIVE.mode==='desk'){$('traySw').hidden=false;$('trayN').hidden=false;$('trayL').textContent=LIVE.plat==='win32'?'system tray':'menu bar';$('trayT').checked=trayOn()}
+ if(LIVE.mode!=='desk'||LIVE.state!=='on')return;
+ // off by default: an item there keeps the app running after its window is closed
+ if(!trayOn()){if(LIVE.trayUp){LIVE.trayUp=0;try{await D.tray.remove()}catch(e){}}return}
+ if(LIVE.tray===0)return;
  try{if(LIVE.tray==null)LIVE.tray=(await D.permissions.state('menu-bar'))==='granted'?1:0;if(!LIVE.tray)return;
-  await D.tray.set({icon:trayIcon(),title:(LD.day.d===dayKey()?fmtV(LD.day.ml):'0 mL')+' today',toolTip:'Water and electricity estimated from your Claude Code and Codex use today',click:()=>D.window.show()})}catch(e){LIVE.tray=0}
+  LIVE.trayUp=1;await D.tray.set({icon:trayIcon(),title:(LD.day.d===dayKey()?fmtV(LD.day.ml):'0 mL')+' today',toolTip:'Water and electricity estimated from your Claude Code and Codex use today',click:()=>D.window.show()})}catch(e){LIVE.tray=0}
 }
+$('trayT').onchange=async e=>{const on=e.target.checked;try{localStorage.setItem('awt-tray',on?'1':'0')}catch(x){}
+ if(on&&D&&D.permissions){try{const st=await D.permissions.state('menu-bar');if(st==='prompt')await D.permissions.request(['menu-bar']);LIVE.tray=null}catch(x){}}
+ await tray();
+ if(on&&!LIVE.trayUp){e.target.checked=false;try{localStorage.setItem('awt-tray','0')}catch(x){}toast('It couldn’t go there. You can allow it in the app’s Permissions.')}
+ else toast(on?'Today’s water shows there now':'Closing the window now closes the tracker')};
+// once, in the desktop app: what closing the window does
+function closeNote(){try{
+ if(LIVE.mode!=='desk'||LIVE.state!=='on'||S.cn||!S.intro||TOUR||!$('welcome').hidden||!$('coach').hidden)return;
+ try{if(localStorage.getItem('awt-closenote')==='1'){S.cn=1;return}}catch(e){}
+ const w=$('welcome');$('wcW').hidden=true;$('wcX').hidden=true;$('wcC').hidden=false;w.setAttribute('aria-labelledby','cT');w.hidden=false;setTimeout(()=>$('cOk').focus(),50);
+}catch(e){}}
+$('cOk').onclick=()=>closeWelcome();
 function trayIcon(){const c=document.createElement('canvas');c.width=c.height=36;const x=c.getContext('2d');x.fillStyle='#000';x.beginPath();x.moveTo(18,3);x.bezierCurveTo(10,14,6,20,6,24);x.arc(18,24,12,Math.PI,0,true);x.bezierCurveTo(30,20,26,14,18,3);x.fill();return c.toDataURL('image/png')}
 function appIcon(){
  const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');
@@ -1641,7 +1665,8 @@ function appIcon(){
 }
 const PFILE='~/.ai-water-tracker/desktop-progress.json';let pT=0;
 async function restoreFile(){
- try{const j=JSON.parse(await D.fs.readFile(PFILE,'utf8'));if(!j||!j.S||!(j.S.at>(S.at||0)))return;
+ try{const j=JSON.parse(await D.fs.readFile(PFILE,'utf8'));if(!j||!j.S)return;let fresh=0;try{fresh=localStorage.getItem('awt-fresh')==='1';localStorage.removeItem('awt-fresh')}catch(e){}
+  if(fresh||!(j.S.at>(S.at||0))&&(S.real||S.water>0||S.prompts>0))return;
   applyProgress(j.S);if(j.LD){LD=Object.assign(LD,j.LD);LD.off=j.LD.off||{};LD.cx=j.LD.cx||{};saveLD()}
  }catch(e){}
 }
@@ -1662,12 +1687,13 @@ function welcomeUI(){if($('welcome').hidden)return;const go=$('wGo'),n=$('wNote'
   go.textContent='Connect';go.onclick=()=>{go.disabled=true;go.textContent='Connecting…';connect().finally(()=>{if(LIVE.state==='on')closeWelcome(1);else welcomeUI()})};return}
  if(LIVE.mode==='install'){go.textContent=LIVE.inst==='installed'?'Open the app':'Install as app';go.onclick=()=>D.install[LIVE.inst==='installed'&&D.install.open?'open':'request']().then(r=>{if(r==='installed'){LIVE.inst='installed';welcomeUI()}},()=>{});$('wDemo').hidden=false;$('wDemo').textContent='Watch a demo';return}
  go.textContent='Watch a demo';go.onclick=()=>closeWelcome(1);n.textContent='To track your own use, open it in the Claude desktop app.'}
-function openWelcome(){$('wcX').hidden=true;$('wcW').hidden=false;$('welcome').setAttribute('aria-labelledby','wT');$('welcome').hidden=false;welcomeUI();setTimeout(()=>$('wGo').focus(),50)}
-function closeWelcome(tour){const w=$('welcome');if(w.hidden)return;S.intro=1;
+function openWelcome(){$('wcX').hidden=true;$('wcC').hidden=true;$('wcW').hidden=false;$('welcome').setAttribute('aria-labelledby','wT');$('welcome').hidden=false;welcomeUI();setTimeout(()=>$('wGo').focus(),50)}
+function closeWelcome(tour){const w=$('welcome');if(w.hidden)return;
+ if(!$('wcC').hidden){$('wcC').hidden=true;$('wcW').hidden=false;w.hidden=true;S.cn=1;try{localStorage.setItem('awt-closenote','1')}catch(e){}save();return}S.intro=1;
  if(!$('wcX').hidden)S.extras=1;// leaving the extras, by Done, Skip or Esc, counts as seen
  else if(tour&&LIVE.mode==='local'&&!S.extras&&!S.tour){save();$('wcW').hidden=true;$('wcX').hidden=false;w.setAttribute('aria-labelledby','xT');setTimeout(()=>$('xDone').focus(),50);return}
  save();
- if(tour&&!S.tour){w.classList.add('out');setTimeout(()=>{w.hidden=true;w.classList.remove('out')},620);startTour()}else w.hidden=true}
+ if(tour&&!S.tour){w.classList.add('out');setTimeout(()=>{w.hidden=true;w.classList.remove('out')},620);startTour()}else{w.hidden=true;setTimeout(closeNote,700)}}
 // first start: show the mill pond, point down to the pump, then show where the stream widget is
 let TOUR=null;
 function startTour(){if(TOUR)return;TOUR={};look=null;setView(1);
@@ -1678,7 +1704,7 @@ function tourPump(){const d=$('tourDown');if(d.hidden&&!TOUR)return;clearInterva
 function tourCoach(){const c=$('coach'),b=$('widBtn'),ap=$('app').getBoundingClientRect(),r=b.getBoundingClientRect();
  c.hidden=false;const w=c.offsetWidth,left=Math.max(12,Math.min(ap.width-w-12,r.right-ap.left-w+6));c.style.left=left+'px';c.style.top=(r.bottom-ap.top+10)+'px';
  c.style.setProperty('--ax',Math.max(12,left+w-(r.left-ap.left+r.width/2)-6)+'px');b.classList.add('glow');requestAnimationFrame(()=>c.classList.add('show'));$('coachOk').focus()}
-function endTour(){if(TOUR){clearTimeout(TOUR.a);clearTimeout(TOUR.c);clearInterval(TOUR.w)}TOUR=null;S.tour=1;save();const c=$('coach');c.classList.remove('show');setTimeout(()=>{c.hidden=true},400);$('widBtn').classList.remove('glow');const d=$('tourDown');d.classList.remove('show');d.hidden=true}
+function endTour(){if(TOUR){clearTimeout(TOUR.a);clearTimeout(TOUR.c);clearInterval(TOUR.w)}TOUR=null;S.tour=1;setTimeout(closeNote,800);save();const c=$('coach');c.classList.remove('show');setTimeout(()=>{c.hidden=true},400);$('widBtn').classList.remove('glow');const d=$('tourDown');d.classList.remove('show');d.hidden=true}
 $('tourDown').onclick=tourPump;$('coachOk').onclick=endTour;
 $('wDemo').onclick=()=>closeWelcome(1);
 $('xSkip').onclick=()=>closeWelcome(1);
@@ -1686,7 +1712,7 @@ $('xDone').onclick=()=>{if($('xIcon').checked)setIcon(true);if($('xKeep').checke
 $('wSrc').onclick=e=>{e.preventDefault();closeWelcome();S.tour=1;save();openD(true);$('estD').open=true;setTimeout(()=>$('estD').scrollIntoView({block:'start'}),350)};
 if(PROJECT_URL)$('wProj').innerHTML=` · <a href="${PROJECT_URL}" target="_blank" rel="noopener">Our work</a>`;
 $('showWelcome').onclick=()=>{openD(false);openWelcome()};
-$('startOver').onclick=()=>{try{localStorage.removeItem(KEY);localStorage.removeItem(LKEY)}catch(e){}location.reload()};
+$('startOver').onclick=()=>{try{localStorage.removeItem(KEY);localStorage.removeItem(LKEY);localStorage.setItem('awt-fresh','1')}catch(e){}location.reload()};
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('welcome').hidden)closeWelcome();else if(!$('coach').hidden)endTour();else if(!$('wPop').hidden)$('wPop').hidden=true});
 if(location.hash==='#stream')document.documentElement.classList.add('bare');
 if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname)&&location.protocol==='http:'){
@@ -1709,7 +1735,7 @@ $('widOn').onclick=()=>{$('wPop').hidden=true;setWid(true)};
 addEventListener('pointerdown',e=>{const p=$('wPop');if(!p.hidden&&!p.contains(e.target)&&!$('widBtn').contains(e.target))p.hidden=true});$('wExit').onclick=()=>setWid(false);
 cv.addEventListener('dblclick',()=>{if(WID)setWid(false)});addEventListener('keydown',e=>{if(WID&&e.key==='Escape')setWid(false)});
 if(WID)document.documentElement.classList.add('wid');
-function liveUI(){welcomeUI();
+function liveUI(){welcomeUI();closeNote();
  const t=$('lvTxt'),b=$('lvBtn'),s=$('lvStat'),day=LD.day.d===dayKey()?LD.day:{ml:0,wh:0,n:0,tok:0};
  b.hidden=true;s.textContent='';
  const lp=$('livePill');lp.hidden=LIVE.state!=='on';if(lp.classList)lp.classList.toggle('warn',!!LIVE.err||!!LIVE.beat&&Date.now()-LIVE.beat>15000);connUI();
@@ -1763,7 +1789,7 @@ const hot=window.claude?.hot;
 const go=()=>{if(hot?.ready)hot.ready(start);else start(hot?.data)};
 // the plugin's page can open on a different port each time, and each port has its own storage, so its helper keeps a copy
 if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname)&&location.protocol==='http:')fetch('/api/load',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
- if(!j||!j.S)return;let loc=null;try{loc=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+ if(!j||!j.S)return;try{if(localStorage.getItem('awt-fresh')==='1'){localStorage.removeItem('awt-fresh');return}}catch(e){}let loc=null;try{loc=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
  if(!loc||(j.S.at||0)>(loc.at||0)){try{localStorage.setItem(KEY,JSON.stringify(j.S))}catch(e){}if(j.LD&&j.LD.day){LD.day=j.LD.day;LD.day.by=LD.day.by||{};saveLD()}}
 }).catch(()=>{}).finally(go);else go();
 }

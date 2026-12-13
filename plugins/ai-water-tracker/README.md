@@ -29,7 +29,7 @@ Press the stream widget button (top right) or open the page's address with `#str
 
 AI Water Tracker reads only the token counts Claude Code and Codex save in their session logs (`~/.claude/projects` and `~/.codex/sessions`, or your `CODEX_HOME`). Nothing is sent anywhere. Each model step is counted once: Codex logs the same step again when its rate limits update or a session resumes, and a forked session or a subagent starts with a copy of its parent's log, so those copies are skipped. Electricity uses Simon P. Couch's estimates (January 2026): 390 Wh per million input tokens, 1,950 per million output tokens, 490 per million cache writes and 39 per million cache reads. Water uses OpenAI's ratio of about 2.8 mL per Wh, which includes water used to make the electricity. For Codex, OpenAI publishes energy per query, not per token, so AI Water Tracker uses Epoch AI's GPT-4o estimate: 240 Wh per million input tokens, 24 per million cached input tokens and 600 per million output tokens. Neither company has published per-token figures for these models, so treat all of these as estimates.
 
-AI Water Tracker counts from when you install it. Your progress is saved on your computer in the `.ai-water-tracker` folder in your home folder.
+AI Water Tracker counts from when you install it. Your progress is saved on your computer in the `.ai-water-tracker` folder in your home folder. Updating or reinstalling the plugin keeps it.
 
 ## Remove
 
