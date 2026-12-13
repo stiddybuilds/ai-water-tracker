@@ -2,7 +2,7 @@
 
 **See how much water your AI coding uses, as it happens.**
 
-<p align="center"><a href="https://x.com/stiddybuilds"><img src="docs/demo.gif" alt="A demo run, sped up: the bottle fills as an AI swarm works and the water counter climbs to 2 liters" width="480"></a><br><sub>A demo run, sped up. See <a href="https://x.com/stiddybuilds">the full clip with sound on X</a>.</sub></p>
+<p align="center"><a href="https://x.com/StiddyBuilds/status/2132232565100863496"><img src="docs/demo.gif" alt="A demo run, sped up: the bottle fills as an AI swarm works and the water counter climbs to 2 liters" width="480"></a><br><sub>A demo run, sped up. See <a href="https://x.com/StiddyBuilds/status/2132232565100863496">the full clip with sound on X</a>.</sub></p>
 
 **Follow along:** [X](https://x.com/stiddybuilds) · [TikTok](https://www.tiktok.com/@stiddybuilds) · [Instagram](https://www.instagram.com/stiddybuilds) · [YouTube](https://www.youtube.com/@StiddyBuilds)
 
