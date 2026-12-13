@@ -10,8 +10,8 @@ const NAME='AI Water Tracker',SERVER=path.join(__dirname,'server.js'),ICON=path.
 function launcherText(){return `// Opens AI Water Tracker. Made by the AI Water Tracker plugin for its desktop icon.
 const fs=require('fs'),path=require('path'),os=require('os'),cp=require('child_process');
 let srv=${JSON.stringify(SERVER)};
-if(!fs.existsSync(srv)){// the plugin moved when it updated: use the newest installed copy
- let best=0;const bases=[process.env.CLAUDE_CONFIG_DIR,path.join(os.homedir(),'.claude')].filter(Boolean).map(b=>path.join(b,'plugins','cache'));
+if(!fs.existsSync(srv)){// the plugin moved when it updated: use the newest installed copy (Claude Code's or Codex's)
+ let best=0;const bases=[process.env.CLAUDE_CONFIG_DIR,path.join(os.homedir(),'.claude'),process.env.CODEX_HOME,path.join(os.homedir(),'.codex')].filter(Boolean).map(b=>path.join(b,'plugins','cache'));
  for(const b of bases)for(const m of ls(b))for(const v of ls(path.join(b,m,'ai-water-tracker'))){const p=path.join(b,m,'ai-water-tracker',v,'scripts','server.js');try{const t=fs.statSync(p).mtimeMs;if(t>best){best=t;srv=p}}catch(e){}}
 }
 function ls(d){try{return fs.readdirSync(d)}catch(e){return[]}}

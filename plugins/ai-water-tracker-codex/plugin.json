@@ -1,0 +1,30 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ai-water-tracker",
+  "version": "0.5.9",
+  "description": "See the water and electricity your Codex and Claude Code use takes, live, in a water works game that fills as you code.",
+  "author": {
+    "name": "Stiddy Builds",
+    "url": "https://github.com/stiddybuilds"
+  },
+  "homepage": "https://github.com/stiddybuilds/ai-water-tracker",
+  "repository": "https://github.com/stiddybuilds/ai-water-tracker",
+  "license": "MIT",
+  "keywords": ["water", "energy", "usage", "game"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "AI Water Tracker",
+        "shortDescription": "Watch how much water your Codex use takes, live",
+        "longDescription": "A water works game that fills as you use Codex and Claude Code on this computer, with estimates of the water and electricity each reply takes. It reads only the token counts Codex already saves on your computer. Nothing leaves your computer.",
+        "developerName": "Stiddy Builds",
+        "category": "Productivity",
+        "websiteURL": "https://github.com/stiddybuilds/ai-water-tracker",
+        "defaultPrompt": ["Open the water tracker"],
+        "brandColor": "#4EA2FF",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      }
+    }
+  }
+}

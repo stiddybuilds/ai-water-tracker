@@ -12,13 +12,15 @@ Every Claude Code and Codex reply takes electricity, and making electricity take
 
 The pump draws from a lake. Scroll up to see how much of it you've used.
 
-Using Codex too? It gets its own green wire under Claude's orange one, and both can spark at once. There's nothing extra to install: the Claude Code plugin reads Codex's logs on the same computer. In the desktop app, each wire shows only once you've used that tool on your computer in the last 30 days, so a Codex-only setup shows just the green wire.
+Using Codex too? It gets its own green wire under Claude's orange one, and both can spark at once. There's nothing extra to install: the Claude Code plugin reads Codex's logs on the same computer. Only use Codex? It has [its own install](#install-in-codex). In the desktop app, each wire shows only once you've used that tool on your computer in the last 30 days, so a Codex-only setup shows just the green wire.
 
 <p align="center"><img src="docs/both.png" alt="Claude Code on an orange wire and Codex on a green wire, both sending a spark into the water works at once" width="760"></p>
 
 <p align="center"><img src="docs/lake.png" alt="The full app: the lake with a fisherman, and the water works and pipe beneath it" width="760"></p>
 
 ## Install
+
+Use Claude Code? Follow the steps right below. [Only use Codex?](#install-in-codex) It has its own install further down.
 
 In Claude Code, type each line on its own and press Enter after it. Each one has its own copy button.
 
@@ -39,6 +41,28 @@ Then close and reopen Claude Code.
 <p align="center"><img src="docs/install.png" alt="Where to type the two install lines in Claude Code" width="640"></p>
 
 To open it, just ask Claude to “open the water tracker”, or type `/ai-water-tracker:open`. It opens in its own window, with no tabs or address bar, using Edge or Chrome in app mode. The first time it opens, you can also add a desktop icon, so after that it opens with a click. It needs Node.js 18 or newer, which most Claude Code setups already have.
+
+### Install in Codex
+
+For people who use Codex without Claude Code, like the Codex app on Windows or Mac. It needs [Node.js](https://nodejs.org) 18 or newer.
+
+1. Open a terminal (PowerShell on Windows, Terminal on a Mac) and run these two lines, one at a time. They add the Stiddy Builds plugin list to Codex and install AI Water Tracker from it. If you already have the Codex command line, you can type `codex` in place of `npx -y @openai/codex`.
+
+```
+npx -y @openai/codex plugin marketplace add stiddybuilds/ai-water-tracker
+```
+
+```
+npx -y @openai/codex plugin add ai-water-tracker@stiddy-builds
+```
+
+2. Close and reopen the Codex app. AI Water Tracker is under **Plugins**, in the Stiddy Builds list.
+
+3. In a new chat, ask Codex to “open the water tracker”, or type `@` and pick AI Water Tracker. Codex asks you to approve the command, because the tracker runs outside Codex's sandbox: it opens its own window and keeps your progress in your home folder.
+
+The first time it opens, add the desktop icon. After that it opens with a click, without asking Codex. It counts every Codex chat on your computer, subagents included, and Claude Code too if you also use it. Both versions share the same progress.
+
+To get the newest version later, run `npx -y @openai/codex plugin marketplace upgrade stiddy-builds`, then the install line from step 1 again, and reopen the Codex app. To remove it, run `npx -y @openai/codex plugin remove ai-water-tracker@stiddy-builds`.
 
 ### Why it opens in an Edge window
 
