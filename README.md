@@ -113,4 +113,6 @@ claude plugin uninstall ai-water-tracker@stiddy-builds
 
 Your saved water stays in the `.ai-water-tracker` folder in your home folder, so it's still there if you install it again. Delete that folder to clear it.
 
+If you enjoy this app, please leave a star ⭐ It helps other people find it.
+
 Water figures are estimates from published research. Made by [Stiddy Builds](https://github.com/stiddybuilds), MIT License.
